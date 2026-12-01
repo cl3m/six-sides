@@ -36,7 +36,6 @@ Re-run `build.py` after editing `sites/`.
 ## To do
 
 - Verify more sites: exact pins, sources and photos.
-- A "Suggest a fix" link on each card.
 
 ## License
 

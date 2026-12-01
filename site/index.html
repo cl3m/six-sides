@@ -63,7 +63,7 @@ button{cursor:pointer;font-weight:500}
 .card h2{font:600 28px/1.1 Fraunces,serif;margin:0 0 4px}
 .card .meta{color:var(--mute);font-size:14px;margin:0 0 16px}
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:500}
+.fix{margin:12px 0 0;font-size:13px;color:var(--mute)}.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:500}
 .ph{margin:-20px -20px 16px}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px 14px 0 0;background:var(--line)}.ph figcaption{font-size:12px;color:var(--mute);padding:6px 20px 0;overflow-wrap:anywhere}
 .hexmark{width:72px;height:72px;margin-bottom:12px}
 .note{font-size:14px;color:var(--mute);max-width:75ch}
@@ -140,6 +140,7 @@ const links=s=>{const q=encodeURIComponent(s.n.replace(/ \(region\)/,'')+' '+s.c
  [s.wp?'Wikipedia':'Wikipedia (search)',s.wp||'https://en.wikipedia.org/w/index.php?search='+q],
  ['OpenStreetMap',s.osm||`https://www.openstreetmap.org/?mlat=${s.la}&mlon=${s.lo}#map=14/${s.la}/${s.lo}`],
  ['Google Maps',`https://www.google.com/maps/search/?api=1&query=${s.la},${s.lo}`]].concat(s.un?[['UNESCO '+s.un.k,s.un.u]]:[],s.src.filter(u=>u!==s.wp).map(u=>['Source: '+new URL(u).hostname.replace(/^www\./,''),u]))};
+const fixUrl=s=>'https://github.com/cl3m/six-sides/issues/new?'+new URLSearchParams({template:'site.yml',title:'Site: '+s.n,kind:'Fix an existing site',name:s.n+', '+s.c,where:s.la+', '+s.lo,notes:'Site ID: '+s.id+'\n\n'});
 const hex='<svg class="hexmark" viewBox="0 0 72 72" aria-hidden="true"><g fill="var(--acc)"><path d="M36 4l14 8v16l-14 8-14-8V12z" opacity=".9"/><path d="M20 30l14 8v16l-14 8-14-8V38z" opacity=".6"/><path d="M52 30l14 8v16l-14 8-14-8V38z" opacity=".75"/></g></svg>';
 const mEl=i=>MK[i]?MK[i].getElement():null;
 let VIS=null;
@@ -152,7 +153,7 @@ function show(i,focus){
  const prev=cur;cur=i;writeHash();if(VIS&&prev>=0&&!VIS.has(prev)){const pe=mEl(prev);if(pe)pe.classList.add('hid')}const s=S[i];
  document.title=s.n+' · Six sides';
  const ph=s.ph;
- $('card').innerHTML=(ph?`<figure class="ph"><img src="photos/${s.id}.jpg?v=${ph.v}" alt="${esc(s.n)}"><figcaption>${esc(ph.a||'Unknown author')} · ${esc(ph.l||'')}${ph.u?` · <a href="${esc(ph.u)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:''}</figcaption></figure>`:hex)+`<h2>${esc(s.n)}</h2>${s.mm?'<p class="flag">⚒ <b>Man-made:</b> columns moved or arranged by people, or an imitation, not a natural outcrop.</p>':''}${s.desc?`<p class="desc">${esc(s.desc).replace(/\n\n+/g,'</p><p class="desc">')}</p>`:''}<p class="meta">${esc(s.c)} · popularity ${s.p==null?'unknown':`<span title="${s.p} of 5">${dots(s.p)}</span>`} · columns ${s.q==null?'unknown':`<span title="${s.q} of 5">${dots(s.q)}</span>`} · access ${s.a==null?'unknown':`<span title="${s.a} of 5">${dots(s.a)}</span>`} · ${s.la}, ${s.lo}${s.loc==='exact'?'':' (approx.)'}</p><div class="links">${links(s).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
+ $('card').innerHTML=(ph?`<figure class="ph"><img src="photos/${s.id}.jpg?v=${ph.v}" alt="${esc(s.n)}"><figcaption>${esc(ph.a||'Unknown author')} · ${esc(ph.l||'')}${ph.u?` · <a href="${esc(ph.u)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:''}</figcaption></figure>`:hex)+`<h2>${esc(s.n)}</h2>${s.mm?'<p class="flag">⚒ <b>Man-made:</b> columns moved or arranged by people, or an imitation, not a natural outcrop.</p>':''}${s.desc?`<p class="desc">${esc(s.desc).replace(/\n\n+/g,'</p><p class="desc">')}</p>`:''}<p class="meta">${esc(s.c)} · popularity ${s.p==null?'unknown':`<span title="${s.p} of 5">${dots(s.p)}</span>`} · columns ${s.q==null?'unknown':`<span title="${s.q} of 5">${dots(s.q)}</span>`} · access ${s.a==null?'unknown':`<span title="${s.a} of 5">${dots(s.a)}</span>`} · ${s.la}, ${s.lo}${s.loc==='exact'?'':' (approx.)'}</p><div class="links">${links(s).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div><p class="fix"><a href="${esc(fixUrl(s))}" target="_blank" rel="noopener">Suggest a fix</a> for this site: a better pin, a photo or a source.</p>`;
  document.querySelectorAll('.item').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
  if(map){document.querySelectorAll('#map .sel').forEach(e=>e.classList.remove('sel'));
   if(prev>=0&&MK[prev])MK[prev].setRadius(5);
