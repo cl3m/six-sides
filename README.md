@@ -33,9 +33,10 @@ Re-run `build.py` after editing `sites/`.
 - The maintainer's field notes
 - Geopark and park pages, linked per site in `sources`
 
-## To do
+## Contributing
 
-- Verify more sites: exact pins, sources and photos.
+- Verify more sites: exact pins, sources and photos. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- This atlas was built mostly with the help of Claude Opus (Anthropic's AI model). Don't hesitate to fill the gaps with another model, or your own research. Whatever the tool, check what it finds: open the source, look at the photo, confirm the pin on a map.
 
 ## License
 
