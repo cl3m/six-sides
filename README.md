@@ -1,4 +1,4 @@
-# Six sides
+# Six Sides: The Column Atlas
 
 A world map of basalt columns and other columnar jointing, with photos, sources and scores.
 

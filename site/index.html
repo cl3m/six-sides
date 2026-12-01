@@ -1,106 +1,196 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Six sides</title>
+<title>Six Sides: The Column Atlas</title>
 <meta name="description" content="A world map of basalt columns and other columnar jointing, with photos and sources.">
-<meta property="og:title" content="Six sides"><meta property="og:description" content="A world map of basalt columns and other columnar jointing, with photos and sources.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 72%22%3E%3Cpath fill=%22%230f7a76%22 d=%22M36 4l28 16v32L36 68 8 52V20z%22/%3E%3C/svg%3E">
+<meta property="og:title" content="Six Sides: The Column Atlas"><meta property="og:description" content="A world map of basalt columns and other columnar jointing, with photos and sources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M14 2L24.39 8V20L14 26L3.61 20V8Z%22 fill=%22%230E0F10%22 stroke=%22%23FF5A1F%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 8L19.2 11V17L14 20L8.8 17V11Z%22 fill=%22%23FF5A1F%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: field-guide calm, a geologist's atlas
-   IDEA: a sheet of hexagonal basalt — the page is a causeway seen from above
-   PICTURE: the world map itself, every column site a dot, hex pattern band behind the title
-   COLOUR and TYPE: basalt grey ground, sea teal accent, wet-stone light; Fraunces + Inter
-   LAYOUT: title band, big map, then searchable list + detail card side by side */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f0,#15191b);--panel:light-dark(#ffffff,#1e2427);--ink:light-dark(#1b2124,#e6ebea);--mute:light-dark(#5b676b,#9aa7aa);--line:light-dark(#d5dcdb,#2d3539);--land:light-dark(#c9d1cf,#2e3639);--sea:light-dark(#dfe6e4,#101315);--acc:light-dark(#0f7a76,#3cc4b7);--hex:light-dark(#2a3236,#0c0f10)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Six Sides: The Column Atlas. Dark basalt ground, lava-orange accent, Unbounded display over Space Grotesk. */
+:root{color-scheme:dark;--bg:#0E0F10;--bg2:#151718;--line:#26292A;--line2:#3A3E40;--ink:#EDE8DF;--soft:#D8D2C8;--mute:#A8A39A;--faint:#8F8A82;--acc:#FF5A1F;--acc2:#FFB98F;--sand:#EDE8DF;--rust:#C23D0B}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--acc)}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-header{background:var(--hex);color:#e6ebea;position:relative;overflow:hidden}
-header svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
-header .in{position:relative;max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
-h1{font:600 clamp(32px,5vw,52px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
-header p{margin:8px 0 0;max-width:60ch;color:#b9c4c6}
-.count{font:600 clamp(36px,6vw,64px)/1 Fraunces,serif;color:#3cc4b7}
-.count small{display:block;font:500 14px Inter,sans-serif;color:#b9c4c6;margin-top:4px}
-.wrap{max-width:1240px;margin:auto}
-#map{height:min(62vh,560px);min-height:320px;background:var(--sea);border-radius:14px;border:1px solid var(--line);position:relative}
-#map.leaflet-container{font:500 13px Inter,sans-serif;background:var(--sea);z-index:0;overflow:hidden}
-#map .land{fill:var(--land);fill-opacity:1;stroke:none}
-#map .border{stroke:var(--sea);stroke-width:.7px;fill:none}
-#map .mk{fill:var(--acc);fill-opacity:1;stroke:#fff;stroke-width:1.5px}
-#map .mk.unv{fill:var(--panel);fill-opacity:.6;stroke:var(--acc);stroke-width:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:#FF7A45}a:hover{color:#FFA27A}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.in{max-width:1280px;margin:0 auto;padding-left:32px;padding-right:32px}
+@media(max-width:640px){.in{padding-left:18px;padding-right:18px}}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer}
+.pill.solid{background:var(--acc);color:var(--bg)}.pill.solid:hover{background:#FF7A45;color:var(--bg)}
+.pill.line{border:2px solid var(--line2);color:var(--ink);font-weight:500}.pill.line:hover{border-color:var(--acc);color:var(--ink)}
+/* header + hero */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.brand:hover{color:var(--ink)}
+.brand b{font:900 22px/1 Unbounded,sans-serif;letter-spacing:1px;display:block}.brand small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:5px;letter-spacing:.5px}
+nav{display:flex;flex-wrap:wrap;gap:4px;font-size:15px;align-items:center}
+nav a.nl{color:var(--ink);text-decoration:none;padding:12px 14px}nav a.nl:hover{color:var(--acc)}
+.hero{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-end;justify-content:space-between;padding-top:24px;padding-bottom:48px}
+.hero h1{margin:0;font:900 clamp(40px,6.4vw,84px)/.98 Unbounded,sans-serif;letter-spacing:-.02em;max-width:14ch;text-wrap:balance}
+.hero .lede{margin:16px 0 0;color:var(--mute);font-size:clamp(18px,1.8vw,22px);line-height:1.4;max-width:600px}
+.stats{display:flex;flex-wrap:wrap;gap:36px}.stats b{display:block;font:800 52px/1 Unbounded,sans-serif}.stats span{display:block;font-size:15px;color:var(--mute);margin-top:6px}
+/* atlas */
+#atlas{background:var(--bg2);border-top:1px solid var(--line)}
+.sec{padding-top:56px;padding-bottom:72px}
+h2.big{margin:0;font:800 44px/1 Unbounded,sans-serif}
+.atl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.atl-head p{margin:10px 0 0;font-size:16px;color:var(--mute);max-width:560px}
+.fields{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fields label{display:flex}
+.fields input,.fields select{font:16px 'Space Grotesk',sans-serif;height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--line2);background:var(--bg);color:var(--ink)}
+.fields input{width:240px}
+.fields select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23A8A39A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center}
+.tog{position:relative;font:500 16px 'Space Grotesk',sans-serif;min-height:46px;padding:0 18px 0 34px;border-radius:999px;border:2px dashed var(--line2);background:transparent;color:var(--ink);cursor:pointer}
+.tog::before{content:'✓';position:absolute;left:14px;opacity:0;color:var(--acc)}.tog[aria-pressed=true]{border-color:var(--acc)}.tog[aria-pressed=true]::before{opacity:1}
+.clr{font:500 16px 'Space Grotesk',sans-serif;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--mute);text-decoration:underline;cursor:pointer}
+.mapinfo{position:absolute;left:12px;bottom:12px;z-index:1000;display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:999px;background:rgba(14,15,16,.85);font-size:13px;color:var(--soft)}
+#rst{padding:0;border:0;background:none;color:#FF7A45;font:500 13px 'Space Grotesk',sans-serif;text-decoration:underline;cursor:pointer}#rst:hover{color:#FFA27A}#rst[hidden]{display:none}
+.duo{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px;align-items:stretch}
+@media(min-width:1148px){.duo{height:660px}}
+.mapbox{flex:999 1 640px;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;height:420px}
+@media(min-width:1148px){.mapbox{height:auto}}
+#map{position:absolute;inset:0}
+#map.leaflet-container{background:var(--bg);font:500 13px 'Space Grotesk',sans-serif}
+#map .land{fill:#2A2E30;fill-opacity:1;stroke:none}
+#map .border{stroke:var(--bg);stroke-width:.7px;fill:none}
+#map .mk{fill:var(--acc);fill-opacity:1;stroke:none}
+#map .mk.unv{fill:var(--acc);fill-opacity:0;stroke:var(--acc);stroke-width:2px}
 #map .mk.hid{display:none}
-#map .mk.sel{fill:#ffd36b;fill-opacity:1;stroke:#1b2124;stroke-width:2px}
-#map .leaflet-tooltip{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:4px 8px;font:500 13px Inter,sans-serif;box-shadow:none}
+#map .mk.sel{fill:var(--acc2);fill-opacity:1;stroke:#fff;stroke-width:2.5px}
+#map .leaflet-tooltip{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:4px 10px;font:500 13px 'Space Grotesk',sans-serif;box-shadow:none}
 #map .leaflet-tooltip-top:before{border-top-color:var(--ink)}
-#map .leaflet-bar{border:1px solid var(--line);box-shadow:none;border-radius:8px;overflow:hidden}
-#map .leaflet-bar a{background:var(--panel);color:var(--ink);border-bottom-color:var(--line);width:36px;height:36px;line-height:36px;font:600 20px/36px Inter}
-#map .leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--mute);font-size:11px}
-#map .leaflet-control-attribution a{color:var(--acc)}
-.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-input,select,button{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px}
-input{flex:1 1 200px}
-button{cursor:pointer;font-weight:500}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.list{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-height:620px;overflow:auto}
-.list h3{position:sticky;top:0;margin:0;padding:8px 16px;font:600 13px Inter;color:var(--mute);background:var(--panel);border-bottom:1px solid var(--line)}
-.item{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 16px;min-height:44px}
-.item:hover,.item.on{background:color-mix(in srgb,var(--acc) 12%,transparent)}
-.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 78px 78px 78px 96px;gap:12px;align-items:center}
-.item.row span:nth-child(2){color:var(--mute);font-size:14px}
-.pop.qual{color:light-dark(#4a5a8f,#9fb0ea)}.pop.acc{color:light-dark(#a8691a,#e0a24a)}.pop{color:var(--acc);letter-spacing:0;font-size:12px;white-space:nowrap}
-.head{position:sticky;top:0;z-index:1;background:var(--panel);border-bottom:1px solid var(--line);padding:0 16px}
-.th{border:0;background:none;padding:0;min-height:40px;text-align:left;font:600 13px Inter;color:var(--mute);border-radius:0}
-.th.on{color:var(--ink)}
-.item{cursor:pointer}.un{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.un a{color:var(--acc)}.un .no{color:var(--mute)}
-@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 62px 62px 62px}.pop{letter-spacing:0;font-size:11px}.row>:nth-child(2),.row>:nth-child(6){display:none}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;position:sticky;top:16px}
-.card h2{font:600 28px/1.1 Fraunces,serif;margin:0 0 4px}
-.card .meta{color:var(--mute);font-size:14px;margin:0 0 16px}
-.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.fix{margin:12px 0 0;font-size:13px;color:var(--mute)}.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:500}
-.ph{margin:-20px -20px 16px}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px 14px 0 0;background:var(--line)}.ph figcaption{font-size:12px;color:var(--mute);padding:6px 20px 0;overflow-wrap:anywhere}
-.hexmark{width:72px;height:72px;margin-bottom:12px}
-.note{font-size:14px;color:var(--mute);max-width:75ch}
-.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px;margin-top:16px}.src h3{margin:0 0 4px;font:600 16px Inter}.src p{margin:0}
-.empty{padding:24px 16px;color:var(--mute)}
-.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer;white-space:nowrap;padding:0 4px;flex:none}.chk input{min-height:0;width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--acc)}
-.lv{font-size:12px}.lv-verified{--lv:light-dark(#1f7a3a,#5fd17f)}.lv-unverified{--lv:var(--mute)}.lv{color:var(--lv)}
-.flag{font-size:14px;margin:0 0 8px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,#b0563a 14%,transparent);color:var(--ink)}.flag b{color:light-dark(#9a3f22,#f08a68)}.mm{font-size:12px;color:light-dark(#9a3f22,#f08a68)}
-
+#map .leaflet-bar{border:1px solid var(--line2);box-shadow:none;border-radius:10px;overflow:hidden}
+#map .leaflet-bar a{background:var(--bg2);color:var(--ink);border-bottom-color:var(--line2);width:36px;height:36px;line-height:36px;font:500 20px/36px 'Space Grotesk'}
+#map .leaflet-control-attribution{background:rgba(14,15,16,.8);color:var(--mute);font-size:11px}
+#map .leaflet-control-attribution a{color:#FF7A45}
+.card{flex:1 1 420px;background:var(--bg);border:1px solid #2C2F30;border-radius:20px;overflow:hidden auto;height:660px;scrollbar-width:thin;scrollbar-color:#3A3E40 transparent}
+.card .ph{display:block;width:100%;height:230px;object-fit:cover;background:var(--line)}
+.card .noph{height:230px;display:grid;place-items:center;background:var(--bg2)}
+.card .bd{padding:20px 24px 22px}
+.card .st{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}.card .st .ok{color:var(--acc)}
+.card h3{margin:6px 0 0;font:800 28px/1.05 Unbounded,sans-serif;overflow-wrap:anywhere}
+.card .ln{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--soft)}
+.card .mm{margin:10px 0 0;font-size:14px;color:var(--acc2)}
+.mts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mt{font-size:12px;color:var(--mute)}.mt .d{display:block;margin-top:2px;font-size:13px;color:var(--acc);letter-spacing:1px;white-space:nowrap}.mt .d.na{color:var(--faint);letter-spacing:0}
+.co{margin:14px 0 0;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.cp{margin-left:4px;padding:0;border:0;background:none;color:var(--mute);font:12px 'Space Grotesk',sans-serif;text-decoration:underline;cursor:pointer}.cp:hover{color:var(--ink)}
+.cta2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.more{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px}
+.cr{margin:4px 0 0;font-size:12px;color:var(--faint);overflow-wrap:anywhere}.cr a{color:var(--mute)}
+.fix{margin:6px 0 0;font-size:12px;color:var(--faint)}
+.tbl{margin-top:24px;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:auto;height:420px}
+.tbl .rows{min-width:760px}
+.r{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) 130px 130px 130px;gap:12px;align-items:center;padding:0 22px}
+.r.hd{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding-top:4px;padding-bottom:4px}
+.th{font:600 13px 'Space Grotesk',sans-serif;text-align:left;min-height:44px;padding:0;border:0;background:transparent;color:var(--mute);cursor:pointer}.th.on{color:var(--ink)}
+.item{width:100%;text-align:left;min-height:48px;padding-top:12px;padding-bottom:12px;border:0;border-bottom:1px solid #1C1E1F;background:transparent;color:var(--ink);font:15px 'Space Grotesk',sans-serif;cursor:pointer}
+.item:hover{background:#1A1C1D}.item.on{background:#2A1A12}
+.item .nm{font-weight:500}.item .tag{color:var(--faint);font-weight:400;font-size:13px}.item .tag.mmk{color:var(--acc)}
+.item .cn{color:var(--mute)}.item .dt{color:var(--acc);letter-spacing:1px;white-space:nowrap}
+.empty{padding:24px 22px;color:var(--mute)}
+@media(max-width:640px){.tbl .rows{min-width:0}.r{grid-template-columns:minmax(0,1fr) 92px}.r>:nth-child(2),.r>:nth-child(3),.r>:nth-child(5){display:none}.fields input{width:100%}.fields,.fields label{flex:1 1 100%}}
+/* why six */
+#why{background:var(--sand);color:var(--bg)}
+#why h2{margin:0;font:800 56px/.95 Unbounded,sans-serif}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;margin-top:36px}
+.steps b{display:block;font:900 64px/1 Unbounded,sans-serif;color:var(--rust)}.steps h3{margin:12px 0 0;font-size:20px}.steps p{margin:6px 0 0;font-size:16px;line-height:1.55}
+.above{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 40px;margin-top:48px;padding-top:32px;border-top:1px solid #CFC8BC}
+.above h3{margin:0;font-size:20px}.above p{margin:6px 0 0;font-size:16px;line-height:1.55;max-width:460px}
+.polys{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}.polys div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:#5A5650}.polys .six{color:var(--rust);font-weight:700}
+/* hex gallery */
+#gallery{padding:56px 0 40px;overflow:hidden}
+.hrow{display:flex;justify-content:center;gap:6px}.hrow+.hrow{margin-top:-42px}.hrow.odd{transform:translateX(87px)}
+.hx{position:relative;flex:none;width:168px;height:194px;padding:0;border:0;cursor:pointer;background:var(--bg);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hx.on{background:var(--acc)}
+.hx .fill{position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);overflow:hidden;background:#1D2021}.hx.on .fill{inset:5px}
+.hx img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.hx:hover img{transform:scale(1.06)}
+.hx .sh{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(transparent,rgba(10,11,12,.92))}
+.hx .t{position:absolute;left:20px;right:20px;bottom:46px;text-align:center;font:700 14px/1.15 'Space Grotesk',sans-serif;color:#fff}
+.hx .c{position:absolute;left:20px;right:20px;bottom:30px;text-align:center;font:500 12px 'Space Grotesk',sans-serif;color:var(--soft)}
+@media(max-width:640px){.hx{width:120px;height:139px}.hrow+.hrow{margin-top:-30px}.hrow.odd{transform:translateX(63px)}.hx .t{font-size:12px;bottom:34px;left:12px;right:12px}.hx .c{font-size:11px;bottom:20px}}
+/* about, add, footer */
+#about h2{margin:0;font:800 36px/1 Unbounded,sans-serif}
+#about>p{margin:14px 0 0;font-size:17px;line-height:1.55;color:var(--soft);max-width:760px}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:28px;font-size:15px;line-height:1.55;color:var(--mute)}.ab h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.add{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;background:var(--acc);color:var(--bg);border-radius:28px;padding:clamp(28px,4vw,48px)}
+.add h2{margin:0;font:900 clamp(32px,4vw,48px)/.95 Unbounded,sans-serif}.add p{margin:14px 0 0;font-size:18px;line-height:1.5;max-width:560px}
+.add .acts{display:flex;flex-wrap:wrap;gap:10px}
+.add .pill{min-height:52px;padding:0 26px}.add .dk{background:var(--bg);color:var(--ink)}.add .dk:hover{color:var(--acc)}.add .ol{border:2px solid var(--bg);color:var(--bg);background:transparent;font:700 16px 'Space Grotesk',sans-serif}.add .ol:hover{background:rgba(14,15,16,.1);color:var(--bg)}
+.add :focus-visible{outline-color:var(--bg)}
+footer{border-top:1px solid var(--line)}
+footer .in{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
 </style></head><body>
-<header class="band">
-<svg class="pat" aria-hidden="true"><defs><pattern id="hx" width="56" height="97" patternUnits="userSpaceOnUse"><path d="M28 0l28 16v32L28 64 0 48V16zM28 64l28 16v32M28 64L0 80v32" fill="none" stroke="#3a454a" stroke-width="2"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx)"/></svg>
-<div class="in"><div><h1>Six sides</h1><p>Basalt columns and other columnar jointing around the world.</p></div><div class="count" id="cnt">0<small>verified sites</small></div></div>
+
+<header class="in top">
+<a href="#top" class="brand"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2L24.39 8V20L14 26L3.61 20V8Z" fill="none" stroke="#FF5A1F" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 8L19.2 11V17L14 20L8.8 17V11Z" fill="#FF5A1F"/></svg><span><b>SIX SIDES</b><small>The Column Atlas</small></span></a>
+<nav aria-label="Main"><a class="nl" href="#atlas">The atlas</a><a class="nl" href="#why">Why six?</a><a class="nl" href="#about">About the data</a><a class="pill solid" href="https://github.com/cl3m/six-sides/issues/new?template=site.yml" target="_blank" rel="noopener">Suggest a site</a></nav>
 </header>
-<main class="band"><div class="wrap">
-<div id="map"></div>
-<div class="grid">
-<section>
-<div class="tools"><input id="q" type="search" placeholder="Search site or country" aria-label="Search"><select id="reg" aria-label="Country"><option value="">All countries</option></select></div>
-<div class="tools"><label class="chk"><input type="checkbox" id="unv"><span>Show unverified sites (<span id="unvn">0</span>)</span></label><label class="chk"><input type="checkbox" id="mmk"><span>Only man-made (<span id="mmn">0</span>)</span></label><button id="clr" type="button">Clear</button><span id="nres" class="note" style="align-self:center"></span></div>
-<div class="list" id="list"></div>
-</section>
-<aside class="card" id="card"></aside>
+
+<section id="top" class="in hero">
+<div style="flex:1 1 560px">
+<h1>Where lava cooled into columns</h1>
+<p class="lede">Pinned, photographed and sourced, so you can go and stand among them.</p>
 </div>
-<section style="margin-top:32px">
-<h2 style="font:600 28px/1.1 Fraunces,serif;margin:0 0 8px">About the atlas</h2>
-<p class="note">When a thick lava flow cools, it shrinks and cracks into long columns, most often with five or six sides. This atlas maps where you can see them.</p>
-<div class="src">
-<div><h3>Sites</h3><p class="note">Mostly from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_places_with_columnar_jointed_volcanics" target="_blank" rel="noopener">list of columnar jointed volcanics</a>, plus geopark pages, field notes and OpenStreetMap features tagged <a id="ovp" href="#" target="_blank" rel="noopener">columnar_jointing</a>. Some are not basalt but other volcanic rocks that crack the same way.</p></div>
-<div><h3>Verified or not</h3><p class="note">A site is <b>verified</b> when its pin is within ~100 m of the columns and a photo or source shows them. Unverified sites are hidden until you tick "Show unverified sites". ⚒ marks columns moved or arranged by people, or imitations made to look like them.</p></div>
-<div><h3>Scores</h3><p class="note">Popularity, columns and access are rough editorial estimates from 0 to 5 dots, not measurements. A dash means not scored yet.</p></div>
-<div><h3>Photos</h3><p class="note">From Wikimedia Commons or taken by contributors, each credited on its card.</p></div>
-<div><h3>Help</h3><p class="note">Know a site, a better pin or a photo? <a href="https://github.com/cl3m/six-sides/issues/new?template=site.yml" target="_blank" rel="noopener">Suggest it</a> or edit the data on <a href="https://github.com/cl3m/six-sides" target="_blank" rel="noopener">GitHub</a>.</p></div>
+<div class="stats"><div><b id="st-v">0</b><span>verified sites</span></div><div><b id="st-c">0</b><span>countries</span></div><div><b id="st-p">0</b><span>photographed</span></div></div>
+</section>
+
+<section id="atlas"><div class="in sec">
+<div class="atl-head">
+<h2 class="big">The atlas</h2>
+<div class="fields" role="group" aria-label="Search and filters"><label><span class="vh">Search</span><input id="q" type="search" placeholder="Search site or country"></label><label><span class="vh">Country</span><select id="reg"><option value="">All countries</option></select></label><button type="button" class="tog" id="unv" aria-pressed="false">Unverified (<span id="unvn">0</span>)</button><button type="button" class="tog" id="mmk" aria-pressed="false">Man-made (<span id="mmn">0</span>)</button><button type="button" class="clr" id="clr">Clear</button></div>
+</div>
+<div class="duo">
+<div class="mapbox"><div id="map" role="region" aria-label="World map of sites"></div><div class="mapinfo"><span id="nres" aria-live="polite"></span><button type="button" id="rst" hidden>Zoom out to show selected site</button></div></div>
+<article class="card" id="card" aria-live="polite"></article>
+</div>
+<div class="tbl"><div class="rows" id="list"></div></div>
+</div></section>
+
+<section id="why"><div class="in" style="padding-top:72px;padding-bottom:72px">
+<h2>Why six?</h2>
+<div class="steps">
+<div><b>1,150°</b><h3>Lava pools</h3><p>A thick flow fills a valley and stops. Still, deep and slow to cool: the perfect setup.</p></div>
+<div><b>~850°</b><h3>The rock shrinks</h3><p>Already solid but still glowing, it contracts as it cools. Cracks open from the top and bottom and creep inward.</p></div>
+<div><b>120°</b><h3>Hexagons win</h3><p>Cracks that meet at 120° release the most strain for the least effort. Like a honeycomb, six sides is the cheapest way to tile a surface.</p></div>
+</div>
+<div class="above">
+<div style="flex:1 1 360px"><h3>Seen from above</h3><p>Most columns have <strong style="color:#C23D0B">6 sides</strong>; some have 4, 5, 7 or 8.</p></div>
+<div class="polys" role="img" aria-label="Column cross-sections with 4 to 8 sides; 6 sides is the most common">
+<div><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="#0E0F10" stroke-width="2"/></svg>4 sides</div>
+<div><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 20.9,-6.8 12.9,17.8 -12.9,17.8 -20.9,-6.8" fill="none" stroke="#0E0F10" stroke-width="2"/></svg>5 sides</div>
+<div class="six"><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 19.1,-11 19.1,11 0,22 -19.1,11 -19.1,-11" fill="#C23D0B" stroke="#C23D0B" stroke-width="2"/></svg>6 sides</div>
+<div><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 17.2,-13.7 21.4,4.9 9.5,19.8 -9.5,19.8 -21.4,4.9 -17.2,-13.7" fill="none" stroke="#0E0F10" stroke-width="2"/></svg>7 sides</div>
+<div><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 15.6,-15.6 22,0 15.6,15.6 0,22 -15.6,15.6 -22,0 -15.6,-15.6" fill="none" stroke="#0E0F10" stroke-width="2"/></svg>8 sides</div>
+</div>
+</div>
+</div></section>
+
+<section id="about" class="in" style="padding-top:72px;padding-bottom:24px">
+<h2>About the atlas</h2>
+<p>When a thick lava flow cools, it cracks into columns, usually with five or six sides. This atlas maps where you can see them.</p>
+<div class="ab">
+<div><h3>Sites</h3>Mostly Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_places_with_columnar_jointed_volcanics" target="_blank" rel="noopener">list of columnar jointed volcanics</a>, plus geopark pages, field notes and OpenStreetMap features tagged <a id="ovp" href="#" target="_blank" rel="noopener">columnar_jointing</a>. Some sites are other volcanic rocks that crack the same way.</div>
+<div><h3>Verified or not</h3>Verified means the site has a precise location and a photo or source shows the columns. Unverified sites stay hidden until you show them. ⚒ marks moved, arranged or imitation columns.</div>
+<div><h3>Scores</h3>Popularity, columns and access are editorial estimates shown as 0–5 dots, not measurements. A dash means not scored yet.</div>
+<div><h3>Photos</h3>From Wikimedia Commons or contributors, credited on each card.</div>
 </div>
 </section>
-</div></main>
-<footer class="wrap" style="padding:0 max(5vw,16px) 24px"><p class="note" style="font-size:12px;margin:0 auto;text-align:center">Some pins and links © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Site data CC BY-SA 4.0.</p></footer>
+
+<section id="gallery" aria-label="Featured sites"></section>
+
+<section class="in" style="padding-top:48px;padding-bottom:80px">
+<div class="add">
+<div style="flex:1 1 480px"><h2>Know a column we missed?</h2><p>Many sites still need a precise location, a source or a photo. Suggest a site, a better pin or a photo, or edit the data directly on GitHub.</p></div>
+<div class="acts"><a class="pill dk" href="https://github.com/cl3m/six-sides/issues/new?template=site.yml" target="_blank" rel="noopener">Suggest a site</a><a class="pill ol" href="https://github.com/cl3m/six-sides" target="_blank" rel="noopener">Edit on GitHub</a><button type="button" class="pill ol" id="geo">Download all as GeoJSON</button></div>
+</div>
+</section>
+
+<footer><div class="in">
+<span>Six Sides: The Column Atlas · site data CC BY-SA 4.0 · code MIT</span>
+<span>Some pins and links © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · photos keep their own licenses</span>
+</div></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
 <script>
@@ -108,16 +198,18 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error('data.json: HTTP '+r.status
 const S=DATA.map(d=>({id:d.id,n:d.name,c:d.country,la:d.lat,lo:d.lon,sc:d.popularity??null,qu:d.columns??null,ac:d.access??null,
  un:d.unesco?{k:d.unesco.kind,t:d.unesco.kind+': '+d.unesco.title,u:d.unesco.url}:null,
  ph:d.photo?{a:d.photo.author,l:d.photo.license,u:d.photo.source,v:d.photo.v}:null,
- osm:d.osm||null,wp:d.wikipedia||null,lv:d.level,mm:d.setting==='man-made',loc:d.location,ev:d.evidence,src:d.sources||[],ck:d.checked||null,desc:d.description||''}));
+ osm:d.osm||null,wp:d.wikipedia||null,lv:d.level,mm:d.setting==='man-made',loc:d.location,ev:d.evidence,src:d.sources||[],desc:d.description||''}));
 const lvl=v=>v>=90?5:v>=75?4:v>=50?3:v>=30?2:v>=10?1:0;
-S.forEach(s=>{s.p=s.sc==null?null:lvl(s.sc);s.a=s.ac==null?null:lvl(s.ac);s.q=s.qu==null?null:lvl(s.qu)});
-const dots=p=>'●'.repeat(p)+'○'.repeat(5-p);
-let sortK='p',sortD=-1;
+const dots=v=>v==null?'—':'●'.repeat(lvl(v))+'○'.repeat(5-lvl(v));
+const WORDS={Popularity:['Little known','Little known','Regional favourite','Well known','Famous','World famous'],Columns:['Modest','Modest','Worth a look','Impressive','Spectacular','Exceptional'],Access:['Expedition','Very hard','A real effort','Short hike','Easy walk','Roadside']};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
-$('cnt').firstChild.nodeValue=S.filter(s=>s.lv==='verified').length;
+const HEX='<svg width="96" height="96" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2L24.39 8V20L14 26L3.61 20V8Z" fill="none" stroke="#3A3E40" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 8L19.2 11V17L14 20L8.8 17V11Z" fill="#3A3E40"/></svg>';
+let sortK='p',sortD=-1,showU=false,onlyM=false,cur=-1,map=null,MK=[],VIS=null;
+const V=S.filter(s=>s.lv==='verified');
+$('st-v').textContent=V.length;$('st-c').textContent=new Set(V.map(s=>s.c)).size;$('st-p').textContent=S.filter(s=>s.ph).length;
+$('unvn').textContent=S.filter(s=>s.lv==='unverified').length;$('mmn').textContent=S.filter(s=>s.mm).length;
 $('reg').innerHTML+=[...new Set(S.map(s=>s.c))].sort((a,b)=>a.localeCompare(b)).map(c=>`<option>${esc(c)}</option>`).join('');
-let map=null,cur=-1,MK=[];
 try{
  map=L.map('map',{minZoom:1,maxZoom:9,zoomSnap:0.5,zoomDelta:0.5,wheelPxPerZoomLevel:120,maxBounds:[[-88,-220],[88,220]],maxBoundsViscosity:.8});
  map.attributionControl.setPrefix(false).addAttribution('Outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
@@ -130,64 +222,93 @@ try{
   L.geoJSON(fix(topojson.feature(t,t.objects.land)),{...o,style:{className:'land'}}).addTo(map);
   L.geoJSON(fix(topojson.mesh(t,t.objects.countries,(a,b)=>a!==b)),{...o,style:{className:'border'}}).addTo(map);
  }).catch(e=>console.error('world outline',e));
- map.fitBounds(L.latLngBounds(S.map(s=>[s.la,s.lo])),{padding:[24,24]});
+ map.fitBounds(L.latLngBounds(S.map(s=>[s.la,s.lo])),{padding:[24,24],animate:false});
  MK=S.map((s,i)=>L.circleMarker([s.la,s.lo],{radius:5,className:'mk',bubblingMouseEvents:false})
   .bindTooltip(esc(s.n)+' · '+esc(s.c),{direction:'top',offset:[0,-6]})
-  .on('click',()=>show(i,false)).on('mouseover',()=>{if(i!==cur)show(i,false)}).addTo(map));
+  .on('click',()=>show(i)).on('mouseover',()=>{if(i!==cur&&!scrolling)show(i)}).addTo(map));
 }catch(err){map=null;$('map').innerHTML='<p class="empty">The map could not load. The list below still works.</p>'}
-const links=s=>{const q=encodeURIComponent(s.n.replace(/ \(region\)/,'')+' '+s.c);return [
- ['Photos (Commons)','https://commons.wikimedia.org/w/index.php?search='+q+'&title=Special:MediaSearch&type=image'],
- [s.wp?'Wikipedia':'Wikipedia (search)',s.wp||'https://en.wikipedia.org/w/index.php?search='+q],
- ['OpenStreetMap',s.osm||`https://www.openstreetmap.org/?mlat=${s.la}&mlon=${s.lo}#map=14/${s.la}/${s.lo}`],
- ['Google Maps',`https://www.google.com/maps/search/?api=1&query=${s.la},${s.lo}`]].concat(s.un?[['UNESCO '+s.un.k,s.un.u]]:[],s.src.filter(u=>u!==s.wp).map(u=>['Source: '+new URL(u).hostname.replace(/^www\./,''),u]))};
-const fixUrl=s=>'https://github.com/cl3m/six-sides/issues/new?'+new URLSearchParams({template:'site.yml',title:'Site: '+s.n,kind:'Fix an existing site',name:s.n+', '+s.c,where:s.la+', '+s.lo,notes:'Site ID: '+s.id+'\n\n'});
-const hex='<svg class="hexmark" viewBox="0 0 72 72" aria-hidden="true"><g fill="var(--acc)"><path d="M36 4l14 8v16l-14 8-14-8V12z" opacity=".9"/><path d="M20 30l14 8v16l-14 8-14-8V38z" opacity=".6"/><path d="M52 30l14 8v16l-14 8-14-8V38z" opacity=".75"/></g></svg>';
 const mEl=i=>MK[i]?MK[i].getElement():null;
-let VIS=null;
-const LV={verified:['●','Verified'],unverified:['○','Unverified']};
-const NU=S.filter(s=>s.lv==='unverified').length,NM=S.filter(s=>s.mm).length;
+// Offer a reset when the selected site's pin is outside the current map view
+const fitAll=()=>{const pts=[...(VIS||[])].concat(cur>=0?[cur]:[]).map(i=>[S[i].la,S[i].lo]);if(map&&pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[24,24],animate:false})};
+const checkOff=()=>{$('rst').hidden=!(map&&cur>=0&&!map.getBounds().contains([S[cur].la,S[cur].lo]))};
+if(map)map.on('moveend',checkOff);
+const fixUrl=s=>'https://github.com/cl3m/six-sides/issues/new?'+new URLSearchParams({template:'site.yml',title:'Site: '+s.n,kind:'Fix an existing site',name:s.n+', '+s.c,where:s.la+', '+s.lo,notes:'Site ID: '+s.id+'\n\n'});
+const status=s=>s.mm?'⚒ Man-made':s.lv==='verified'?'✓ Verified':'Unverified · '+(s.loc!=='exact'?'approximate pin':'no photo or source yet');
+const meter=(label,v)=>`<div class="mt" title="${label}: ${v==null?'not rated yet':WORDS[label][lvl(v)].toLowerCase()} (rough estimate)">${label}<span class="d${v==null?' na':''}">${v==null?'—':dots(v)}</span></div>`;
 const hashParts=()=>decodeURIComponent(location.hash.slice(1)).split('&');
 const fromHash=()=>{const id=hashParts()[0];return id?S.findIndex(s=>s.id===id):-1};
-const writeHash=()=>{if(cur<0)return;const h='#'+S[cur].id+($('unv').checked?'&unverified':'')+($('mmk').checked?'&manmade':'');if(location.hash!==h)history.replaceState(null,'',h)};
-function show(i,focus){
- const prev=cur;cur=i;writeHash();if(VIS&&prev>=0&&!VIS.has(prev)){const pe=mEl(prev);if(pe)pe.classList.add('hid')}const s=S[i];
- document.title=s.n+' · Six sides';
- const ph=s.ph;
- $('card').innerHTML=(ph?`<figure class="ph"><img src="photos/${s.id}.jpg?v=${ph.v}" alt="${esc(s.n)}"><figcaption>${esc(ph.a||'Unknown author')} · ${esc(ph.l||'')}${ph.u?` · <a href="${esc(ph.u)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:''}</figcaption></figure>`:hex)+`<h2>${esc(s.n)}</h2>${s.mm?'<p class="flag">⚒ <b>Man-made:</b> columns moved or arranged by people, or an imitation, not a natural outcrop.</p>':''}${s.desc?`<p class="desc">${esc(s.desc).replace(/\n\n+/g,'</p><p class="desc">')}</p>`:''}<p class="meta">${esc(s.c)} · popularity ${s.p==null?'unknown':`<span title="${s.p} of 5">${dots(s.p)}</span>`} · columns ${s.q==null?'unknown':`<span title="${s.q} of 5">${dots(s.q)}</span>`} · access ${s.a==null?'unknown':`<span title="${s.a} of 5">${dots(s.a)}</span>`} · ${s.la}, ${s.lo}${s.loc==='exact'?'':' (approx.)'}</p><div class="links">${links(s).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div><p class="fix"><a href="${esc(fixUrl(s))}" target="_blank" rel="noopener">Suggest a fix</a> for this site: a better pin, a photo or a source.</p>`;
+const writeHash=()=>{if(cur<0)return;const h='#'+S[cur].id+(showU?'&unverified':'')+(onlyM?'&manmade':'');if(location.hash!==h)history.replaceState(null,'',h)};
+const setFlags=(u,m)=>{showU=u;onlyM=m;$('unv').setAttribute('aria-pressed',u);$('mmk').setAttribute('aria-pressed',m)};
+function show(i){
+ const prev=cur;cur=i;writeHash();if(VIS&&prev>=0&&!VIS.has(prev)){const pe=mEl(prev);if(pe)pe.classList.add('hid')}
+ const s=S[i],ph=s.ph;
+ document.title=s.n+' · Six Sides';
+ const src=s.src[0]||s.wp,extra=[[s.wp?'Wikipedia':'Search Wikipedia',s.wp||'https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(s.n+' '+s.c)]].concat([['More photos','https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(s.n.replace(/ \(region\)/,'')+' '+s.c)+'&title=Special:MediaSearch&type=image']],s.un?[['UNESCO '+s.un.k,s.un.u]]:[],s.src.slice(1).map(u=>['Source: '+new URL(u).hostname.replace(/^www\./,''),u]));
+ const ext=(t,u,c)=>`<a${c?` class="${c}"`:''} href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+ $('card').innerHTML=(ph?`<img class="ph" src="photos/${s.id}.jpg?v=${ph.v}" alt="${esc(s.n)}">`:`<div class="noph">${HEX}</div>`)
+  +`<div class="bd"><div class="st"><span>${esc(s.c)}</span><span class="${s.lv==='verified'?'ok':''}">${status(s)}</span></div><h3>${esc(s.n)}</h3>`
+  +(s.mm?'<p class="mm">⚒ Columns moved or arranged by people, or an imitation, not a natural outcrop.</p>':'')
+  +(s.desc?`<p class="ln">${esc(s.desc).replace(/\n\n+/g,'</p><p class="ln">')}</p>`:'')
+  +`<div class="mts">${meter('Popularity',s.sc)}${meter('Columns',s.qu)}${meter('Access',s.ac)}</div>`
+  +`<div class="cta2">${ext('Location',s.osm||`https://www.openstreetmap.org/?mlat=${s.la}&mlon=${s.lo}#map=15/${s.la}/${s.lo}`,'pill solid')}${src?ext(s.src.length?'Source':'Wikipedia',src,'pill line'):ext('Search Wikipedia',extra[0][1],'pill line')}</div>`
+  +`<div class="more">${extra.filter(([,u])=>u!==(src||extra[0][1])).map(([t,u])=>ext(t,u)).join('')}</div>`
+  +`<p class="co">Coordinates: ${s.la}, ${s.lo} <button type="button" class="cp" data-c="${s.la}, ${s.lo}">Copy</button></p>`
+  +`<p class="cr">${ph?`Photo: ${esc(ph.a||'Unknown author')} · ${esc(ph.l||'')}${ph.u?` · <a href="${esc(ph.u)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:''}`:'No photo yet · help by sending one'}</p>`
+  +`<p class="fix"><a href="${esc(fixUrl(s))}" target="_blank" rel="noopener">Suggest a fix</a> for this site: a better pin, a photo or a source.</p></div>`;
+ $('card').scrollTop=0;
  document.querySelectorAll('.item').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ document.querySelectorAll('.hx').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
  if(map){document.querySelectorAll('#map .sel').forEach(e=>e.classList.remove('sel'));
   if(prev>=0&&MK[prev])MK[prev].setRadius(5);
-  const el=mEl(i);
-  if(el){el.classList.add('sel');MK[i].setRadius(8).bringToFront()}
-  if(focus)map.flyTo([s.la,s.lo],13)}
+  const el=mEl(i);if(el){el.classList.add('sel');MK[i].setRadius(8).bringToFront()}}
+ checkOff();
 }
 function render(){
  const q=$('q').value.trim().toLowerCase(),c=$('reg').value;
- const su=$('unv').checked,sm=$('mmk').checked;
- const f=S.map((s,i)=>({s,i})).filter(({s})=>(su||s.lv!=='unverified')&&(!sm||s.mm)&&(!c||s.c===c)&&(!q||(s.n+' '+s.c).toLowerCase().includes(q)));
- const vis=new Set(f.map(x=>x.i));VIS=vis;
- if(map)S.forEach((s,i)=>{const el=mEl(i);if(el){el.classList.toggle('hid',!vis.has(i)&&i!==cur);el.classList.toggle('unv',s.lv==='unverified')}});
- $('nres').textContent=f.length+' of '+S.length+' sites';
- const cmp={n:(a,b)=>a.s.n.localeCompare(b.s.n),c:(a,b)=>a.s.c.localeCompare(b.s.c)||a.s.n.localeCompare(b.s.n),q:(a,b)=>(a.s.qu-b.s.qu)||b.s.n.localeCompare(a.s.n),a:(a,b)=>(a.s.ac-b.s.ac)||b.s.n.localeCompare(a.s.n),p:(a,b)=>(a.s.sc-b.s.sc)||b.s.n.localeCompare(a.s.n),u:(a,b)=>((a.s.un?a.s.un.k:'').localeCompare(b.s.un?b.s.un.k:''))||b.s.n.localeCompare(a.s.n)}[sortK];
- f.sort((a,b)=>{const nk={a:'ac',q:'qu',p:'sc',u:'un'}[sortK];if(nk){const x=a.s[nk]==null,y=b.s[nk]==null;if(x||y)return x-y||a.s.n.localeCompare(b.s.n)}return sortD*cmp(a,b)});
- const th=(k,t)=>`<button class="th${sortK===k?' on':''}" data-k="${k}">${t}${sortK===k?(sortD>0?' ↑':' ↓'):''}</button>`;
- let html=`<div class="row head">${th('n','Site')}${th('c','Country')}${th('p','Popularity')}${th('q','Columns')}${th('a','Access')}${th('u','Unesco')}</div>`;
- html+=f.length?f.map(({s,i})=>`<div class="item row${i===cur?' on':''}" role="button" tabindex="0" data-i="${i}"><span><span class="lv lv-${s.lv}" title="${LV[s.lv][1]}">${LV[s.lv][0]}</span> ${esc(s.n)}${s.mm?' <span class="mm" title="Man-made">⚒</span>':''}</span><span>${esc(s.c)}</span><span class="pop" title="${s.p==null?'unknown':s.p+' of 5'}">${s.p==null?'—':dots(s.p)}</span><span class="pop qual" title="${s.q==null?'unknown':s.q+' of 5'}">${s.q==null?'—':dots(s.q)}</span><span class="pop acc" title="${s.a==null?'unknown':s.a+' of 5'}">${s.a==null?'—':dots(s.a)}</span><span class="un">${s.un?`<a href="${esc(s.un.u)}" target="_blank" rel="noopener" title="${esc(s.un.t)}">${esc(s.un.k)}</a>`:'<span class="no">—</span>'}</span></div>`).join(''):'<p class="empty">No sites match.</p>';
- $('list').innerHTML=html;
+ const f=S.map((s,i)=>({s,i})).filter(({s})=>(showU||s.lv!=='unverified')&&(!onlyM||s.mm)&&(!c||s.c===c)&&(!q||(s.n+' '+s.c).toLowerCase().includes(q)));
+ VIS=new Set(f.map(x=>x.i));
+ if(map)S.forEach((s,i)=>{const el=mEl(i);if(el){el.classList.toggle('hid',!VIS.has(i)&&i!==cur);el.classList.toggle('unv',s.lv==='unverified')}});
+ $('nres').textContent=f.length===S.length?`All ${S.length} sites`:`Showing ${f.length} of ${S.length} sites`;
+ const key={n:'n',c:'c',p:'sc',q:'qu',a:'ac'}[sortK];
+ f.sort((a,b)=>{const x=a.s[key],y=b.s[key];if(x==null||y==null)return (x==null)-(y==null)||a.s.n.localeCompare(b.s.n);return sortD*(typeof x==='string'?x.localeCompare(y):(x-y)||b.s.n.localeCompare(a.s.n))});
+ const th=(k,t)=>`<button type="button" class="th${sortK===k?' on':''}" data-k="${k}">${t}${sortK===k?(sortD>0?' ↑':' ↓'):''}</button>`;
+ $('list').innerHTML=`<div class="r hd">${th('n','Site')}${th('c','Country')}${th('p','Popularity')}${th('q','Columns')}${th('a','Access')}</div>`
+  +(f.length?f.map(({s,i})=>`<button type="button" class="item r${i===cur?' on':''}" data-i="${i}"><span class="nm">${esc(s.n)}${s.mm?' <span class="tag mmk" title="Man-made">⚒</span>':s.lv==='unverified'?' <span class="tag">unverified</span>':''}</span><span class="cn">${esc(s.c)}</span><span class="dt" title="Popularity">${dots(s.sc)}</span><span class="dt" title="Columns">${dots(s.qu)}</span><span class="dt" title="Access">${dots(s.ac)}</span></button>`).join(''):'<p class="empty">No sites match.</p>');
 }
-$('list').addEventListener('click',e=>{const t=e.target.closest('.th');if(t){const k=t.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='n'||k==='c'?1:-1}render();return}const b=e.target.closest('.item');if(b){show(+b.dataset.i,false)}});
-$('list').addEventListener('keydown',e=>{const b=e.target.closest('.item');if(b&&e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+b.dataset.i,false)}});
-$('list').addEventListener('mouseover',e=>{const b=e.target.closest('.item');if(b&&+b.dataset.i!==cur)show(+b.dataset.i,false)});
-$('clr').addEventListener('click',()=>{['q','reg'].forEach(id=>$(id).value='');$('unv').checked=$('mmk').checked=false;render();writeHash()});
-$('mmk').addEventListener('change',()=>{render();writeHash()});
-$('unv').addEventListener('change',()=>{render();writeHash()});
-$('unvn').textContent=NU;$('mmn').textContent=NM;
-const flagsFromHash=()=>{const p=hashParts(),h=fromHash(),u=p.includes('unverified')||(h>=0&&S[h].lv==='unverified'),m=p.includes('manmade'),ch=u!==$('unv').checked||m!==$('mmk').checked;$('unv').checked=u;$('mmk').checked=m;return ch};
-$('q').addEventListener('input',render);$('reg').addEventListener('change',render);
+// Hexagon gallery: 24 random verified sites with a photo, new on each visit
+const G=S.map((s,i)=>({s,i})).filter(({s})=>s.ph&&s.lv==='verified');
+for(let k=G.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[G[k],G[j]]=[G[j],G[k]]}G.length=Math.min(G.length,24);
+$('gallery').innerHTML=[0,1,2].map(r=>`<div class="hrow${r%2?' odd':''}">${G.slice(r*8,r*8+8).map(({s,i})=>`<button type="button" class="hx" data-i="${i}" aria-label="${esc(s.n)}, ${esc(s.c)}"><span class="fill"><img src="photos/${s.id}.jpg?v=${s.ph.v}" alt="" loading="lazy"><span class="sh"></span><span class="t">${esc(s.n.split(',')[0])}</span><span class="c">${esc(s.c)}</span></span></button>`).join('')}</div>`).join('');
+$('gallery').addEventListener('click',e=>{const b=e.target.closest('.hx');if(!b)return;const i=+b.dataset.i;$('q').value='';$('reg').value='';setFlags(false,false);render();show(i);if(map)map.setView([S[i].la,S[i].lo],4,{animate:false});document.querySelector('.duo').scrollIntoView({behavior:'smooth',block:'center'})});
+$('list').addEventListener('click',e=>{const t=e.target.closest('.th');if(t){const k=t.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='n'||k==='c'?1:-1}render();return}const b=e.target.closest('.item');if(b)show(+b.dataset.i)});
+// Hover selects a row only when the pointer rests on it, and never while the page is scrolling
+let scrolling=0,hoverT=0;
+document.addEventListener('scroll',()=>{clearTimeout(scrolling);clearTimeout(hoverT);scrolling=setTimeout(()=>{scrolling=0},400)},{passive:true,capture:true});
+$('list').addEventListener('mouseover',e=>{const b=e.target.closest('.item');clearTimeout(hoverT);if(!b||scrolling||+b.dataset.i===cur)return;hoverT=setTimeout(()=>{if(!scrolling&&b.isConnected&&b.matches(':hover'))show(+b.dataset.i)},80)});
+$('list').addEventListener('mouseleave',()=>clearTimeout(hoverT));
+// When the page is scrolled above the atlas, bring it to the top so results are in view
+const toAtlas=()=>{const a=$('atlas');if(a.getBoundingClientRect().top>1)a.scrollIntoView({behavior:'smooth',block:'start'})};
+$('unv').addEventListener('click',()=>{setFlags(!showU,onlyM);render();writeHash();toAtlas()});
+$('mmk').addEventListener('click',()=>{setFlags(showU,!onlyM);render();writeHash();toAtlas()});
+$('clr').addEventListener('click',()=>{$('q').value='';$('reg').value='';setFlags(false,false);render();writeHash();toAtlas();if(map)map.fitBounds(L.latLngBounds(S.map(s=>[s.la,s.lo])),{padding:[24,24],animate:false})});
+$('card').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(_){b.textContent='Blocked'}setTimeout(()=>{if(b.isConnected)b.textContent='Copy'},1500)});
+$('rst').addEventListener('click',fitAll);
+$('q').addEventListener('input',()=>{render();toAtlas()});$('reg').addEventListener('change',()=>{
+ const c=$('reg').value,inC=S.filter(s=>!c||s.c===c);
+ // A country with only unverified sites shows them rather than an empty map
+ if(c&&!showU&&!inC.some(s=>s.lv==='verified'))setFlags(true,onlyM);
+ render();writeHash();toAtlas();
+ const pts=inC.filter(s=>(showU||s.lv!=='unverified')&&(!onlyM||s.mm)).map(s=>[s.la,s.lo]);
+ if(map&&pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:c?6:9,animate:false});
+});
 $('ovp').href='https://overpass-turbo.eu/?Q='+encodeURIComponent('[out:json][timeout:60];\nnwr["geological"="columnar_jointing"];\nout center;')+'&R';
+$('geo').addEventListener('click',()=>{
+ const gj={type:'FeatureCollection',features:S.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lo,s.la]},properties:{id:s.id,name:s.n,country:s.c,level:s.lv,location:s.loc,evidence:s.ev,osm:s.osm,wikipedia:s.wp}}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(gj)],{type:'application/geo+json'}));a.download='six-sides.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+const flagsFromHash=()=>{const p=hashParts(),h=fromHash(),u=p.includes('unverified')||(h>=0&&S[h].lv==='unverified'),m=p.includes('manmade'),ch=u!==showU||m!==onlyM;setFlags(u,m);return ch};
 flagsFromHash();
-render();{const h=fromHash();show(h>=0?h:S.findIndex(s=>s.n==="Giant's Causeway"),false);if(h>=0){const b=document.querySelector(`.item[data-i="${h}"]`);if(b){const l=$('list');l.scrollTop+=b.getBoundingClientRect().top-l.getBoundingClientRect().top-l.clientHeight/2}}}
-window.addEventListener('hashchange',()=>{const h=fromHash();if(flagsFromHash())render();if(h>=0&&h!==cur)show(h,false)});
+render();{const h=fromHash();show(h>=0?h:S.findIndex(s=>s.n==="Giant's Causeway"));if(h>=0){const b=document.querySelector(`.item[data-i="${h}"]`);if(b){const l=$('list').parentNode;l.scrollTop+=b.getBoundingClientRect().top-l.getBoundingClientRect().top-l.clientHeight/2}}}
+window.addEventListener('hashchange',()=>{const h=fromHash();if(flagsFromHash())render();if(h>=0&&h!==cur)show(h)});
 }).catch(e=>{console.error(e);document.getElementById('map').innerHTML='<p class="empty">The site data could not load ('+String(e.message).replace(/[<&]/g,'')+'). If you are running this locally, run <code>python3 build.py</code> first.</p>'});
 </script>
 </body></html>
