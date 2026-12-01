@@ -1,0 +1,16 @@
+---
+name: Gilbert Hill, Mumbai
+country: India
+lat: 19.12059
+lon: 72.83996
+osm: https://www.openstreetmap.org/way/73045131
+wikipedia: https://en.wikipedia.org/wiki/Gilbert_Hill
+location: exact
+evidence: photo
+popularity: 38
+access: 95
+photo:
+  author: Oknitop at English Wikipedia
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Gilbert_Hill.jpg
+---

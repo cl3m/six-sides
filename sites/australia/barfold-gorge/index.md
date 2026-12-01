@@ -1,0 +1,9 @@
+---
+name: Barfold Gorge
+country: Australia
+lat: -37.1
+lon: 144.5
+wikipedia: https://en.wikipedia.org/wiki/Barfold_Gorge
+location: approx
+evidence: listed
+---

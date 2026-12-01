@@ -1,0 +1,8 @@
+---
+name: Tengchong, Longchuan River
+country: China
+lat: 25.02
+lon: 98.49
+location: approx
+evidence: listed
+---

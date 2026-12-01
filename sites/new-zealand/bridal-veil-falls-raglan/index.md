@@ -1,0 +1,13 @@
+---
+name: Bridal Veil Falls, Raglan
+country: New Zealand
+lat: -37.9086
+lon: 174.89667
+osm: https://www.openstreetmap.org/node/1063574096
+location: exact
+evidence: photo
+photo:
+  author: Misaochan
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Bridal_Veil_Falls_(Pakoka_River).jpg
+---

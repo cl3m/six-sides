@@ -1,0 +1,40 @@
+name: Suggest or fix a site
+description: Add a basalt column site, or correct one already on the map.
+title: "Site: "
+labels: [site]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Is this a new site or a fix?
+      options: [New site, Fix an existing site]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Site name and country
+      placeholder: Fingal's Cave, Staffa, United Kingdom
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Exact location
+      description: Coordinates (e.g. 56.4318, -6.3415) or a map link, as close to the columns as you can.
+  - type: input
+    id: photo
+    attributes:
+      label: Photo on Wikimedia Commons
+      description: A Commons file that clearly shows the columns at this spot.
+      placeholder: https://commons.wikimedia.org/wiki/File:...
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links that describe the columns here (geopark or park page, paper, Wikipedia article).
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: What's wrong with the current entry, how to get there, or anything else useful.

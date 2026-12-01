@@ -1,0 +1,16 @@
+---
+name: Penedo do Lexim
+country: Portugal
+lat: 38.89218
+lon: -9.31147
+osm: https://www.openstreetmap.org/way/461677128
+location: exact
+evidence: photo
+popularity: 38
+columns: 75
+access: 80
+photo:
+  author: Diogo Matias
+  license: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Penedo_de_Lexim.jpg
+---
