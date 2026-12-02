@@ -19,8 +19,10 @@ Re-run `build.py` after editing `sites/`.
 | Path | What it is |
 |---|---|
 | `sites/<country>/<site-id>/` | One site: `index.md` (YAML facts + optional description) and an optional `photo.jpg`. The source of truth. |
-| `build.py` | Validates every site and writes `site/data.json` and `site/photos/` (generated, git-ignored) |
-| `site/index.html` | The page (Leaflet map, list, card). Loads `data.json` |
+| `build.py` | Validates every site and writes `site/data.json`, `site/photos/` and `site/sitemap.xml` (generated, git-ignored), plus the "Every site, by country" list inside `site/index.html` |
+| `site/index.html` | The page markup. The list between the `site-index` markers is written by `build.py` |
+| `site/style.css` | Its styles, in page order (the map's site dots are `.site-dot`) |
+| `site/app.js` | Loads `data.json` and runs the map, card, table, filters and gallery |
 | `tools/` | `get_photo.py` fetches a Commons photo; `set_osm.py` pins a site to an OpenStreetMap feature |
 | `.github/` | CI (validate pull requests, deploy `main` to GitHub Pages) and the "Suggest a site" issue form |
 

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Build the atlas data from sites/.
 
-    python3 build.py           validate, then write site/data.json and site/photos/
+    python3 build.py           validate, then write site/data.json, site/photos/,
+                               site/sitemap.xml and the site list in site/index.html
     python3 build.py --check   validate only (used by CI)
 
 Each site is sites/<country>/<id>/index.md: a YAML header between --- lines,
 then an optional Markdown description. An optional photo.jpg sits next to it.
 See CONTRIBUTING.md for the fields.
 """
-import datetime, hashlib, json, os, re, shutil, struct, sys, unicodedata
+import datetime, hashlib, html, json, os, re, shutil, struct, sys, unicodedata
 
 try:
     import yaml
@@ -132,6 +133,65 @@ def load(path, rel, errors):
     return d
 
 
+SITE_URL = "https://cl3m.github.io/six-sides/"
+INDEX_START, INDEX_END = "<!-- site-index:start -->", "<!-- site-index:end -->"
+
+
+def status_icon(rec):
+    """Same markup as statusIconHtml() in site/app.js."""
+    if rec.get("setting") == "man-made":
+        cls, label, text = "man-made", "Man-made", "⚒"
+    elif rec["level"] == "verified":
+        cls, label, text = "verified", "Verified", ""
+    else:
+        cls, label, text = "unverified", "Unverified", ""
+    return f'<span class="status-icon status-{cls}" role="img" aria-label="{label}" title="{label}">{text}</span>'
+
+
+def site_index_html(data, indent):
+    """Every site as plain links, grouped by country: <div><h3>Country</h3><ul>...</ul></div>."""
+    by_country = {}
+    for rec in data:
+        by_country.setdefault(rec["country"], []).append(rec)
+    out = []
+    for country in sorted(by_country, key=slug):
+        out.append(f'{indent}<div class="site-index-country">')
+        out.append(f"{indent}  <h3>{html.escape(country)}</h3>")
+        out.append(f"{indent}  <ul>")
+        for rec in sorted(by_country[country], key=lambda r: slug(r["name"])):
+            out.append(f'{indent}    <li>{status_icon(rec)}<a href="#{rec["id"]}">{html.escape(rec["name"])}</a></li>')
+        out.append(f"{indent}  </ul>")
+        out.append(f"{indent}</div>")
+    return "\n".join(out)
+
+
+def write_site_index(data):
+    """Fill the site list in site/index.html, between the site-index markers.
+
+    The atlas itself is drawn by app.js; this list puts every site name in the
+    page's HTML too, so search engines (and visitors without JavaScript) see it.
+    """
+    path = os.path.join(OUT, "index.html")
+    page = open(path, encoding="utf-8").read()
+    m = re.search(rf"([ \t]*){re.escape(INDEX_START)}.*?{re.escape(INDEX_END)}", page, re.S)
+    if not m:
+        sys.exit(f"site/index.html: missing the {INDEX_START} ... {INDEX_END} markers")
+    indent = m.group(1)
+    block = f"{indent}{INDEX_START}\n{site_index_html(data, indent)}\n{indent}{INDEX_END}"
+    page = page[: m.start()] + block + page[m.end() :]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(page)
+
+
+def write_sitemap():
+    """site/sitemap.xml: the atlas is a single page; robots.txt points here."""
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f"  <url><loc>{SITE_URL}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n"
+                "</urlset>\n")
+
+
 def main():
     check_only = "--check" in sys.argv
     errors, warnings, sites = [], [], []
@@ -226,7 +286,9 @@ def main():
         data.append(rec)
     with open(os.path.join(OUT, "data.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"Wrote site/data.json and {sum(1 for s in sites if s[2])} photos: {len(sites)} sites ({summary})")
+    write_site_index(data)
+    write_sitemap()
+    print(f"Wrote site/data.json, the site list in site/index.html, site/sitemap.xml and {sum(1 for s in sites if s[2])} photos: {len(sites)} sites ({summary})")
 
 
 if __name__ == "__main__":

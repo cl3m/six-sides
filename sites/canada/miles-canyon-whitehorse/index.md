@@ -12,5 +12,5 @@ access: 95
 photo:
   author: Diego Delso
   license: CC BY-SA 4.0
-  source: https://commons.wikimedia.org/wiki/File:Ca%C3%B1%C3%B3n_Miles,_Yuk%C3%B3n,_Canad%C3%A1,_2017-08-26,_DD_130-132_PAN.jpg
+  source: https://commons.wikimedia.org/wiki/File:Ca%C3%B1%C3%B3n_Miles,_Yuk%C3%B3n,_Canad%C3%A1,_2017-08-26,_DD_144-154_PAN.jpg
 ---

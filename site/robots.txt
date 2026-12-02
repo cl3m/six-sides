@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cl3m.github.io/six-sides/sitemap.xml

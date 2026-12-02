@@ -1,314 +1,902 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Six Sides: The Column Atlas</title>
-<meta name="description" content="A world map of basalt columns and other columnar jointing, with photos and sources.">
-<meta property="og:title" content="Six Sides: The Column Atlas"><meta property="og:description" content="A world map of basalt columns and other columnar jointing, with photos and sources.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M14 2L24.39 8V20L14 26L3.61 20V8Z%22 fill=%22%230E0F10%22 stroke=%22%23FF5A1F%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 8L19.2 11V17L14 20L8.8 17V11Z%22 fill=%22%23FF5A1F%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* Six Sides: The Column Atlas. Dark basalt ground, lava-orange accent, Unbounded display over Space Grotesk. */
-:root{color-scheme:dark;--bg:#0E0F10;--bg2:#151718;--line:#26292A;--line2:#3A3E40;--ink:#EDE8DF;--soft:#D8D2C8;--mute:#A8A39A;--faint:#8F8A82;--acc:#FF5A1F;--acc2:#FFB98F;--sand:#EDE8DF;--rust:#C23D0B}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
-a{color:#FF7A45}a:hover{color:#FFA27A}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.in{max-width:1280px;margin:0 auto;padding-left:32px;padding-right:32px}
-@media(max-width:640px){.in{padding-left:18px;padding-right:18px}}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer}
-.pill.solid{background:var(--acc);color:var(--bg)}.pill.solid:hover{background:#FF7A45;color:var(--bg)}
-.pill.line{border:2px solid var(--line2);color:var(--ink);font-weight:500}.pill.line:hover{border-color:var(--acc);color:var(--ink)}
-/* header + hero */
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.brand:hover{color:var(--ink)}
-.brand b{font:900 22px/1 Unbounded,sans-serif;letter-spacing:1px;display:block}.brand small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:5px;letter-spacing:.5px}
-nav{display:flex;flex-wrap:wrap;gap:4px;font-size:15px;align-items:center}
-nav a.nl{color:var(--ink);text-decoration:none;padding:12px 14px}nav a.nl:hover{color:var(--acc)}
-.hero{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-end;justify-content:space-between;padding-top:24px;padding-bottom:48px}
-.hero h1{margin:0;font:900 clamp(40px,6.4vw,84px)/.98 Unbounded,sans-serif;letter-spacing:-.02em;max-width:14ch;text-wrap:balance}
-.hero .lede{margin:16px 0 0;color:var(--mute);font-size:clamp(18px,1.8vw,22px);line-height:1.4;max-width:600px}
-.stats{display:flex;flex-wrap:wrap;gap:36px}.stats b{display:block;font:800 52px/1 Unbounded,sans-serif}.stats span{display:block;font-size:15px;color:var(--mute);margin-top:6px}
-/* atlas */
-#atlas{background:var(--bg2);border-top:1px solid var(--line)}
-.sec{padding-top:56px;padding-bottom:72px}
-h2.big{margin:0;font:800 44px/1 Unbounded,sans-serif}
-.atl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.atl-head p{margin:10px 0 0;font-size:16px;color:var(--mute);max-width:560px}
-.fields{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.fields label{display:flex}
-.fields input,.fields select{font:16px 'Space Grotesk',sans-serif;height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--line2);background:var(--bg);color:var(--ink)}
-.fields input{width:240px}
-.fields select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23A8A39A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center}
-.tog{position:relative;font:500 16px 'Space Grotesk',sans-serif;min-height:46px;padding:0 18px 0 34px;border-radius:999px;border:2px dashed var(--line2);background:transparent;color:var(--ink);cursor:pointer}
-.tog::before{content:'✓';position:absolute;left:14px;opacity:0;color:var(--acc)}.tog[aria-pressed=true]{border-color:var(--acc)}.tog[aria-pressed=true]::before{opacity:1}
-.clr{font:500 16px 'Space Grotesk',sans-serif;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--mute);text-decoration:underline;cursor:pointer}
-.mapinfo{position:absolute;left:12px;bottom:12px;z-index:1000;display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:999px;background:rgba(14,15,16,.85);font-size:13px;color:var(--soft)}
-#rst{padding:0;border:0;background:none;color:#FF7A45;font:500 13px 'Space Grotesk',sans-serif;text-decoration:underline;cursor:pointer}#rst:hover{color:#FFA27A}#rst[hidden]{display:none}
-.duo{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px;align-items:stretch}
-@media(min-width:1148px){.duo{height:660px}}
-.mapbox{flex:999 1 640px;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;height:420px}
-@media(min-width:1148px){.mapbox{height:auto}}
-#map{position:absolute;inset:0}
-#map.leaflet-container{background:var(--bg);font:500 13px 'Space Grotesk',sans-serif}
-#map .land{fill:#2A2E30;fill-opacity:1;stroke:none}
-#map .border{stroke:var(--bg);stroke-width:.7px;fill:none}
-#map .mk{fill:var(--acc);fill-opacity:1;stroke:none}
-#map .mk.unv{fill:var(--acc);fill-opacity:0;stroke:var(--acc);stroke-width:2px}
-#map .mk.hid{display:none}
-#map .mk.sel{fill:var(--acc2);fill-opacity:1;stroke:#fff;stroke-width:2.5px}
-#map .leaflet-tooltip{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:4px 10px;font:500 13px 'Space Grotesk',sans-serif;box-shadow:none}
-#map .leaflet-tooltip-top:before{border-top-color:var(--ink)}
-#map .leaflet-bar{border:1px solid var(--line2);box-shadow:none;border-radius:10px;overflow:hidden}
-#map .leaflet-bar a{background:var(--bg2);color:var(--ink);border-bottom-color:var(--line2);width:36px;height:36px;line-height:36px;font:500 20px/36px 'Space Grotesk'}
-#map .leaflet-control-attribution{background:rgba(14,15,16,.8);color:var(--mute);font-size:11px}
-#map .leaflet-control-attribution a{color:#FF7A45}
-.card{flex:1 1 420px;background:var(--bg);border:1px solid #2C2F30;border-radius:20px;overflow:hidden auto;height:660px;scrollbar-width:thin;scrollbar-color:#3A3E40 transparent}
-.card .ph{display:block;width:100%;height:230px;object-fit:cover;background:var(--line)}
-.card .noph{height:230px;display:grid;place-items:center;background:var(--bg2)}
-.card .bd{padding:20px 24px 22px}
-.card .st{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}.card .st .ok{color:var(--acc)}
-.card h3{margin:6px 0 0;font:800 28px/1.05 Unbounded,sans-serif;overflow-wrap:anywhere}
-.card .ln{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--soft)}
-.card .mm{margin:10px 0 0;font-size:14px;color:var(--acc2)}
-.mts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mt{font-size:12px;color:var(--mute)}.mt .d{display:block;margin-top:2px;font-size:13px;color:var(--acc);letter-spacing:1px;white-space:nowrap}.mt .d.na{color:var(--faint);letter-spacing:0}
-.co{margin:14px 0 0;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
-.cp{margin-left:4px;padding:0;border:0;background:none;color:var(--mute);font:12px 'Space Grotesk',sans-serif;text-decoration:underline;cursor:pointer}.cp:hover{color:var(--ink)}
-.cta2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.more{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px}
-.cr{margin:4px 0 0;font-size:12px;color:var(--faint);overflow-wrap:anywhere}.cr a{color:var(--mute)}
-.fix{margin:6px 0 0;font-size:12px;color:var(--faint)}
-.tbl{margin-top:24px;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:auto;height:420px}
-.tbl .rows{min-width:760px}
-.r{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) 130px 130px 130px;gap:12px;align-items:center;padding:0 22px}
-.r.hd{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding-top:4px;padding-bottom:4px}
-.th{font:600 13px 'Space Grotesk',sans-serif;text-align:left;min-height:44px;padding:0;border:0;background:transparent;color:var(--mute);cursor:pointer}.th.on{color:var(--ink)}
-.item{width:100%;text-align:left;min-height:48px;padding-top:12px;padding-bottom:12px;border:0;border-bottom:1px solid #1C1E1F;background:transparent;color:var(--ink);font:15px 'Space Grotesk',sans-serif;cursor:pointer}
-.item:hover{background:#1A1C1D}.item.on{background:#2A1A12}
-.item .nm{font-weight:500}.item .tag{color:var(--faint);font-weight:400;font-size:13px}.item .tag.mmk{color:var(--acc)}
-.item .cn{color:var(--mute)}.item .dt{color:var(--acc);letter-spacing:1px;white-space:nowrap}
-.empty{padding:24px 22px;color:var(--mute)}
-@media(max-width:640px){.tbl .rows{min-width:0}.r{grid-template-columns:minmax(0,1fr) 92px}.r>:nth-child(2),.r>:nth-child(3),.r>:nth-child(5){display:none}.fields input{width:100%}.fields,.fields label{flex:1 1 100%}}
-/* why six */
-#why{background:var(--sand);color:var(--bg)}
-#why h2{margin:0;font:800 56px/.95 Unbounded,sans-serif}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;margin-top:36px}
-.steps b{display:block;font:900 64px/1 Unbounded,sans-serif;color:var(--rust)}.steps h3{margin:12px 0 0;font-size:20px}.steps p{margin:6px 0 0;font-size:16px;line-height:1.55}
-.above{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 40px;margin-top:48px;padding-top:32px;border-top:1px solid #CFC8BC}
-.above h3{margin:0;font-size:20px}.above p{margin:6px 0 0;font-size:16px;line-height:1.55;max-width:460px}
-.polys{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}.polys div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:#5A5650}.polys .six{color:var(--rust);font-weight:700}
-/* hex gallery */
-#gallery{padding:56px 0 40px;overflow:hidden}
-.hrow{display:flex;justify-content:center;gap:6px}.hrow+.hrow{margin-top:-42px}.hrow.odd{transform:translateX(87px)}
-.hx{position:relative;flex:none;width:168px;height:194px;padding:0;border:0;cursor:pointer;background:var(--bg);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.hx.on{background:var(--acc)}
-.hx .fill{position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);overflow:hidden;background:#1D2021}.hx.on .fill{inset:5px}
-.hx img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.hx:hover img{transform:scale(1.06)}
-.hx .sh{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(transparent,rgba(10,11,12,.92))}
-.hx .t{position:absolute;left:20px;right:20px;bottom:46px;text-align:center;font:700 14px/1.15 'Space Grotesk',sans-serif;color:#fff}
-.hx .c{position:absolute;left:20px;right:20px;bottom:30px;text-align:center;font:500 12px 'Space Grotesk',sans-serif;color:var(--soft)}
-@media(max-width:640px){.hx{width:120px;height:139px}.hrow+.hrow{margin-top:-30px}.hrow.odd{transform:translateX(63px)}.hx .t{font-size:12px;bottom:34px;left:12px;right:12px}.hx .c{font-size:11px;bottom:20px}}
-/* about, add, footer */
-#about h2{margin:0;font:800 36px/1 Unbounded,sans-serif}
-#about>p{margin:14px 0 0;font-size:17px;line-height:1.55;color:var(--soft);max-width:760px}
-.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:28px;font-size:15px;line-height:1.55;color:var(--mute)}.ab h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
-.add{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;background:var(--acc);color:var(--bg);border-radius:28px;padding:clamp(28px,4vw,48px)}
-.add h2{margin:0;font:900 clamp(32px,4vw,48px)/.95 Unbounded,sans-serif}.add p{margin:14px 0 0;font-size:18px;line-height:1.5;max-width:560px}
-.add .acts{display:flex;flex-wrap:wrap;gap:10px}
-.add .pill{min-height:52px;padding:0 26px}.add .dk{background:var(--bg);color:var(--ink)}.add .dk:hover{color:var(--acc)}.add .ol{border:2px solid var(--bg);color:var(--bg);background:transparent;font:700 16px 'Space Grotesk',sans-serif}.add .ol:hover{background:rgba(14,15,16,.1);color:var(--bg)}
-.add :focus-visible{outline-color:var(--bg)}
-footer{border-top:1px solid var(--line)}
-footer .in{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
-</style></head><body>
+<!doctype html>
+<!--
+  Six Sides: The Column Atlas
 
-<header class="in top">
-<a href="#top" class="brand"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2L24.39 8V20L14 26L3.61 20V8Z" fill="none" stroke="#FF5A1F" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 8L19.2 11V17L14 20L8.8 17V11Z" fill="#FF5A1F"/></svg><span><b>SIX SIDES</b><small>The Column Atlas</small></span></a>
-<nav aria-label="Main"><a class="nl" href="#atlas">The atlas</a><a class="nl" href="#why">Why six?</a><a class="nl" href="#about">About the data</a><a class="pill solid" href="https://github.com/cl3m/six-sides/issues/new?template=site.yml" target="_blank" rel="noopener">Suggest a site</a></nav>
-</header>
+  The page shell. The data comes from data.json (written by build.py),
+  styles live in style.css and behaviour in app.js.
 
-<section id="top" class="in hero">
-<div style="flex:1 1 560px">
-<h1>Where lava cooled into columns</h1>
-<p class="lede">Pinned, photographed and sourced, so you can go and stand among them.</p>
-</div>
-<div class="stats"><div><b id="st-v">0</b><span>verified sites</span></div><div><b id="st-c">0</b><span>countries</span></div><div><b id="st-p">0</b><span>photographed</span></div></div>
-</section>
+  Empty elements with an id (#site-card, #site-list, #gallery, the stats...)
+  are filled in by app.js.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Title and description: what search results and link previews show -->
+    <title>Six Sides: A World Atlas of Basalt Columns</title>
+    <meta
+      name="description"
+      content="A world atlas of basalt columns and other columnar jointing, from the Giant's Causeway to Devils Tower: every site pinned on a map, with photos and sources."
+    />
+    <link rel="canonical" href="https://cl3m.github.io/six-sides/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cl3m.github.io/six-sides/" />
+    <meta property="og:site_name" content="Six Sides" />
+    <meta property="og:title" content="Six Sides: A World Atlas of Basalt Columns" />
+    <meta
+      property="og:description"
+      content="A world atlas of basalt columns and other columnar jointing, from the Giant's Causeway to Devils Tower: every site pinned on a map, with photos and sources."
+    />
+    <!-- Structured data: tells search engines this page is a dataset, and under which license -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Six Sides: A World Atlas of Basalt Columns",
+        "description": "Sites of basalt columns and other columnar jointing around the world, with coordinates, photos, sources and editorial scores.",
+        "url": "https://cl3m.github.io/six-sides/",
+        "keywords": [
+          "basalt columns",
+          "columnar jointing",
+          "columnar basalt",
+          "geology",
+          "volcanic rock"
+        ],
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "isAccessibleForFree": true,
+        "spatialCoverage": "World",
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://cl3m.github.io/six-sides/data.json"
+        }
+      }
+    </script>
+    <!-- Favicon: the hexagon logo as an inline SVG -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M14 2L24.39 8V20L14 26L3.61 20V8Z%22 fill=%22none%22 stroke=%22%23FF5A1F%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 8L19.2 11V17L14 20L8.8 17V11Z%22 fill=%22%23FF5A1F%22/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header: logo and navigation -->
+    <header class="container site-header">
+      <a href="#top" class="brand">
+        <svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true">
+          <path
+            d="M14 2L24.39 8V20L14 26L3.61 20V8Z"
+            fill="none"
+            stroke="#FF5A1F"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <path d="M14 8L19.2 11V17L14 20L8.8 17V11Z" fill="#FF5A1F" />
+        </svg>
+        <span>
+          <b class="brand-name">SIX SIDES</b>
+          <small class="brand-tagline">The Column Atlas</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a class="nav-link" href="#atlas">The atlas</a>
+        <a class="nav-link" href="#why">Why six?</a>
+        <a class="nav-link" href="#about">About the data</a>
+        <a
+          class="pill pill-solid"
+          href="https://github.com/cl3m/six-sides/issues/new?template=site.yml"
+          target="_blank"
+          rel="noopener"
+          >Suggest a site</a
+        >
+      </nav>
+    </header>
 
-<section id="atlas"><div class="in sec">
-<div class="atl-head">
-<h2 class="big">The atlas</h2>
-<div class="fields" role="group" aria-label="Search and filters"><label><span class="vh">Search</span><input id="q" type="search" placeholder="Search site or country"></label><label><span class="vh">Country</span><select id="reg"><option value="">All countries</option></select></label><button type="button" class="tog" id="unv" aria-pressed="false">Unverified (<span id="unvn">0</span>)</button><button type="button" class="tog" id="mmk" aria-pressed="false">Man-made (<span id="mmn">0</span>)</button><button type="button" class="clr" id="clr">Clear</button></div>
-</div>
-<div class="duo">
-<div class="mapbox"><div id="map" role="region" aria-label="World map of sites"></div><div class="mapinfo"><span id="nres" aria-live="polite"></span><button type="button" id="rst" hidden>Zoom out to show selected site</button></div></div>
-<article class="card" id="card" aria-live="polite"></article>
-</div>
-<div class="tbl"><div class="rows" id="list"></div></div>
-</div></section>
+    <!-- Hero: title and the three counters (filled by app.js) -->
+    <section id="top" class="container hero">
+      <div class="hero-text">
+        <h1>Where lava cooled into columns</h1>
+        <p class="hero-lede">
+          The world's basalt columns, pinned, photographed and sourced, so you can go and stand
+          among them.
+        </p>
+      </div>
+      <div class="stats">
+        <div>
+          <b class="stat-number" id="stat-verified">0</b>
+          <span class="stat-label">verified sites</span>
+        </div>
+        <div>
+          <b class="stat-number" id="stat-countries">0</b>
+          <span class="stat-label">countries</span>
+        </div>
+        <div>
+          <b class="stat-number" id="stat-photographed">0</b>
+          <span class="stat-label">photographed</span>
+        </div>
+      </div>
+    </section>
 
-<section id="why"><div class="in" style="padding-top:72px;padding-bottom:72px">
-<h2>Why six?</h2>
-<div class="steps">
-<div><b>1,150°</b><h3>Lava pools</h3><p>A thick flow fills a valley and stops. Still, deep and slow to cool: the perfect setup.</p></div>
-<div><b>~850°</b><h3>The rock shrinks</h3><p>Already solid but still glowing, it contracts as it cools. Cracks open from the top and bottom and creep inward.</p></div>
-<div><b>120°</b><h3>Hexagons win</h3><p>Cracks that meet at 120° release the most strain for the least effort. Like a honeycomb, six sides is the cheapest way to tile a surface.</p></div>
-</div>
-<div class="above">
-<div style="flex:1 1 360px"><h3>Seen from above</h3><p>Most columns have <strong style="color:#C23D0B">6 sides</strong>; some have 4, 5, 7 or 8.</p></div>
-<div class="polys" role="img" aria-label="Column cross-sections with 4 to 8 sides; 6 sides is the most common">
-<div><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="#0E0F10" stroke-width="2"/></svg>4 sides</div>
-<div><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 20.9,-6.8 12.9,17.8 -12.9,17.8 -20.9,-6.8" fill="none" stroke="#0E0F10" stroke-width="2"/></svg>5 sides</div>
-<div class="six"><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 19.1,-11 19.1,11 0,22 -19.1,11 -19.1,-11" fill="#C23D0B" stroke="#C23D0B" stroke-width="2"/></svg>6 sides</div>
-<div><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 17.2,-13.7 21.4,4.9 9.5,19.8 -9.5,19.8 -21.4,4.9 -17.2,-13.7" fill="none" stroke="#0E0F10" stroke-width="2"/></svg>7 sides</div>
-<div><svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true"><polygon points="0,-22 15.6,-15.6 22,0 15.6,15.6 0,22 -15.6,15.6 -22,0 -15.6,-15.6" fill="none" stroke="#0E0F10" stroke-width="2"/></svg>8 sides</div>
-</div>
-</div>
-</div></section>
+    <!-- The atlas: filters, map, site card and sortable table -->
+    <section id="atlas">
+      <div class="container atlas-body">
+        <div class="atlas-header">
+          <h2 class="atlas-title">The atlas</h2>
+          <div class="filters" role="group" aria-label="Search and filters">
+            <label>
+              <span class="visually-hidden">Search</span>
+              <input id="search" type="search" placeholder="Search site or country" />
+            </label>
+            <label>
+              <span class="visually-hidden">Country</span>
+              <select id="country-filter">
+                <option value="">All countries</option>
+              </select>
+            </label>
+            <button type="button" class="toggle" id="toggle-unverified" aria-pressed="false">
+              Unverified (<span id="unverified-count">0</span>)
+            </button>
+            <button type="button" class="toggle" id="toggle-man-made" aria-pressed="false">
+              Man-made (<span id="man-made-count">0</span>)
+            </button>
+            <button type="button" class="clear-filters" id="clear-filters">Clear</button>
+          </div>
+        </div>
+        <div class="map-and-card">
+          <div class="map-frame">
+            <div id="map" role="region" aria-label="World map of sites"></div>
+            <div class="map-info">
+              <span id="result-count" aria-live="polite"></span>
+              <button type="button" id="zoom-out" hidden>Zoom out to show selected site</button>
+            </div>
+          </div>
+          <article class="site-card" id="site-card" aria-live="polite"></article>
+        </div>
+        <div class="site-table" id="site-table">
+          <div class="site-rows" id="site-list"></div>
+        </div>
+      </div>
+    </section>
 
-<section id="about" class="in" style="padding-top:72px;padding-bottom:24px">
-<h2>About the atlas</h2>
-<p>When a thick lava flow cools, it cracks into columns, usually with five or six sides. This atlas maps where you can see them.</p>
-<div class="ab">
-<div><h3>Sites</h3>Mostly Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_places_with_columnar_jointed_volcanics" target="_blank" rel="noopener">list of columnar jointed volcanics</a>, plus geopark pages, field notes and OpenStreetMap features tagged <a id="ovp" href="#" target="_blank" rel="noopener">columnar_jointing</a>. Some sites are other volcanic rocks that crack the same way.</div>
-<div><h3>Verified or not</h3>Verified means the site has a precise location and a photo or source shows the columns. Unverified sites stay hidden until you show them. ⚒ marks moved, arranged or imitation columns.</div>
-<div><h3>Scores</h3>Popularity, columns and access are editorial estimates shown as 0–5 dots, not measurements. A dash means not scored yet.</div>
-<div><h3>Photos</h3>From Wikimedia Commons or contributors, credited on each card.</div>
-</div>
-</section>
+    <!-- Why six? How cooling lava cracks into hexagons -->
+    <section id="why">
+      <div class="container why-body">
+        <h2>Why six?</h2>
+        <div class="steps">
+          <div>
+            <b class="step-temperature">1,150°</b>
+            <h3>Lava pools</h3>
+            <p>
+              A thick flow fills a valley and stops. Still, deep and slow to cool: the perfect
+              setup.
+            </p>
+          </div>
+          <div>
+            <b class="step-temperature">~850°</b>
+            <h3>The rock shrinks</h3>
+            <p>
+              Already solid but still glowing, it contracts as it cools. Cracks open from the top
+              and bottom and creep inward.
+            </p>
+          </div>
+          <div>
+            <b class="step-temperature">120°</b>
+            <h3>Hexagons win</h3>
+            <p>
+              Cracks that meet at 120° release the most strain for the least effort. Like a
+              honeycomb, six sides is the cheapest way to tile a surface.
+            </p>
+          </div>
+        </div>
+        <div class="seen-from-above">
+          <div class="seen-from-above-text">
+            <h3>Seen from above</h3>
+            <p>Most columns have <strong>6 sides</strong>; some have 4, 5, 7 or 8.</p>
+          </div>
+          <div
+            class="polygons"
+            role="img"
+            aria-label="Column cross-sections with 4 to 8 sides; 6 sides is the most common"
+          >
+            <div class="polygon">
+              <svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true">
+                <polygon
+                  points="0,-22 22,0 0,22 -22,0"
+                  fill="none"
+                  stroke="#0E0F10"
+                  stroke-width="2"
+                />
+              </svg>
+              4 sides
+            </div>
+            <div class="polygon">
+              <svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true">
+                <polygon
+                  points="0,-22 20.9,-6.8 12.9,17.8 -12.9,17.8 -20.9,-6.8"
+                  fill="none"
+                  stroke="#0E0F10"
+                  stroke-width="2"
+                />
+              </svg>
+              5 sides
+            </div>
+            <div class="polygon is-six">
+              <svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true">
+                <polygon
+                  points="0,-22 19.1,-11 19.1,11 0,22 -19.1,11 -19.1,-11"
+                  fill="#C23D0B"
+                  stroke="#C23D0B"
+                  stroke-width="2"
+                />
+              </svg>
+              6 sides
+            </div>
+            <div class="polygon">
+              <svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true">
+                <polygon
+                  points="0,-22 17.2,-13.7 21.4,4.9 9.5,19.8 -9.5,19.8 -21.4,4.9 -17.2,-13.7"
+                  fill="none"
+                  stroke="#0E0F10"
+                  stroke-width="2"
+                />
+              </svg>
+              7 sides
+            </div>
+            <div class="polygon">
+              <svg width="52" height="52" viewBox="-26 -26 52 52" aria-hidden="true">
+                <polygon
+                  points="0,-22 15.6,-15.6 22,0 15.6,15.6 0,22 -15.6,15.6 -22,0 -15.6,-15.6"
+                  fill="none"
+                  stroke="#0E0F10"
+                  stroke-width="2"
+                />
+              </svg>
+              8 sides
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="gallery" aria-label="Featured sites"></section>
+    <!-- About the data -->
+    <section id="about" class="container">
+      <h2>About the atlas</h2>
+      <p>
+        When a thick lava flow cools, it cracks into columns, usually with five or six sides:
+        geologists call it columnar jointing. Most of these columns are basalt. This atlas maps
+        where you can see them.
+      </p>
+      <div class="about-grid">
+        <div>
+          <h3>Sites</h3>
+          Mostly Wikipedia's
+          <a
+            href="https://en.wikipedia.org/wiki/List_of_places_with_columnar_jointed_volcanics"
+            target="_blank"
+            rel="noopener"
+            >list of columnar jointed volcanics</a
+          >, plus geopark pages, field notes and OpenStreetMap features tagged
+          <a id="overpass-link" href="#" target="_blank" rel="noopener">columnar_jointing</a>. Some
+          sites are other volcanic rocks that crack the same way.
+        </div>
+        <div>
+          <h3>Verified or not</h3>
+          Verified means the site has a precise location and a photo or source shows the columns.
+          Unverified sites stay hidden until you show them; a hollow ring marks them on the map and
+          in the table. ⚒ marks moved, arranged or imitation columns.
+        </div>
+        <div>
+          <h3>Scores</h3>
+          Popularity, columns and access are editorial estimates shown as 0–5 dots, not
+          measurements. A dash means not scored yet.
+        </div>
+        <div>
+          <h3>Photos</h3>
+          From Wikimedia Commons or contributors, credited on each card.
+        </div>
+      </div>
+    </section>
 
-<section class="in" style="padding-top:48px;padding-bottom:80px">
-<div class="add">
-<div style="flex:1 1 480px"><h2>Know a column we missed?</h2><p>Many sites still need a precise location, a source or a photo. Suggest a site, a better pin or a photo, or edit the data directly on GitHub.</p></div>
-<div class="acts"><a class="pill dk" href="https://github.com/cl3m/six-sides/issues/new?template=site.yml" target="_blank" rel="noopener">Suggest a site</a><a class="pill ol" href="https://github.com/cl3m/six-sides" target="_blank" rel="noopener">Edit on GitHub</a><button type="button" class="pill ol" id="geo">Download all as GeoJSON</button></div>
-</div>
-</section>
+    <!-- Hexagon photo gallery (filled by app.js) -->
+    <section id="gallery" aria-label="Featured sites"></section>
 
-<footer><div class="in">
-<span>Six Sides: The Column Atlas · site data CC BY-SA 4.0 · code MIT</span>
-<span>Some pins and links © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · photos keep their own licenses</span>
-</div></footer>
+    <!--
+      Every site by country, as plain links in a collapsed section: readable
+      without JavaScript, so search engines see every site name (they index
+      collapsed <details> content). build.py writes the list between the
+      site-index markers; don't edit it by hand. app.js makes a click select the
+      site in the atlas.
+    -->
+    <section id="all-sites" class="container">
+      <details>
+        <summary>
+          <h2>Every site, by country <span id="all-sites-count"></span></h2>
+        </summary>
+        <p class="site-index-legend">
+          <span><span class="status-icon status-verified" aria-hidden="true"></span> verified</span>
+          <span
+            ><span class="status-icon status-unverified" aria-hidden="true"></span> unverified</span
+          >
+          <span
+            ><span class="status-icon status-man-made" aria-hidden="true">⚒</span> man-made</span
+          >
+        </p>
+        <!-- prettier-ignore -->
+        <div class="site-index">
+          <!-- site-index:start -->
+          <div class="site-index-country">
+            <h3>Argentina</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#pino-hachado-caldera">Pino Hachado Caldera</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Armenia</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#garni-gorge-symphony-of-stones">Garni Gorge, Symphony of Stones</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#vorotan-gorge">Vorotan Gorge</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Australia</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#barfold-gorge">Barfold Gorge</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#ben-lomond">Ben Lomond</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#black-point-d-entrecasteaux">Black Point, D&#x27;Entrecasteaux</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#bombo-headland">Bombo Headland</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#burleigh-head">Burleigh Head</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#cape-hauy">Cape Hauy</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#cape-pillar">Cape Pillar</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#cape-raoul">Cape Raoul</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#fingal-head">Fingal Head</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#glass-house-mountains">Glass House Mountains</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mount-scoria">Mount Scoria</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#narooma">Narooma</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#organ-pipes-kunanyi-mt-wellington">Organ Pipes, kunanyi / Mt Wellington</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#organ-pipes-np">Organ Pipes NP</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#ruined-castle-falls-creek">Ruined Castle, Falls Creek</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#sawn-rocks">Sawn Rocks</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#wyalup-rocky-point-bunbury">Wyalup-Rocky Point, Bunbury</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Brazil</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#pedras-do-cambira">Pedras do Cambira</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Cameroon</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#foreke-dschang">Foreke-Dschang</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Canada</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#aberdeen-columns">Aberdeen Columns</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#brandywine-falls">Brandywine Falls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#devils-woodpile-cathedral-pp">Devils Woodpile, Cathedral PP</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#grand-manan-island">Grand Manan Island</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#helmcken-falls">Helmcken Falls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#keremeos-columns">Keremeos Columns</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#level-mountain">Level Mountain</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#miles-canyon-whitehorse">Miles Canyon, Whitehorse</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#moul-falls">Moul Falls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mount-boucherie-kelowna">Mount Boucherie, Kelowna</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mount-edziza">Mount Edziza</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#north-mountain-nova-scotia">North Mountain, Nova Scotia</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#rouyn-noranda">Rouyn-Noranda</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#simpson-island-rossport">Simpson Island, Rossport</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#teapot-mountain">Teapot Mountain</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#tow-hill-haida-gwaii">Tow Hill, Haida Gwaii</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Chile</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mocho-volcano">Mocho Volcano</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>China</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#liuhe-stone-pillar-forest-nanjing">Liuhe Stone Pillar Forest, Nanjing</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#tengchong-longchuan-river">Tengchong, Longchuan River</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#zhangzhou-coastal-volcanic-geopark-nanding-island">Zhangzhou Coastal Volcanic Geopark, Nanding Island</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Costa Rica</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#bajo-rodriguez-region">Bajo Rodríguez (region)</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Croatia</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#rupnica-papuk">Rupnica, Papuk</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Czech Republic</h3>
+            <ul>
+              <li><span class="status-icon status-man-made" role="img" aria-label="Man-made" title="Man-made">⚒</span><a href="#babovka-aviary-olomouc-zoo">Bábovka aviary, Olomouc Zoo</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#klic-luzicke-hory">Klíč, Lusatian Mountains</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#panska-skala">Panská skála</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#zlaty-vrch">Zlatý vrch</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>El Salvador</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#cascada-los-tercios">Cascada Los Tercios</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Ethiopia</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#lalibela-area">Lalibela area</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Faroe Islands</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hov">Hov</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hvalba">Hvalba</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#kulugjogv-frodba">Kúlugjógv, Froðba</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#trongisvagur">Trongisvágur</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>France</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#bort-les-orgues">Bort-les-Orgues</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#cascade-de-pourcheyrolles">Cascade de Pourcheyrolles</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#cascade-du-ray-pic">Cascade du Ray-Pic</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#chateau-de-pourcheyrolles">Château de Pourcheyrolles</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#chilhac">Chilhac</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#fabras">Fabras</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#jaujac">Jaujac</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#la-tour-d-auvergne">La Tour-d&#x27;Auvergne</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mirabel">Mirabel</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#orgues-d-espaly-espaly-saint-marcel">Orgues d&#x27;Espaly, Espaly-Saint-Marcel</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#orgues-de-monistrol-d-allier">Orgues de Monistrol-d&#x27;Allier</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#orgues-de-montpeloux">Orgues de Montpeloux</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#pain-de-sucre-les-saintes">Pain de Sucre, Les Saintes</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#prades-haute-loire">Prades (Haute-Loire)</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#rocher-le-fromage-antraigues">Rocher du Fromage, Antraigues</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#saint-arcons-d-allier">Saint-Arcons-d&#x27;Allier</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#saint-flour">Saint-Flour</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#scandola-corsica">Scandola, Corsica</a></li>
+              <li><span class="status-icon status-man-made" role="img" aria-label="Man-made" title="Man-made">⚒</span><a href="#source-intermittente-vals-les-bains">Source intermittente, Vals-les-Bains</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#thueyts-pont-du-diable">Thueyts, Pont du Diable</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#usson">Usson</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Georgia</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#sioni-region">Sioni (region)</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Germany</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#buhren-organ-pipes">Bühren Organ Pipes</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hainewalde-breiteberg">Hainewalde, Breiteberg</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hirtstein">Hirtstein</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hohenstoffeln-hegau">Hohenstoffeln, Hegau</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#hoher-parkstein">Hoher Parkstein (Basaltkegel)</a></li>
+              <li><span class="status-icon status-man-made" role="img" aria-label="Man-made" title="Man-made">⚒</span><a href="#klugheim-phantasialand">Klugheim (Taron), Phantasialand</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#linz-am-rhein-dattenberg">Linz am Rhein, Dattenberg</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mayen">Mayen</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mendig">Mendig</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#pohlberg-butterfasser">Pöhlberg Butterfässer</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#rhon-gangolfsberg">Rhön, Gangolfsberg</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#scharfenstein-gudensberg">Scharfenstein, Gudensberg</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#scheibenberg-orgelpfeifen">Scheibenberg Orgelpfeifen</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#stolpen">Stolpen</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#weiselberg">Weiselberg</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Golan Heights</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#hexagons-pool-wadi-al-hawa">Hexagons Pool, Wadi al-Hawa</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Greece</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#glaronisia-milos">Glaronisia, Milos</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Hong Kong</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#basalt-island">Basalt Island</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#high-island-reservoir-east-dam">High Island Reservoir East Dam</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Hungary</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#badacsony">Badacsony</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#bazaltorgonak-ronabanya">Bazaltorgonák, Rónabánya</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#ber">Bér</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#gulacs">Gulács</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hajagos-region">Hajagos (region)</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#halap">Haláp</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#hegyestu">Hegyestű</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#szanda">Szanda</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#szent-gyorgy-hegy">Szent György-hegy</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#szilvasko">Szilváskő</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#uzsa">Uzsa</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Iceland</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#aldeyjarfoss">Aldeyjarfoss</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#arnarstapi-hellnahraun">Arnarstapi, Hellnahraun</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#borgarvirki">Borgarvirki</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#dverghamrar">Dverghamrar</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#gerduberg">Gerðuberg</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#hljodaklettar-jokulsargljufur">Hljóðaklettar, Jökulsárgljúfur</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hofsos">Hofsós</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#kalfshamarsvik">Kálfshamarsvík</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#kirkjugolf">Kirkjugólf</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#litlanesfoss">Litlanesfoss</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#reynisfjara">Reynisfjara</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#studlagil">Stuðlagil</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#svartifoss">Svartifoss</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>India</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#adilabad-district">Adilabad district</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#bandivade-panhala">Bandivade, Panhala</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#borilalguda-region">Borilalguda (region)</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#gatha-falls">Gatha Falls</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#gilbert-hill-mumbai">Gilbert Hill, Mumbai</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#kavadia-pahad-dewas">Kavadia Pahad, Dewas</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#linga-chhindwara-region">Linga, Chhindwara (region)</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#manmad">Manmad</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#medak-district">Medak district</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#muktagiri">Muktagiri</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#narsinghpur">Narsinghpur</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#nizamabad-district">Nizamabad district</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#rajmahal-traps">Rajmahal Traps</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#rangareddy-district">Rangareddy district</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#st-mary-s-island">St. Mary&#x27;s Island</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Indonesia</h3>
+            <ul>
+              <li><span class="status-icon status-man-made" role="img" aria-label="Man-made" title="Man-made">⚒</span><a href="#gunung-padang">Gunung Padang</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#kelud-crater">Kelud crater</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Iran</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#maku">Maku</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mount-damavand">Mount Damavand</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#sarbisheh">Sarbisheh</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Italy</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#alcantara-gorges">Alcantara Gorges</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#capu-nieddu-cuglieri">Capu Nieddu, Cuglieri</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#cyclopean-isles-aci-trezza">Cyclopean Isles, Aci Trezza</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#is-aruttas-santas-villaurbana">Is Aruttas Santas, Villaurbana</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#motta-sant-anastasia">Motta Sant&#x27;Anastasia</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#ronca">Roncà</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#zeppara-guspini">Zeppara, Guspini</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Japan</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#genbudo">Genbudō</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#kawazu-seven-waterfalls">Kawazu Seven Waterfalls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#keya-no-oto">Keya no Ōto</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#natsudomari-peninsula">Natsudomari Peninsula</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#sounkyo-gorge">Sōunkyō Gorge</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#takachiho-gorge">Takachiho Gorge</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#tatami-ishi-kumejima">Tatami-ishi, Kumejima</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#tategami-rocks-karatsu">Tategami Rocks, Karatsu</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#tojinbo">Tōjinbō</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#yakataishi-no-nanatsugama">Yakataishi no Nanatsugama</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Mauritius</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#rochester-falls">Rochester Falls</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Mexico</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#cascada-la-concepcion-aculco">Cascada La Concepción, Aculco</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#prismas-basalticos-hidalgo">Prismas Basálticos, Hidalgo</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Micronesia</h3>
+            <ul>
+              <li><span class="status-icon status-man-made" role="img" aria-label="Man-made" title="Man-made">⚒</span><a href="#leluh-ruins-kosrae">Leluh ruins, Kosrae</a></li>
+              <li><span class="status-icon status-man-made" role="img" aria-label="Man-made" title="Man-made">⚒</span><a href="#nan-madol-quarries-pohnpei">Nan Madol quarries, Pohnpei</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Mongolia</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#kharandaa-khad-zavkhan-river-region">Kharandaa Khad, Zavkhan River (region)</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Namibia</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#organ-pipes-twyfelfontein">Organ Pipes, Twyfelfontein</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>New Zealand</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#blackhead-dunedin">Blackhead, Dunedin</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#bridal-veil-falls-raglan">Bridal Veil Falls, Raglan</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mount-somers">Mount Somers</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mt-eden-quarry">Mt Eden Quarry</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#organ-pipes-mount-cargill">Organ Pipes, Mount Cargill</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#second-beach-dunedin">Second Beach, Dunedin</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#western-springs-quarry">Western Springs Quarry</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Nigeria</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#ikom-columnar-basalt">Ikom columnar basalt</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#numan">Numan</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Panama</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#los-ladrillos-boquete">Los Ladrillos, Boquete</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Poland</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#organy-wielislawskie">Organy Wielisławskie</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Portugal</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#fenais-da-ajuda-sao-miguel">Fenais da Ajuda, São Miguel</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#foz-da-ribeira-do-faial-madeira">Foz da Ribeira do Faial, Madeira</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#penedo-do-lexim">Penedo do Lexim</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#pico-de-ana-ferreira-porto-santo">Pico de Ana Ferreira, Porto Santo</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#portela-de-teira">Portela de Teira</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#rocha-dos-bordoes-flores">Rocha dos Bordões, Flores</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Romania</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#detunatele">Detunatele</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#racos-basalt-columns">Racoș basalt columns</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Russia</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#cape-stolbchaty-kunashir">Cape Stolbchaty, Kunashir</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Senegal</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#iles-de-la-madeleine">Îles de la Madeleine</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Slovakia</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#somoska-basalt-waterfall">Somoška basalt waterfall</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>South Korea</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#daljeon-ri-pohang">Daljeon-ri, Pohang</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hantangang-river-jaein-falls">Hantangang River, Jaein Falls</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#ipseokdae-mudeungsan">Ipseokdae, Mudeungsan</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#jusangjeolli-jeju">Jusangjeolli, Jeju</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Spain</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#cancarix">Cancarix</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#castellfollit-de-la-roca">Castellfollit de la Roca</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#fruiz">Fruiz</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#las-puntas-el-hierro">Las Puntas, El Hierro</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#los-organos-la-gomera">Los Órganos, La Gomera</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#los-organos-tenerife">Los Órganos, Tenerife</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#punta-baja-cabo-de-gata">Punta Baja, Cabo de Gata</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Taiwan</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hujing-island-penghu">Hujing Island, Penghu</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#tongpan-island-penghu">Tongpan Island, Penghu</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#whale-cave-penghu">Whale Cave, Penghu</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Thailand</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mon-hin-kong-phrae">Mon Hin Kong, Phrae</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Turkey</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#boyabat-basalt-rocks">Boyabat Basalt Rocks</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Ukraine</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#basalt-pillars-of-bazaltove">Basalt pillars of Bazaltove</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>United Kingdom</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#an-sgurr-eigg">An Sgùrr, Eigg</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#bornesketaig-skye">Bornesketaig coast, Skye</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#canna">Canna</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#cave-dale-castleton">Cave Dale, Castleton</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#cullernose-point">Cullernose Point</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#dunbar-harbour">Dunbar Harbour</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#fair-head">Fair Head</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#fingal-s-cave-staffa">Fingal&#x27;s Cave, Staffa</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#giant-s-causeway">Giant&#x27;s Causeway</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#kilt-rock-skye">Kilt Rock, Skye</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#maccullochs-fossil-tree-mull">MacCulloch&#x27;s Fossil Tree, Mull</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#muck">Muck</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#pen-anglas">Pen Anglas</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#samson-s-ribs-edinburgh">Samson&#x27;s Ribs, Edinburgh</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#ulva">Ulva</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>United States</h3>
+            <ul>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#akun-island">Akun Island</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#boiling-pots-hilo">Boiling Pots, Hilo</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#bowl-and-pitcher-riverside-sp">Bowl and Pitcher, Riverside SP</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#columns-of-the-giants">Columns of the Giants</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#compton-peak">Compton Peak</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#crowley-lake-stone-columns">Crowley Lake Stone Columns</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#devils-postpile">Devils Postpile</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#devils-tower">Devils Tower</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#drumheller-channels">Drumheller Channels</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#dry-falls">Dry Falls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#elk-river-falls">Elk River Falls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#frenchman-coulee">Frenchman Coulee</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hemlock-falls-south-orange">Hemlock Falls, South Orange</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#hughes-mountain">Hughes Mountain</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#latourell-falls">Latourell Falls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#mount-tom">Mount Tom</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#paul-bunyan-s-woodpile-region">Paul Bunyan&#x27;s Woodpile (region)</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#sheepeater-cliff-yellowstone">Sheepeater Cliff, Yellowstone</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#skinner-butte-eugene">Skinner Butte, Eugene</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#snake-river-canyon-twin-falls">Snake River Canyon, Twin Falls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#stanford-rock-lake-tahoe">Stanford Rock, Lake Tahoe</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#cove-palisades">The Cove Palisades</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#the-palisades">The Palisades</a></li>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#toketee-falls">Toketee Falls</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#west-rock-new-haven">West Rock, New Haven</a></li>
+              <li><span class="status-icon status-unverified" role="img" aria-label="Unverified" title="Unverified"></span><a href="#white-rock-canyon">White Rock Canyon</a></li>
+            </ul>
+          </div>
+          <div class="site-index-country">
+            <h3>Vietnam</h3>
+            <ul>
+              <li><span class="status-icon status-verified" role="img" aria-label="Verified" title="Verified"></span><a href="#ganh-da-dia">Gành Đá Đĩa</a></li>
+            </ul>
+          </div>
+          <!-- site-index:end -->
+        </div>
+      </details>
+    </section>
 
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
-<script>
-fetch('data.json').then(r=>{if(!r.ok)throw new Error('data.json: HTTP '+r.status);return r.json()}).then(DATA=>{
-const S=DATA.map(d=>({id:d.id,n:d.name,c:d.country,la:d.lat,lo:d.lon,sc:d.popularity??null,qu:d.columns??null,ac:d.access??null,
- un:d.unesco?{k:d.unesco.kind,t:d.unesco.kind+': '+d.unesco.title,u:d.unesco.url}:null,
- ph:d.photo?{a:d.photo.author,l:d.photo.license,u:d.photo.source,v:d.photo.v}:null,
- osm:d.osm||null,wp:d.wikipedia||null,lv:d.level,mm:d.setting==='man-made',loc:d.location,ev:d.evidence,src:d.sources||[],desc:d.description||''}));
-const lvl=v=>v>=90?5:v>=75?4:v>=50?3:v>=30?2:v>=10?1:0;
-const dots=v=>v==null?'—':'●'.repeat(lvl(v))+'○'.repeat(5-lvl(v));
-const WORDS={Popularity:['Little known','Little known','Regional favourite','Well known','Famous','World famous'],Columns:['Modest','Modest','Worth a look','Impressive','Spectacular','Exceptional'],Access:['Expedition','Very hard','A real effort','Short hike','Easy walk','Roadside']};
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const $=id=>document.getElementById(id);
-const HEX='<svg width="96" height="96" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2L24.39 8V20L14 26L3.61 20V8Z" fill="none" stroke="#3A3E40" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 8L19.2 11V17L14 20L8.8 17V11Z" fill="#3A3E40"/></svg>';
-let sortK='p',sortD=-1,showU=false,onlyM=false,cur=-1,map=null,MK=[],VIS=null;
-const V=S.filter(s=>s.lv==='verified');
-$('st-v').textContent=V.length;$('st-c').textContent=new Set(V.map(s=>s.c)).size;$('st-p').textContent=S.filter(s=>s.ph).length;
-$('unvn').textContent=S.filter(s=>s.lv==='unverified').length;$('mmn').textContent=S.filter(s=>s.mm).length;
-$('reg').innerHTML+=[...new Set(S.map(s=>s.c))].sort((a,b)=>a.localeCompare(b)).map(c=>`<option>${esc(c)}</option>`).join('');
-try{
- map=L.map('map',{minZoom:1,maxZoom:9,zoomSnap:0.5,zoomDelta:0.5,wheelPxPerZoomLevel:120,maxBounds:[[-88,-220],[88,220]],maxBoundsViscosity:.8});
- map.attributionControl.setPrefix(false).addAttribution('Outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
- map.createPane('land').style.zIndex=350;
- fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json',{integrity:'sha384-Aw4s9pX1PTPntIYkZ/qV9IYiF5Gv8eTl6Dd/TT56zfO1Wwd+owFwYUuuXNUMrWkc'}).then(r=>r.json()).then(t=>{
-  const o={pane:'land',interactive:false};
-  // Keep each ring's longitudes continuous so shapes crossing ±180° don't streak across the map
-  const unwrap=r=>{for(let i=1;i<r.length;i++){while(r[i][0]-r[i-1][0]>180)r[i][0]-=360;while(r[i][0]-r[i-1][0]<-180)r[i][0]+=360}return r};
-  const fix=g=>{const c=g.geometry||g;if(c.type==='Polygon')c.coordinates.forEach(unwrap);else if(c.type==='MultiPolygon')c.coordinates.forEach(p=>p.forEach(unwrap));else if(c.type==='LineString')unwrap(c.coordinates);else if(c.type==='MultiLineString')c.coordinates.forEach(unwrap);else if(c.features)c.features.forEach(fix);return g};
-  L.geoJSON(fix(topojson.feature(t,t.objects.land)),{...o,style:{className:'land'}}).addTo(map);
-  L.geoJSON(fix(topojson.mesh(t,t.objects.countries,(a,b)=>a!==b)),{...o,style:{className:'border'}}).addTo(map);
- }).catch(e=>console.error('world outline',e));
- map.fitBounds(L.latLngBounds(S.map(s=>[s.la,s.lo])),{padding:[24,24],animate:false});
- MK=S.map((s,i)=>L.circleMarker([s.la,s.lo],{radius:5,className:'mk',bubblingMouseEvents:false})
-  .bindTooltip(esc(s.n)+' · '+esc(s.c),{direction:'top',offset:[0,-6]})
-  .on('click',()=>show(i)).on('mouseover',()=>{if(i!==cur&&!scrolling)show(i)}).addTo(map));
-}catch(err){map=null;$('map').innerHTML='<p class="empty">The map could not load. The list below still works.</p>'}
-const mEl=i=>MK[i]?MK[i].getElement():null;
-// Offer a reset when the selected site's pin is outside the current map view
-const fitAll=()=>{const pts=[...(VIS||[])].concat(cur>=0?[cur]:[]).map(i=>[S[i].la,S[i].lo]);if(map&&pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[24,24],animate:false})};
-const checkOff=()=>{$('rst').hidden=!(map&&cur>=0&&!map.getBounds().contains([S[cur].la,S[cur].lo]))};
-if(map)map.on('moveend',checkOff);
-const fixUrl=s=>'https://github.com/cl3m/six-sides/issues/new?'+new URLSearchParams({template:'site.yml',title:'Site: '+s.n,kind:'Fix an existing site',name:s.n+', '+s.c,where:s.la+', '+s.lo,notes:'Site ID: '+s.id+'\n\n'});
-const status=s=>s.mm?'⚒ Man-made':s.lv==='verified'?'✓ Verified':'Unverified · '+(s.loc!=='exact'?'approximate pin':'no photo or source yet');
-const meter=(label,v)=>`<div class="mt" title="${label}: ${v==null?'not rated yet':WORDS[label][lvl(v)].toLowerCase()} (rough estimate)">${label}<span class="d${v==null?' na':''}">${v==null?'—':dots(v)}</span></div>`;
-const hashParts=()=>decodeURIComponent(location.hash.slice(1)).split('&');
-const fromHash=()=>{const id=hashParts()[0];return id?S.findIndex(s=>s.id===id):-1};
-const writeHash=()=>{if(cur<0)return;const h='#'+S[cur].id+(showU?'&unverified':'')+(onlyM?'&manmade':'');if(location.hash!==h)history.replaceState(null,'',h)};
-const setFlags=(u,m)=>{showU=u;onlyM=m;$('unv').setAttribute('aria-pressed',u);$('mmk').setAttribute('aria-pressed',m)};
-function show(i){
- const prev=cur;cur=i;writeHash();if(VIS&&prev>=0&&!VIS.has(prev)){const pe=mEl(prev);if(pe)pe.classList.add('hid')}
- const s=S[i],ph=s.ph;
- document.title=s.n+' · Six Sides';
- const src=s.src[0]||s.wp,extra=[[s.wp?'Wikipedia':'Search Wikipedia',s.wp||'https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(s.n+' '+s.c)]].concat([['More photos','https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(s.n.replace(/ \(region\)/,'')+' '+s.c)+'&title=Special:MediaSearch&type=image']],s.un?[['UNESCO '+s.un.k,s.un.u]]:[],s.src.slice(1).map(u=>['Source: '+new URL(u).hostname.replace(/^www\./,''),u]));
- const ext=(t,u,c)=>`<a${c?` class="${c}"`:''} href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
- $('card').innerHTML=(ph?`<img class="ph" src="photos/${s.id}.jpg?v=${ph.v}" alt="${esc(s.n)}">`:`<div class="noph">${HEX}</div>`)
-  +`<div class="bd"><div class="st"><span>${esc(s.c)}</span><span class="${s.lv==='verified'?'ok':''}">${status(s)}</span></div><h3>${esc(s.n)}</h3>`
-  +(s.mm?'<p class="mm">⚒ Columns moved or arranged by people, or an imitation, not a natural outcrop.</p>':'')
-  +(s.desc?`<p class="ln">${esc(s.desc).replace(/\n\n+/g,'</p><p class="ln">')}</p>`:'')
-  +`<div class="mts">${meter('Popularity',s.sc)}${meter('Columns',s.qu)}${meter('Access',s.ac)}</div>`
-  +`<div class="cta2">${ext('Location',s.osm||`https://www.openstreetmap.org/?mlat=${s.la}&mlon=${s.lo}#map=15/${s.la}/${s.lo}`,'pill solid')}${src?ext(s.src.length?'Source':'Wikipedia',src,'pill line'):ext('Search Wikipedia',extra[0][1],'pill line')}</div>`
-  +`<div class="more">${extra.filter(([,u])=>u!==(src||extra[0][1])).map(([t,u])=>ext(t,u)).join('')}</div>`
-  +`<p class="co">Coordinates: ${s.la}, ${s.lo} <button type="button" class="cp" data-c="${s.la}, ${s.lo}">Copy</button></p>`
-  +`<p class="cr">${ph?`Photo: ${esc(ph.a||'Unknown author')} · ${esc(ph.l||'')}${ph.u?` · <a href="${esc(ph.u)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:''}`:'No photo yet · help by sending one'}</p>`
-  +`<p class="fix"><a href="${esc(fixUrl(s))}" target="_blank" rel="noopener">Suggest a fix</a> for this site: a better pin, a photo or a source.</p></div>`;
- $('card').scrollTop=0;
- document.querySelectorAll('.item').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
- document.querySelectorAll('.hx').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
- if(map){document.querySelectorAll('#map .sel').forEach(e=>e.classList.remove('sel'));
-  if(prev>=0&&MK[prev])MK[prev].setRadius(5);
-  const el=mEl(i);if(el){el.classList.add('sel');MK[i].setRadius(8).bringToFront()}}
- checkOff();
-}
-function render(){
- const q=$('q').value.trim().toLowerCase(),c=$('reg').value;
- const f=S.map((s,i)=>({s,i})).filter(({s})=>(showU||s.lv!=='unverified')&&(!onlyM||s.mm)&&(!c||s.c===c)&&(!q||(s.n+' '+s.c).toLowerCase().includes(q)));
- VIS=new Set(f.map(x=>x.i));
- if(map)S.forEach((s,i)=>{const el=mEl(i);if(el){el.classList.toggle('hid',!VIS.has(i)&&i!==cur);el.classList.toggle('unv',s.lv==='unverified')}});
- $('nres').textContent=f.length===S.length?`All ${S.length} sites`:`Showing ${f.length} of ${S.length} sites`;
- const key={n:'n',c:'c',p:'sc',q:'qu',a:'ac'}[sortK];
- f.sort((a,b)=>{const x=a.s[key],y=b.s[key];if(x==null||y==null)return (x==null)-(y==null)||a.s.n.localeCompare(b.s.n);return sortD*(typeof x==='string'?x.localeCompare(y):(x-y)||b.s.n.localeCompare(a.s.n))});
- const th=(k,t)=>`<button type="button" class="th${sortK===k?' on':''}" data-k="${k}">${t}${sortK===k?(sortD>0?' ↑':' ↓'):''}</button>`;
- $('list').innerHTML=`<div class="r hd">${th('n','Site')}${th('c','Country')}${th('p','Popularity')}${th('q','Columns')}${th('a','Access')}</div>`
-  +(f.length?f.map(({s,i})=>`<button type="button" class="item r${i===cur?' on':''}" data-i="${i}"><span class="nm">${esc(s.n)}${s.mm?' <span class="tag mmk" title="Man-made">⚒</span>':s.lv==='unverified'?' <span class="tag">unverified</span>':''}</span><span class="cn">${esc(s.c)}</span><span class="dt" title="Popularity">${dots(s.sc)}</span><span class="dt" title="Columns">${dots(s.qu)}</span><span class="dt" title="Access">${dots(s.ac)}</span></button>`).join(''):'<p class="empty">No sites match.</p>');
-}
-// Hexagon gallery: 24 random verified sites with a photo, new on each visit
-const G=S.map((s,i)=>({s,i})).filter(({s})=>s.ph&&s.lv==='verified');
-for(let k=G.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[G[k],G[j]]=[G[j],G[k]]}G.length=Math.min(G.length,24);
-$('gallery').innerHTML=[0,1,2].map(r=>`<div class="hrow${r%2?' odd':''}">${G.slice(r*8,r*8+8).map(({s,i})=>`<button type="button" class="hx" data-i="${i}" aria-label="${esc(s.n)}, ${esc(s.c)}"><span class="fill"><img src="photos/${s.id}.jpg?v=${s.ph.v}" alt="" loading="lazy"><span class="sh"></span><span class="t">${esc(s.n.split(',')[0])}</span><span class="c">${esc(s.c)}</span></span></button>`).join('')}</div>`).join('');
-$('gallery').addEventListener('click',e=>{const b=e.target.closest('.hx');if(!b)return;const i=+b.dataset.i;$('q').value='';$('reg').value='';setFlags(false,false);render();show(i);if(map)map.setView([S[i].la,S[i].lo],4,{animate:false});document.querySelector('.duo').scrollIntoView({behavior:'smooth',block:'center'})});
-$('list').addEventListener('click',e=>{const t=e.target.closest('.th');if(t){const k=t.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='n'||k==='c'?1:-1}render();return}const b=e.target.closest('.item');if(b)show(+b.dataset.i)});
-// Hover selects a row only when the pointer rests on it, and never while the page is scrolling
-let scrolling=0,hoverT=0;
-document.addEventListener('scroll',()=>{clearTimeout(scrolling);clearTimeout(hoverT);scrolling=setTimeout(()=>{scrolling=0},400)},{passive:true,capture:true});
-$('list').addEventListener('mouseover',e=>{const b=e.target.closest('.item');clearTimeout(hoverT);if(!b||scrolling||+b.dataset.i===cur)return;hoverT=setTimeout(()=>{if(!scrolling&&b.isConnected&&b.matches(':hover'))show(+b.dataset.i)},80)});
-$('list').addEventListener('mouseleave',()=>clearTimeout(hoverT));
-// When the page is scrolled above the atlas, bring it to the top so results are in view
-const toAtlas=()=>{const a=$('atlas');if(a.getBoundingClientRect().top>1)a.scrollIntoView({behavior:'smooth',block:'start'})};
-$('unv').addEventListener('click',()=>{setFlags(!showU,onlyM);render();writeHash();toAtlas()});
-$('mmk').addEventListener('click',()=>{setFlags(showU,!onlyM);render();writeHash();toAtlas()});
-$('clr').addEventListener('click',()=>{$('q').value='';$('reg').value='';setFlags(false,false);render();writeHash();toAtlas();if(map)map.fitBounds(L.latLngBounds(S.map(s=>[s.la,s.lo])),{padding:[24,24],animate:false})});
-$('card').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(_){b.textContent='Blocked'}setTimeout(()=>{if(b.isConnected)b.textContent='Copy'},1500)});
-$('rst').addEventListener('click',fitAll);
-$('q').addEventListener('input',()=>{render();toAtlas()});$('reg').addEventListener('change',()=>{
- const c=$('reg').value,inC=S.filter(s=>!c||s.c===c);
- // A country with only unverified sites shows them rather than an empty map
- if(c&&!showU&&!inC.some(s=>s.lv==='verified'))setFlags(true,onlyM);
- render();writeHash();toAtlas();
- const pts=inC.filter(s=>(showU||s.lv!=='unverified')&&(!onlyM||s.mm)).map(s=>[s.la,s.lo]);
- if(map&&pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:c?6:9,animate:false});
-});
-$('ovp').href='https://overpass-turbo.eu/?Q='+encodeURIComponent('[out:json][timeout:60];\nnwr["geological"="columnar_jointing"];\nout center;')+'&R';
-$('geo').addEventListener('click',()=>{
- const gj={type:'FeatureCollection',features:S.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lo,s.la]},properties:{id:s.id,name:s.n,country:s.c,level:s.lv,location:s.loc,evidence:s.ev,osm:s.osm,wikipedia:s.wp}}))};
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(gj)],{type:'application/geo+json'}));a.download='six-sides.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
-const flagsFromHash=()=>{const p=hashParts(),h=fromHash(),u=p.includes('unverified')||(h>=0&&S[h].lv==='unverified'),m=p.includes('manmade'),ch=u!==showU||m!==onlyM;setFlags(u,m);return ch};
-flagsFromHash();
-render();{const h=fromHash();show(h>=0?h:S.findIndex(s=>s.n==="Giant's Causeway"));if(h>=0){const b=document.querySelector(`.item[data-i="${h}"]`);if(b){const l=$('list').parentNode;l.scrollTop+=b.getBoundingClientRect().top-l.getBoundingClientRect().top-l.clientHeight/2}}}
-window.addEventListener('hashchange',()=>{const h=fromHash();if(flagsFromHash())render();if(h>=0&&h!==cur)show(h)});
-}).catch(e=>{console.error(e);document.getElementById('map').innerHTML='<p class="empty">The site data could not load ('+String(e.message).replace(/[<&]/g,'')+'). If you are running this locally, run <code>python3 build.py</code> first.</p>'});
-</script>
-</body></html>
+    <!-- Call to contribute -->
+    <section class="container contribute-section">
+      <div class="contribute">
+        <div class="contribute-text">
+          <h2>Know a column we missed?</h2>
+          <p>
+            Many sites still need a precise location, a source or a photo. Suggest a site, a better
+            pin or a photo, or edit the data directly on GitHub. Or let your AI agent verify sites,
+            then check its work.
+          </p>
+        </div>
+        <div class="contribute-actions">
+          <a
+            class="pill pill-dark"
+            href="https://github.com/cl3m/six-sides/issues/new?template=site.yml"
+            target="_blank"
+            rel="noopener"
+            >Suggest a site</a
+          >
+          <a
+            class="pill pill-on-accent"
+            href="https://github.com/cl3m/six-sides"
+            target="_blank"
+            rel="noopener"
+            >Edit on GitHub</a
+          >
+          <button type="button" class="pill pill-on-accent" id="download-geojson">
+            Download all as GeoJSON
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-body">
+        <span>Six Sides: The Column Atlas · site data CC BY-SA 4.0 · code MIT</span>
+        <span
+          >Some pins and links ©
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+            >OpenStreetMap contributors</a
+          >
+          (ODbL) · photos keep their own licenses</span
+        >
+      </div>
+    </footer>
+
+    <!-- Leaflet draws the map; topojson-client decodes the world outline -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"
+      integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67"
+      crossorigin="anonymous"
+    ></script>
+    <script src="app.js"></script>
+
+    <!-- Cloudflare Web Analytics: cookie-free visit counts, no consent banner needed -->
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "4fc2e7d4a7984653baa1875efbad6dda"}'
+    ></script>
+  </body>
+</html>
