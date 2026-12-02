@@ -23,7 +23,9 @@ Re-run `build.py` after editing `sites/`.
 | `site/index.html` | The page markup. The list between the `site-index` markers is written by `build.py` |
 | `site/style.css` | Its styles, in page order (the map's site dots are `.site-dot`) |
 | `site/app.js` | Loads `data.json` and runs the map, card, table, filters and gallery |
-| `tools/` | `get_photo.py` fetches a Commons photo; `set_osm.py` pins a site to an OpenStreetMap feature |
+| `site/fonts/` | Self-hosted Unbounded and Space Grotesk, with their licenses |
+| `site/og-image.png` | The picture shown in link previews; its source is `tools/og-image.html` |
+| `tools/` | `get_photo.py` fetches a Commons photo; `set_osm.py` pins a site to an OpenStreetMap feature; `og-image.html` is the source of the share image |
 | `.github/` | CI (validate pull requests, deploy `main` to GitHub Pages) and the "Suggest a site" issue form |
 
 **Verified** sites have an exact pin (within ~100 m) and a photo or source showing the columns. Everything else is **unverified** and hidden by default. Fields are documented in [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -93,3 +93,9 @@ cd site && python3 -m http.server    # open http://localhost:8000
 ```
 
 The same check runs automatically on every pull request. It reports misspelled fields, out-of-range values, missing photo credits, oversized photos and sites that are suspiciously close to each other.
+
+If you changed the page itself (`site/index.html`, `style.css`, `app.js`), the pull request also checks its formatting with [Prettier](https://prettier.io). To fix it, run (needs Node.js):
+
+```sh
+npx prettier@3.10.1 --write site/ tools/og-image.html
+```

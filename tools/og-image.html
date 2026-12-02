@@ -1,0 +1,131 @@
+<!doctype html>
+<!--
+  Source of site/og-image.png, the picture shown when the atlas is shared on
+  social media or in chat. To regenerate it after editing, from the repo root:
+
+    python3 -m http.server 8010 &
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 \
+      --screenshot=site/og-image.png http://localhost:8010/tools/og-image.html
+    kill %1
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Six Sides share image</title>
+    <style>
+      @font-face {
+        font-family: "Space Grotesk";
+        font-weight: 300 700;
+        src: url("../site/fonts/space-grotesk-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Unbounded";
+        font-weight: 200 900;
+        src: url("../site/fonts/unbounded-latin.woff2") format("woff2");
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #0e0f10;
+        color: #ede8df;
+        font-family: "Space Grotesk", sans-serif;
+      }
+      .text {
+        position: absolute;
+        left: 72px;
+        top: 64px;
+        width: 700px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font:
+          900 30px/1 Unbounded,
+          sans-serif;
+        letter-spacing: 1px;
+      }
+      h1 {
+        margin: 56px 0 0;
+        font:
+          900 74px/1 Unbounded,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 28px 0 0;
+        font-size: 28px;
+        line-height: 1.35;
+        color: #a8a39a;
+        text-wrap: balance;
+      }
+      .url {
+        position: absolute;
+        left: 72px;
+        bottom: 56px;
+        font-size: 22px;
+        font-weight: 500;
+        color: #ff7a45;
+      }
+      /* Honeycomb on the right, fading into the background */
+      .honeycomb {
+        position: absolute;
+        right: -60px;
+        top: -40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <div class="brand">
+        <svg width="52" height="52" viewBox="0 0 28 28" aria-hidden="true">
+          <path
+            d="M14 2L24.39 8V20L14 26L3.61 20V8Z"
+            fill="none"
+            stroke="#FF5A1F"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <path d="M14 8L19.2 11V17L14 20L8.8 17V11Z" fill="#FF5A1F" />
+        </svg>
+        SIX SIDES
+      </div>
+      <h1>A world atlas of basalt columns</h1>
+      <p>Every site pinned on a map, with photos and sources.</p>
+    </div>
+    <div class="url">cl3m.github.io/six-sides</div>
+    <svg class="honeycomb" width="520" height="720" viewBox="0 0 520 720" aria-hidden="true">
+      <defs>
+        <linearGradient id="fade" x1="1" y1="0" x2="0" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="1" />
+          <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask id="m"><rect width="520" height="720" fill="url(#fade)" /></mask>
+        <!-- Pointy-top hexagon, 104 wide, 120 tall -->
+        <path id="hex" d="M52 0L104 30V90L52 120L0 90V30Z" />
+      </defs>
+      <g id="cells" mask="url(#m)" fill="none" stroke="#3A3E40" stroke-width="3"></g>
+    </svg>
+    <script>
+      /* Filled at render time: rows of hexagons, every other row offset */
+      const g = document.getElementById("cells");
+      const lit = new Set(["2,2", "3,3", "1,4"]);
+      for (let row = 0; row < 8; row++)
+        for (let col = 0; col < 6; col++) {
+          const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+          use.setAttribute("href", "#hex");
+          use.setAttribute("x", col * 108 + (row % 2 ? 54 : 0));
+          use.setAttribute("y", row * 93);
+          if (lit.has(col + "," + row)) {
+            use.setAttribute("fill", "#FF5A1F");
+            use.setAttribute("stroke", "#FF5A1F");
+          }
+          g.appendChild(use);
+        }
+    </script>
+  </body>
+</html>

@@ -18,6 +18,8 @@
       name="description"
       content="A world atlas of basalt columns and other columnar jointing, from the Giant's Causeway to Devils Tower: every site pinned on a map, with photos and sources."
     />
+    <!-- Google Search Console ownership check -->
+    <meta name="google-site-verification" content="XIo8NoM2wqEnvQJCxHdGrcKXynVXu-kBBWB-bYYAino" />
     <link rel="canonical" href="https://cl3m.github.io/six-sides/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cl3m.github.io/six-sides/" />
@@ -27,6 +29,15 @@
       property="og:description"
       content="A world atlas of basalt columns and other columnar jointing, from the Giant's Causeway to Devils Tower: every site pinned on a map, with photos and sources."
     />
+    <!-- Share image (source: tools/og-image.html) -->
+    <meta property="og:image" content="https://cl3m.github.io/six-sides/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Six Sides logo and the words: A world atlas of basalt columns"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Structured data: tells search engines this page is a dataset, and under which license -->
     <script type="application/ld+json">
       {
@@ -63,16 +74,27 @@
       integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
       crossorigin="anonymous"
     />
+    <!-- Fonts are self-hosted (see style.css); load the two main files early -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Space+Grotesk:wght@400;500;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="fonts/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/unbounded-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <!-- Header: logo and navigation -->
     <header class="container site-header">
-      <a href="#top" class="brand">
+      <a href="./" class="brand">
         <svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true">
           <path
             d="M14 2L24.39 8V20L14 26L3.61 20V8Z"
@@ -91,7 +113,7 @@
       <nav class="main-nav" aria-label="Main">
         <a class="nav-link" href="#atlas">The atlas</a>
         <a class="nav-link" href="#why">Why six?</a>
-        <a class="nav-link" href="#about">About the data</a>
+        <a class="nav-link" href="#about">About the atlas</a>
         <a
           class="pill pill-solid"
           href="https://github.com/cl3m/six-sides/issues/new?template=site.yml"
@@ -103,7 +125,7 @@
     </header>
 
     <!-- Hero: title and the three counters (filled by app.js) -->
-    <section id="top" class="container hero">
+    <section class="container hero">
       <div class="hero-text">
         <h1>Where lava cooled into columns</h1>
         <p class="hero-lede">
@@ -160,7 +182,7 @@
               <button type="button" id="zoom-out" hidden>Zoom out to show selected site</button>
             </div>
           </div>
-          <article class="site-card" id="site-card" aria-live="polite"></article>
+          <article class="site-card" id="site-card"></article>
         </div>
         <div class="site-table" id="site-table">
           <div class="site-rows" id="site-list"></div>
@@ -268,7 +290,7 @@
       </div>
     </section>
 
-    <!-- About the data -->
+    <!-- About the atlas: sources, verification, scores, photos -->
     <section id="about" class="container">
       <h2>About the atlas</h2>
       <p>
