@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/4472272890
 wikipedia: https://en.wikipedia.org/wiki/Cape_Stolbchaty
 location: exact
 evidence: photo
-popularity: 60
-columns: 92
-access: 10
+popularity: 5
+columns: 5
+access: 1
 photo:
   author: Николай Асеев
   license: CC BY-SA 4.0

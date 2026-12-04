@@ -6,6 +6,9 @@ lon: 4.22177
 osm: https://www.openstreetmap.org/node/1412543509
 location: exact
 evidence: photo
+popularity: 3
+columns: 4
+access: 3
 nearby: [chateau-de-pourcheyrolles]
 unesco:
   kind: Geopark

@@ -5,8 +5,8 @@ lat: 41.47
 lon: 34.77
 location: approx
 evidence: photo
-popularity: 38
-columns: 70
+popularity: 4
+columns: 3
 photo:
   author: Lagrima at English Wikipedia
   license: CC BY-SA 3.0

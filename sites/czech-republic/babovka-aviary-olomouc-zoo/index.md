@@ -6,7 +6,9 @@ lon: 17.34177
 location: exact
 evidence: photo
 setting: man-made
-access: 90
+popularity: 3
+columns: 2
+access: 5
 photo:
   author: Hugo
   license: CC BY-SA 4.0

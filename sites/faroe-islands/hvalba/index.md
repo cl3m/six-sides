@@ -6,5 +6,5 @@ lon: -6.95
 wikipedia: https://en.wikipedia.org/wiki/Hvalba
 location: approx
 evidence: listed
-access: 80
+access: 4
 ---

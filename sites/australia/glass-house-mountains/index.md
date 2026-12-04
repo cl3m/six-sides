@@ -6,9 +6,9 @@ lon: 152.96
 wikipedia: https://en.wikipedia.org/wiki/Glass_House_Mountains
 location: approx
 evidence: photo
-popularity: 48
-columns: 55
-access: 80
+popularity: 7
+columns: 3
+access: 4
 photo:
   author: Alandean88
   license: CC BY-SA 4.0

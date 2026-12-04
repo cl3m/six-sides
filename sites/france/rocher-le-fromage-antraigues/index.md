@@ -5,8 +5,9 @@ lat: 44.71714
 lon: 4.35845
 location: exact
 evidence: photo
-popularity: 38
-access: 80
+popularity: 4
+columns: 2
+access: 5
 unesco:
   kind: Geopark
   title: Monts d'Ardèche

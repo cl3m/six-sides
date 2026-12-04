@@ -6,9 +6,9 @@ lon: -135.02866
 osm: https://www.openstreetmap.org/node/1710926088
 location: exact
 evidence: photo
-popularity: 44
-columns: 60
-access: 95
+popularity: 6
+columns: 3
+access: 5
 photo:
   author: Diego Delso
   license: CC BY-SA 4.0

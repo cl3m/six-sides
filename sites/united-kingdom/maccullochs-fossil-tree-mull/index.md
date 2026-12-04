@@ -5,7 +5,9 @@ lat: 56.37025
 lon: -6.2086
 location: exact
 evidence: photo
-access: 20
+popularity: 4
+columns: 3
+access: 2
 photo:
   author: Adam Ward
   license: CC BY-SA 2.0

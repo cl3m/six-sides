@@ -29,9 +29,9 @@ lat: 42.37
 lon: 8.55
 location: approx
 evidence: photo
-popularity: 60
-columns: 75
-access: 40
+popularity: 7
+access: 2
+columns: 4
 unesco:
   kind: World Heritage
   title: 'Gulf of Porto: Calanche of Piana, Gulf of Girolata, Scandola Reserve'
@@ -54,7 +54,7 @@ Optional short description in Markdown: what to look for, how to get there.
 | `location` | yes | `exact` = pin is on the outcrop (within ~100 m). `approx` = within a few km. `area` = the pin stands for a whole district or region. |
 | `evidence` | yes | What shows there are columns **at this spot**: `photo` (the photo below shows them), `source` (a link in `sources` describes them), `listed` (only appears on a list). |
 | `setting` | no | `man-made` if the columns were moved and arranged by people (a building, a basin, a pavement) or are an imitation (themed rockwork). Leave out for natural outcrops, including quarry faces. |
-| `popularity`, `columns`, `access` | no | Editorial 0–100 estimates: how well known, how good the columns are, how easy to reach. Leave out if unsure. |
+| `popularity`, `access`, `columns` | no | Editorial scores: how well known (0 to 10), how easy to reach and how good the columns are (0 to 5). See [Scores](#scores). Leave out if unsure. |
 | `unesco` | no | Only if the site lies inside a World Heritage property or a UNESCO Global Geopark. `kind` is `World Heritage` or `Geopark`. |
 | `photo` | with photo.jpg | Credit for `photo.jpg`: author, license and (for Commons photos) source, the Commons file page. For your own photo, leave out `source` and give your name and the license you choose. |
 | `osm` | no | The site's OpenStreetMap object, e.g. `https://www.openstreetmap.org/node/1376038969`. The card's OpenStreetMap button opens it. Use the same coordinates for `lat`/`lon`. |
@@ -62,6 +62,45 @@ Optional short description in Markdown: what to look for, how to get there.
 | `sources` | no | Links that support the entry. Needed for `evidence: source`. |
 | `checked` | no | Date someone last confirmed the entry. |
 | `nearby` | no | IDs of sites less than ~500 m away that are genuinely different places, e.g. `[chateau-de-pourcheyrolles]`. Silences the build's "same site?" warning. |
+
+### Scores
+
+Access and columns are whole numbers of dots from 0 to 5, matching what the page shows. Popularity runs from 0 to 10 and shows as half dots, because it is the main sort and needs finer steps. Pick the row that fits best; when torn between two, take the lower one. The three scores answer separate questions, so a little-known site can have world-class columns.
+
+**Popularity: how well known the place is, not how good it is**
+
+| Score | Dots | Meaning | Rough test |
+|---|---|---|---|
+| 10 | ●●●●● | World famous | International landmark, on bucket lists, crowds. Giant's Causeway. |
+| 8–9 | ●●●●○ – ●●●●◐ | Famous | National landmark, in every guidebook for the country. Devils Tower and Reynisfjara are 9. |
+| 6–7 | ●●●○○ – ●●●◐○ | Well known | Signposted, its own Wikipedia page, steady visitors. |
+| 4–5 | ●●○○○ – ●●◐○○ | Local favourite | Known nearby, mentioned in local guides. |
+| 2–3 | ●○○○○ – ●◐○○○ | Little known | Mainly geologists and enthusiasts. |
+| 0–1 | ○○○○○ – ◐○○○○ | Obscure | Little online beyond a paper or a map entry. |
+
+The odd number (the half dot) is the better-known end of each level: a 7 is a well-known site that is close to famous.
+
+**Access: how hard it is to get to the columns** (the physical way there, not visas or travel advice)
+
+| Dots | Meaning | Rough test |
+|---|---|---|
+| 5 | Roadside | Drive up, or a visitor centre with paved paths. |
+| 4 | Easy walk | Under about 30 minutes on a marked path; anyone can do it. |
+| 3 | Hike | An hour or more, some climbing or rough ground. |
+| 2 | Boat, 4×4 or long trek | Depends on a tour, the weather or the season. Glaronisia (Milos), Fingal's Cave. |
+| 1 | Remote | Several days, a guide or a permit. |
+| 0 | Expedition | No practical way to visit. |
+
+**Columns: how good the columns themselves are** (height, regularity, extent, how well you can see them)
+
+| Dots | Meaning | Rough test |
+|---|---|---|
+| 5 | World-class | Huge, very regular and extensive. Giant's Causeway, Fingal's Cave, Stuðlagil. |
+| 4 | Spectacular | Tall or large field of well-formed columns, worth a trip by itself. |
+| 3 | Impressive | Clear columns over a good-sized cliff or outcrop, worth a detour. |
+| 2 | Worth a look | A few clear columns, or good ones that are small or partly hidden. |
+| 1 | Modest | Small, weathered or irregular, mostly for enthusiasts. |
+| 0 | Barely visible | Reported, but hard to recognise. |
 
 ### Confidence levels
 

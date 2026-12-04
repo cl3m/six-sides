@@ -6,9 +6,9 @@ lon: 14.41618
 osm: https://www.openstreetmap.org/node/3782138018
 location: exact
 evidence: photo
-popularity: 58
-columns: 60
-access: 55
+popularity: 6
+columns: 3
+access: 4
 photo:
   author: Olga Ernst
   license: CC BY-SA 4.0

@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/560793768
 wikipedia: https://en.wikipedia.org/wiki/Alcantara_(river)
 location: exact
 evidence: photo
-popularity: 68
-columns: 85
-access: 90
+popularity: 7
+columns: 4
+access: 5
 photo:
   author: pjt56
   license: CC BY-SA 3.0

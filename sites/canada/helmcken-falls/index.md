@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/2416458590
 wikipedia: https://en.wikipedia.org/wiki/Helmcken_Falls
 location: exact
 evidence: photo
-popularity: 63
-columns: 65
-access: 88
+popularity: 7
+columns: 3
+access: 5
 photo:
   author: Ymblanter
   license: CC BY-SA 4.0

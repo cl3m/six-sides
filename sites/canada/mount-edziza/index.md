@@ -6,6 +6,6 @@ lon: -130.63
 wikipedia: https://en.wikipedia.org/wiki/Mount_Edziza
 location: approx
 evidence: listed
-popularity: 38
-access: 5
+popularity: 3
+access: 1
 ---

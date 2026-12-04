@@ -7,8 +7,9 @@ osm: https://www.openstreetmap.org/node/5007406411
 wikipedia: https://en.wikipedia.org/wiki/Borgarvirki
 location: exact
 evidence: photo
-columns: 65
-access: 80
+popularity: 4
+columns: 3
+access: 4
 photo:
   author: Ævar Arnfjörð Bjarmason
   license: CC0

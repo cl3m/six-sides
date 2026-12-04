@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/304967945
 wikipedia: https://en.wikipedia.org/wiki/Detunatele
 location: exact
 evidence: photo
-popularity: 55
-columns: 78
-access: 55
+popularity: 6
+columns: 4
+access: 3
 photo:
   author: zaFleur
   license: CC BY-SA 3.0

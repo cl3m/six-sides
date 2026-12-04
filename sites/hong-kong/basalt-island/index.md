@@ -7,8 +7,9 @@ osm: https://www.openstreetmap.org/way/962865190
 wikipedia: https://en.wikipedia.org/wiki/Basalt_Island
 location: exact
 evidence: photo
-popularity: 38
-access: 20
+popularity: 4
+columns: 4
+access: 2
 unesco:
   kind: Geopark
   title: Hong Kong

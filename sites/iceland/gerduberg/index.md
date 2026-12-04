@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/590053277
 wikipedia: https://en.wikipedia.org/wiki/Ger%C3%B0uberg
 location: exact
 evidence: photo
-popularity: 65
-columns: 82
-access: 90
+popularity: 6
+columns: 4
+access: 5
 photo:
   author: Geri340
   license: CC BY-SA 3.0

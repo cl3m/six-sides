@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/1409149585
 wikipedia: https://en.wikipedia.org/wiki/Basaltic_Prisms_of_Santa_Mar%C3%ADa_Regla
 location: exact
 evidence: photo
-popularity: 80
-columns: 90
-access: 92
+popularity: 7
+columns: 5
+access: 5
 unesco:
   kind: Geopark
   title: Comarca Minera, Hidalgo

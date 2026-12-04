@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/12982905701
 wikipedia: https://en.wikipedia.org/wiki/Reynisfjara
 location: exact
 evidence: photo
-popularity: 96
-columns: 88
-access: 95
+popularity: 9
+columns: 4
+access: 5
 unesco:
   kind: Geopark
   title: Katla

@@ -6,5 +6,5 @@ lon: -87.6
 wikipedia: https://en.wikipedia.org/wiki/Simpson_Island
 location: approx
 evidence: listed
-access: 20
+access: 2
 ---

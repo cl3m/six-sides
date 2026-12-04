@@ -8,9 +8,9 @@ wikipedia: https://en.wikipedia.org/wiki/Gunung_Padang
 location: exact
 evidence: photo
 setting: man-made
-popularity: 65
-columns: 55
-access: 65
+popularity: 7
+columns: 3
+access: 4
 photo:
   author: RaiyaniM
   license: CC BY-SA 4.0

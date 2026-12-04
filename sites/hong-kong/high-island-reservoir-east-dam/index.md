@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/103988443
 wikipedia: https://en.wikipedia.org/wiki/High_Island_Reservoir
 location: exact
 evidence: photo
-popularity: 61
-columns: 90
-access: 60
+popularity: 7
+columns: 5
+access: 4
 unesco:
   kind: Geopark
   title: Hong Kong

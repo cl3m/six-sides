@@ -8,9 +8,9 @@ wikipedia: https://en.wikipedia.org/wiki/Nan_Madol
 location: exact
 evidence: photo
 setting: man-made
-popularity: 67
-columns: 65
-access: 25
+popularity: 7
+columns: 3
+access: 2
 unesco:
   kind: World Heritage
   title: 'Nan Madol: Ceremonial Centre of Eastern Micronesia'

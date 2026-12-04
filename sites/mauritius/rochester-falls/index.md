@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/1890598240
 wikipedia: https://en.wikipedia.org/wiki/Rochester_Falls
 location: exact
 evidence: photo
-popularity: 38
-columns: 65
-access: 85
+popularity: 5
+columns: 3
+access: 4
 photo:
   author: No machine-readable author provided. Maral10 assumed (based on copyright claims)
   license: Public domain

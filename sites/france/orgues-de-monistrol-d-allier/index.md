@@ -6,9 +6,9 @@ lon: 3.6405
 osm: https://www.openstreetmap.org/way/1187944808
 location: exact
 evidence: photo
-popularity: 25
-columns: 70
-access: 70
+popularity: 3
+columns: 3
+access: 3
 photo:
   author: Rémih
   license: CC BY-SA 4.0

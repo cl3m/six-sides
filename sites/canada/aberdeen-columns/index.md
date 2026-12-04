@@ -5,7 +5,7 @@ lat: 50.2
 lon: -119.1
 location: approx
 evidence: photo
-access: 50
+access: 3
 photo:
   author: Katiekaitkait
   license: CC BY-SA 4.0

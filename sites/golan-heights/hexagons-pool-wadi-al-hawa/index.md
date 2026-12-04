@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/53785366
 wikipedia: https://en.wikipedia.org/wiki/Hexagon_Pool
 location: exact
 evidence: photo
-popularity: 63
-columns: 85
-access: 60
+popularity: 7
+columns: 4
+access: 3
 photo:
   author: Zairon
   license: CC BY-SA 4.0

@@ -6,8 +6,9 @@ lon: 3.59425
 osm: https://www.openstreetmap.org/way/302338859
 location: exact
 evidence: photo
-columns: 75
-access: 85
+popularity: 4
+columns: 4
+access: 5
 photo:
   author: Clem
   license: CC BY-SA 4.0

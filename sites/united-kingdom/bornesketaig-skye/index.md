@@ -5,7 +5,9 @@ lat: 57.66025
 lon: -6.40415
 location: exact
 evidence: photo
-access: 65
+popularity: 2
+columns: 3
+access: 3
 sources:
 - https://www.geograph.org.uk/photo/7381324
 - https://www.geograph.org.uk/photo/7386433

@@ -5,7 +5,7 @@ lat: 61.51583
 lon: -6.76889
 location: approx
 evidence: photo
-access: 85
+access: 4
 photo:
   author: Erik Christensen
   license: CC BY-SA 3.0

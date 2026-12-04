@@ -6,8 +6,8 @@ lon: 170.44264
 osm: https://www.openstreetmap.org/node/10859868552
 location: approx
 evidence: photo
-columns: 70
-access: 80
+columns: 3
+access: 4
 photo:
   author: Grutness
   license: CC BY-SA 4.0

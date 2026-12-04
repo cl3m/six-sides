@@ -5,8 +5,8 @@ lat: 36
 lon: 129.29
 location: approx
 evidence: photo
-popularity: 38
-access: 85
+popularity: 4
+access: 4
 photo:
   author: Korea Heritage Service
   license: KOGL Type 1

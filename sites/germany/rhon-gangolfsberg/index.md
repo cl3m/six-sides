@@ -7,6 +7,9 @@ osm: https://www.openstreetmap.org/node/7218196133
 wikipedia: https://en.wikipedia.org/wiki/Gangolfsberg
 location: exact
 evidence: photo
+popularity: 3
+columns: 4
+access: 4
 photo:
   author: Jan Czeczotka
   license: CC BY-SA 4.0

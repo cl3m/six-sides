@@ -6,7 +6,7 @@ lon: 17.33
 wikipedia: https://en.wikipedia.org/wiki/Uzsa
 location: approx
 evidence: listed
-access: 70
+access: 3
 unesco:
   kind: Geopark
   title: Bakony–Balaton

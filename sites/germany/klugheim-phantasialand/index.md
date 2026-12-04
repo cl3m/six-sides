@@ -8,7 +8,9 @@ wikipedia: https://en.wikipedia.org/wiki/Taron_(roller_coaster)
 location: exact
 evidence: photo
 setting: man-made
-access: 85
+popularity: 6
+columns: 3
+access: 4
 photo:
   author: Martin Lewison from Forest Hills, NY, U.S.A.
   license: CC BY-SA 2.0

@@ -6,6 +6,9 @@ lon: 8.45887
 osm: https://www.openstreetmap.org/node/1289073555
 location: exact
 evidence: photo
+popularity: 4
+columns: 2
+access: 3
 photo:
   author: Roberto MW
   license: CC BY-SA 4.0

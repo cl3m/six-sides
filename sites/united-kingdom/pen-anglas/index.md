@@ -5,6 +5,6 @@ lat: 52.02
 lon: -4.97
 location: approx
 evidence: listed
-columns: 60
-access: 70
+columns: 3
+access: 3
 ---

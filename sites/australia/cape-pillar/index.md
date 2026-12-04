@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/932819786
 wikipedia: https://en.wikipedia.org/wiki/Cape_Pillar
 location: exact
 evidence: photo
-popularity: 38
-columns: 90
-access: 15
+popularity: 6
+columns: 5
+access: 2
 photo:
   author: Jane6592
   license: CC BY-SA 4.0

@@ -6,7 +6,7 @@ lon: 153.46
 wikipedia: https://en.wikipedia.org/wiki/Burleigh_Heads,_Queensland
 location: approx
 evidence: listed
-popularity: 46
-columns: 70
-access: 90
+popularity: 5
+columns: 3
+access: 4
 ---

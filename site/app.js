@@ -28,16 +28,9 @@ const WORLD_OUTLINE_INTEGRITY =
 
 /* Words for each score level (0 to 5), used in the rating tooltips */
 const RATING_WORDS = {
-  Popularity: [
-    "Little known",
-    "Little known",
-    "Regional favourite",
-    "Well known",
-    "Famous",
-    "World famous",
-  ],
-  Columns: ["Modest", "Modest", "Worth a look", "Impressive", "Spectacular", "Exceptional"],
-  Access: ["Expedition", "Very hard", "A real effort", "Short hike", "Easy walk", "Roadside"],
+  Popularity: ["Obscure", "Little known", "Local favourite", "Well known", "Famous", "World famous"],
+  Access: ["Expedition", "Remote", "Boat, 4×4 or long trek", "Hike", "Easy walk", "Roadside"],
+  Columns: ["Barely visible", "Modest", "Worth a look", "Impressive", "Spectacular", "World-class"],
 };
 
 /* Grey hexagon logo shown on the card when a site has no photo */
@@ -55,7 +48,7 @@ let visibleSites = null; // Set of indexes that pass the filters (null before th
 let selectedIndex = -1; // index of the site shown in the card
 let showUnverified = false; // "Unverified" toggle
 let onlyManMade = false; // "Man-made" toggle
-let sortField = "popularity"; // name, country, popularity, columns or access
+let sortField = "popularity"; // name, country, popularity, access or columns
 let sortDirection = -1; // 1 ascending, -1 descending
 let scrollTimer = 0; // non-zero while the page is scrolling
 let hoverTimer = 0; // pending hover-selection of a table row
@@ -70,13 +63,26 @@ const escapeHtml = (text) =>
     (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
   );
 
-/* A score from 0 to 100 becomes a level from 0 to 5 */
-const scoreLevel = (score) =>
-  score >= 90 ? 5 : score >= 75 ? 4 : score >= 50 ? 3 : score >= 30 ? 2 : score >= 10 ? 1 : 0;
+/* Popularity is scored 0–10 (half dots), columns and access 0–5 */
+const toDots = (field, score) => (score == null ? null : field === "popularity" ? score / 2 : score);
 
-/* "●●●○○" for a score, "—" when it is not scored */
-const scoreDots = (score) =>
-  score == null ? "—" : "●".repeat(scoreLevel(score)) + "○".repeat(5 - scoreLevel(score));
+/*
+ * Five dots for a score (halves allowed), "—" when it is not scored. The dots
+ * are drawn in CSS (.dot), so full, half and empty ones are the same size.
+ */
+const scoreDots = (dots) => {
+  if (dots == null) return "—";
+  const dot = (kind) => `<span class="dot dot-${kind}"></span>`;
+  const full = Math.floor(dots);
+  const half = dots % 1 ? 1 : 0;
+  return (
+    `<span class="dots" role="img" aria-label="${dots} of 5">` +
+    dot("full").repeat(full) +
+    dot("half").repeat(half) +
+    dot("empty").repeat(5 - full - half) +
+    "</span>"
+  );
+};
 
 const externalLink = (text, url, className) =>
   `<a${className ? ` class="${className}"` : ""} href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
@@ -100,8 +106,8 @@ function toSite(record) {
     country: record.country,
     lat: record.lat,
     lon: record.lon,
-    popularity: record.popularity ?? null, // scores are 0–100, or null when not scored
-    columns: record.columns ?? null,
+    popularity: record.popularity ?? null, // 0–10 (half dots), or null when not scored
+    columns: record.columns ?? null, // 0–5 dots
     access: record.access ?? null,
     unesco: record.unesco ? { kind: record.unesco.kind, url: record.unesco.url } : null,
     photo: record.photo
@@ -169,10 +175,6 @@ fetch("data.json")
 /* Counters and country menu ------------------------------------------------- */
 
 function fillCounters() {
-  const verified = sites.filter(isVerified);
-  byId("stat-verified").textContent = verified.length;
-  byId("stat-countries").textContent = new Set(verified.map((s) => s.country)).size;
-  byId("stat-photographed").textContent = sites.filter((s) => s.photo).length;
   byId("unverified-count").textContent = sites.filter((s) => !isVerified(s)).length;
   byId("man-made-count").textContent = sites.filter((s) => s.isManMade).length;
   byId("all-sites-count").textContent = `(${sites.length})`;
@@ -404,9 +406,9 @@ function siteCardHtml(site) {
       ${manMadeHtml}
       ${descriptionHtml}
       <div class="ratings">
-        ${ratingHtml("Popularity", site.popularity)}
-        ${ratingHtml("Columns", site.columns)}
+        ${ratingHtml("Popularity", toDots("popularity", site.popularity))}
         ${ratingHtml("Access", site.access)}
+        ${ratingHtml("Columns", site.columns)}
       </div>
       <div class="card-actions">
         ${externalLink("Location", locationUrl, "pill pill-solid")}
@@ -428,10 +430,10 @@ function statusLabel(site) {
 }
 
 /* One of the three ratings: label, five dots, and a tooltip in words */
-function ratingHtml(label, score) {
+function ratingHtml(label, dots) {
   const words =
-    score == null ? "not rated yet" : RATING_WORDS[label][scoreLevel(score)].toLowerCase();
-  return `<div class="rating" title="${label}: ${words} (rough estimate)">${label}<span class="rating-dots${score == null ? " not-rated" : ""}">${scoreDots(score)}</span></div>`;
+    dots == null ? "not rated yet" : RATING_WORDS[label][Math.floor(dots)].toLowerCase();
+  return `<div class="rating" title="${label}: ${words} (rough estimate)">${label}<span class="rating-dots${dots == null ? " not-rated" : ""}">${scoreDots(dots)}</span></div>`;
 }
 
 /* Prefilled "Fix an existing site" GitHub issue */
@@ -494,15 +496,23 @@ function renderSites() {
 }
 
 /*
- * Sorts by the chosen column. Unscored sites always go last; ties are broken
- * by name.
+ * Sorts by the chosen column. Unscored sites always go last. Ties between
+ * scores are broken by the other scores (popularity, then access, then
+ * columns, highest first), then by name.
  */
+const SCORE_ORDER = ["popularity", "access", "columns"];
+
 function compareSites(a, b) {
   const x = a[sortField];
   const y = b[sortField];
   if (x == null || y == null) return (x == null) - (y == null) || a.name.localeCompare(b.name);
   if (typeof x === "string") return sortDirection * x.localeCompare(y);
-  return sortDirection * (x - y || b.name.localeCompare(a.name));
+  if (x !== y) return sortDirection * (x - y);
+  for (const field of SCORE_ORDER) {
+    const diff = (b[field] ?? -1) - (a[field] ?? -1);
+    if (diff) return diff;
+  }
+  return a.name.localeCompare(b.name);
 }
 
 function tableHeaderHtml() {
@@ -516,8 +526,8 @@ function tableHeaderHtml() {
       ${heading("name", "Site")}
       ${heading("country", "Country")}
       ${heading("popularity", "Popularity")}
-      ${heading("columns", "Columns")}
       ${heading("access", "Access")}
+      ${heading("columns", "Columns")}
     </div>`;
 }
 
@@ -528,9 +538,9 @@ function tableRowHtml(site, index) {
     <button type="button" class="site-row table-row${index === selectedIndex ? " is-selected" : ""}" data-index="${index}">
       <span class="cell-name">${escapeHtml(site.name)}${tag}</span>
       <span class="cell-country">${escapeHtml(site.country)}</span>
-      <span class="cell-rating" title="Popularity">${scoreDots(site.popularity)}</span>
-      <span class="cell-rating" title="Columns">${scoreDots(site.columns)}</span>
+      <span class="cell-rating" title="Popularity">${scoreDots(toDots("popularity", site.popularity))}</span>
       <span class="cell-rating" title="Access">${scoreDots(site.access)}</span>
+      <span class="cell-rating" title="Columns">${scoreDots(site.columns)}</span>
     </button>`;
 }
 

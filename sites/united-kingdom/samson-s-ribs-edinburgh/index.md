@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/1510292294
 wikipedia: https://en.wikipedia.org/wiki/Arthur's_Seat
 location: exact
 evidence: photo
-popularity: 45
-columns: 70
-access: 95
+popularity: 4
+columns: 3
+access: 4
 photo:
   author: Clem
   license: CC BY-SA 4.0

@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/6817974386
 wikipedia: https://en.wikipedia.org/wiki/Arnarstapi
 location: exact
 evidence: photo
-popularity: 66
-columns: 75
-access: 92
+popularity: 7
+columns: 4
+access: 5
 photo:
   author: Chmee2/Valtameri
   license: CC BY 3.0

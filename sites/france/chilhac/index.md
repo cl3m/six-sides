@@ -7,8 +7,9 @@ osm: https://www.openstreetmap.org/way/442208463
 wikipedia: https://en.wikipedia.org/wiki/Chilhac
 location: exact
 evidence: photo
-columns: 70
-access: 85
+popularity: 3
+columns: 3
+access: 5
 photo:
   author: Clem
   license: CC BY-SA 4.0

@@ -6,9 +6,9 @@ lon: 4.22255
 osm: https://www.openstreetmap.org/way/516478604
 location: exact
 evidence: photo
-popularity: 38
-columns: 75
-access: 75
+popularity: 4
+columns: 4
+access: 4
 unesco:
   kind: Geopark
   title: Monts d'Ardèche

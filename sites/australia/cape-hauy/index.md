@@ -6,9 +6,9 @@ lon: 148.0051
 osm: https://www.openstreetmap.org/node/2415900529
 location: exact
 evidence: photo
-popularity: 56
-columns: 85
-access: 45
+popularity: 6
+columns: 4
+access: 3
 photo:
   author: Ed Dunens
   license: CC BY 2.0

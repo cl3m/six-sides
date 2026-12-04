@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/1229067977
 wikipedia: https://en.wikipedia.org/wiki/Ganh_Da_Dia
 location: exact
 evidence: photo
-popularity: 59
-columns: 85
-access: 85
+popularity: 7
+columns: 4
+access: 5
 photo:
   author: son do
   license: CC BY 2.0

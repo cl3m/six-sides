@@ -6,9 +6,9 @@ lon: -16.53302
 osm: https://www.openstreetmap.org/node/5002318207
 location: exact
 evidence: photo
-popularity: 60
-columns: 85
-access: 70
+popularity: 6
+columns: 4
+access: 4
 unesco:
   kind: World Heritage
   title: Vatnajökull National Park

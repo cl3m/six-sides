@@ -6,6 +6,6 @@ lon: 2.69
 wikipedia: https://en.wikipedia.org/wiki/La_Tour-d'Auvergne
 location: approx
 evidence: listed
-columns: 70
-access: 85
+columns: 3
+access: 4
 ---

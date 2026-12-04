@@ -6,9 +6,9 @@ lon: -121.27512
 wikipedia: https://en.wikipedia.org/wiki/The_Cove_Palisades_State_Park
 location: approx
 evidence: photo
-popularity: 50
-columns: 70
-access: 85
+popularity: 6
+columns: 3
+access: 5
 photo:
   author: Stuart Seeger
   license: CC BY 2.0

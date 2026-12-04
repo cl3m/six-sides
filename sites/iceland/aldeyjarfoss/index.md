@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/1243054939
 wikipedia: https://en.wikipedia.org/wiki/Aldeyjarfoss
 location: exact
 evidence: photo
-popularity: 62
-columns: 85
-access: 55
+popularity: 7
+columns: 4
+access: 4
 photo:
   author: FredN
   license: CC BY-SA 4.0

@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/4356487496
 wikipedia: https://en.wikipedia.org/wiki/Stu%C3%B0lagil
 location: exact
 evidence: photo
-popularity: 92
-columns: 95
-access: 72
+popularity: 8
+columns: 5
+access: 4
 photo:
   author: ArniGael
   license: CC BY-SA 4.0

@@ -97,9 +97,9 @@ def load(path, rel, errors):
         err(f"location must be one of {', '.join(LOCATION)}")
     if d["evidence"] not in EVIDENCE:
         err(f"evidence must be one of {', '.join(EVIDENCE)}")
-    for k in ("popularity", "columns", "access"):
-        if k in d and d[k] is not None and (not isinstance(d[k], int) or not 0 <= d[k] <= 100):
-            err(f"{k} must be a whole number from 0 to 100 (or left out)")
+    for k, hi in (("popularity", 10), ("columns", 5), ("access", 5)):
+        if k in d and d[k] is not None and (not isinstance(d[k], int) or not 0 <= d[k] <= hi):
+            err(f"{k} must be a whole number from 0 to {hi} (or left out); see CONTRIBUTING.md")
     u = d.get("unesco")
     if u is not None:
         if not isinstance(u, dict) or u.get("kind") not in UNESCO_KINDS or not u.get("title") or not is_url(u.get("url")):
@@ -166,7 +166,7 @@ def site_index_html(data, indent):
 
 
 def write_site_index(data):
-    """Fill the site list in site/index.html, between the site-index markers.
+    """Fill the site list and the hero counters in site/index.html.
 
     The atlas itself is drawn by app.js; this list puts every site name in the
     page's HTML too, so search engines (and visitors without JavaScript) see it.
@@ -179,6 +179,15 @@ def write_site_index(data):
     indent = m.group(1)
     block = f"{indent}{INDEX_START}\n{site_index_html(data, indent)}\n{indent}{INDEX_END}"
     page = page[: m.start()] + block + page[m.end() :]
+    # The three hero counters: written here so they show without waiting for app.js
+    verified = [r for r in data if r["level"] == "verified"]
+    stats = {"stat-verified": len(verified),
+             "stat-countries": len({r["country"] for r in verified}),
+             "stat-photographed": sum(1 for r in data if r.get("photo"))}
+    for sid, n in stats.items():
+        page, found = re.subn(rf'(id="{sid}">)[^<]*(<)', rf"\g<1>{n}\g<2>", page)
+        if not found:
+            sys.exit(f'site/index.html: missing the id="{sid}" counter')
     with open(path, "w", encoding="utf-8") as f:
         f.write(page)
 

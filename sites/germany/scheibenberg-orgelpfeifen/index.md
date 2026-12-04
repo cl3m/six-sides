@@ -6,7 +6,9 @@ lon: 12.92584
 osm: https://www.openstreetmap.org/way/273375877
 location: exact
 evidence: photo
-columns: 70
+popularity: 5
+columns: 3
+access: 4
 photo:
   author: Aagnverglaser
   license: CC BY-SA 4.0

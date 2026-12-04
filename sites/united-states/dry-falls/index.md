@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/358808216
 wikipedia: https://en.wikipedia.org/wiki/Dry_Falls
 location: exact
 evidence: photo
-popularity: 45
-columns: 50
-access: 90
+popularity: 6
+columns: 3
+access: 5
 photo:
   author: Ikiwaner
   license: CC BY-SA 3.0

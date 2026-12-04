@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/1149049717
 wikipedia: https://en.wikipedia.org/wiki/Garni_Gorge
 location: exact
 evidence: photo
-popularity: 71
-columns: 90
-access: 85
+popularity: 8
+columns: 5
+access: 4
 photo:
   author: Diego Delso
   license: CC BY-SA 4.0

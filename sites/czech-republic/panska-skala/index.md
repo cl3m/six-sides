@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/488852972
 wikipedia: https://en.wikipedia.org/wiki/Pansk%C3%A1_sk%C3%A1la
 location: exact
 evidence: photo
-popularity: 57
-columns: 85
-access: 98
+popularity: 6
+columns: 4
+access: 5
 photo:
   author: This image is a work by Miloslav Rejha (User:M.Rejha). When reusing, please cred
   license: CC BY-SA 3.0

@@ -6,9 +6,9 @@ lon: 24.48631
 osm: https://www.openstreetmap.org/relation/3195596
 location: exact
 evidence: photo
-popularity: 46
-columns: 75
-access: 50
+popularity: 5
+columns: 4
+access: 2
 photo:
   author: Zde
   license: CC BY-SA 4.0

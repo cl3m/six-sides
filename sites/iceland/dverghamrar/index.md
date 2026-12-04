@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/411196901
 wikipedia: https://en.wikipedia.org/wiki/Dverghamrar
 location: exact
 evidence: photo
-popularity: 43
-columns: 78
-access: 95
+popularity: 5
+columns: 4
+access: 5
 photo:
   author: CipherSleuth
   license: CC0

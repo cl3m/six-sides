@@ -6,6 +6,6 @@ lon: -6.2
 wikipedia: https://en.wikipedia.org/wiki/Ulva
 location: approx
 evidence: listed
-columns: 70
-access: 45
+columns: 3
+access: 2
 ---

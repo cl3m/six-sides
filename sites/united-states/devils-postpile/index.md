@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/786186726
 wikipedia: https://en.wikipedia.org/wiki/Devils_Postpile_National_Monument
 location: exact
 evidence: photo
-popularity: 88
-columns: 94
-access: 72
+popularity: 7
+columns: 5
+access: 4
 photo:
   author: Frank Kovalchek from Anchorage, Alaska, USA
   license: CC BY 2.0

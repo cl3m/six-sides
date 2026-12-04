@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/4401924189
 wikipedia: https://en.wikipedia.org/wiki/Sheepeater_Cliff
 location: exact
 evidence: photo
-popularity: 42
-columns: 70
-access: 90
+popularity: 5
+columns: 3
+access: 5
 unesco:
   kind: World Heritage
   title: Yellowstone National Park

@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/1386612264
 wikipedia: https://en.wikipedia.org/wiki/Flores_Island_(Azores)
 location: exact
 evidence: photo
-popularity: 38
-columns: 85
-access: 90
+popularity: 5
+columns: 4
+access: 5
 unesco:
   kind: Geopark
   title: Azores

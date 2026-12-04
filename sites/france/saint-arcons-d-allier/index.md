@@ -6,5 +6,5 @@ lon: 3.55
 wikipedia: https://en.wikipedia.org/wiki/Saint-Arcons-d'Allier
 location: approx
 evidence: listed
-access: 80
+access: 4
 ---

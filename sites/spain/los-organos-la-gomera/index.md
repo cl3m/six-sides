@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/444453087
 wikipedia: https://es.wikipedia.org/wiki/Monumento_natural_de_Los_%C3%93rganos
 location: exact
 evidence: photo
-popularity: 64
-columns: 92
-access: 35
+popularity: 6
+columns: 5
+access: 2
 photo:
   author: GerritR
   license: CC BY-SA 4.0

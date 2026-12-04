@@ -5,9 +5,9 @@ lat: 15.8648
 lon: -61.59923
 location: exact
 evidence: photo
-popularity: 42
-columns: 75
-access: 60
+popularity: 5
+columns: 4
+access: 4
 photo:
   author: Filo gèn'
   license: CC BY-SA 4.0

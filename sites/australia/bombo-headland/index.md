@@ -5,7 +5,7 @@ lat: -34.66
 lon: 150.86
 location: approx
 evidence: listed
-popularity: 38
-columns: 65
-access: 90
+popularity: 4
+columns: 3
+access: 5
 ---

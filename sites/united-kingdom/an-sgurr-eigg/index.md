@@ -6,8 +6,9 @@ lon: -6.16577
 osm: https://www.openstreetmap.org/node/709205180
 location: exact
 evidence: photo
-columns: 60
-access: 35
+popularity: 4
+columns: 3
+access: 2
 photo:
   author: Anne Burgess
   license: CC BY-SA 2.0

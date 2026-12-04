@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/1409516809
 wikipedia: https://en.wikipedia.org/wiki/Daepo_Jusangjeolli_Cliff
 location: exact
 evidence: photo
-popularity: 84
-columns: 92
-access: 95
+popularity: 8
+columns: 5
+access: 5
 unesco:
   kind: Geopark
   title: Jeju Island

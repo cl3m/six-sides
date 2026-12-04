@@ -6,9 +6,9 @@ lon: -114.45
 wikipedia: https://en.wikipedia.org/wiki/Snake_River_Canyon_(Idaho)
 location: approx
 evidence: photo
-popularity: 47
-columns: 55
-access: 90
+popularity: 5
+columns: 3
+access: 5
 photo:
   author: Staplegunther (talk)David Jolley
   license: CC BY-SA 3.0

@@ -6,6 +6,9 @@ lon: 174.89667
 osm: https://www.openstreetmap.org/node/1063574096
 location: exact
 evidence: photo
+popularity: 6
+columns: 3
+access: 4
 photo:
   author: Misaochan
   license: CC BY-SA 3.0

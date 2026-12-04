@@ -7,7 +7,7 @@ osm: https://www.openstreetmap.org/relation/1452469
 wikipedia: https://en.wikipedia.org/wiki/Gul%C3%A1cs
 location: approx
 evidence: listed
-access: 65
+access: 3
 unesco:
   kind: Geopark
   title: Bakony–Balaton

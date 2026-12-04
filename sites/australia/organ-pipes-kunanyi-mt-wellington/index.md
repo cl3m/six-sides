@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/879957068
 wikipedia: https://en.wikipedia.org/wiki/Mount_Wellington_(Tasmania)
 location: exact
 evidence: photo
-popularity: 57
-columns: 85
-access: 70
+popularity: 6
+columns: 5
+access: 4
 photo:
   author: Adavyd
   license: CC BY-SA 3.0

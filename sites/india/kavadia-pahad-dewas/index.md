@@ -5,6 +5,9 @@ lat: 22.351
 lon: 76.271
 location: exact
 evidence: photo
+popularity: 4
+columns: 3
+access: 3
 photo:
   author: Jayeshparashar
   license: CC BY-SA 3.0

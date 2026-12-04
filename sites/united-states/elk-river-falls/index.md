@@ -5,7 +5,7 @@ lat: 46.73
 lon: -116.18
 location: approx
 evidence: photo
-access: 60
+access: 3
 photo:
   author: Michael Barera
   license: CC BY-SA 4.0

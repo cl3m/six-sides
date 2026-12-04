@@ -5,7 +5,7 @@ lat: 46.95
 lon: 17.63
 location: approx
 evidence: listed
-access: 70
+access: 3
 unesco:
   kind: Geopark
   title: Bakony–Balaton

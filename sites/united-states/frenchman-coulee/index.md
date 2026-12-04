@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/4805221122
 wikipedia: https://en.wikipedia.org/wiki/Frenchman_Coulee
 location: approx
 evidence: photo
-popularity: 53
-columns: 70
-access: 80
+popularity: 6
+columns: 3
+access: 4
 photo:
   author: Walter Siegmund (talk)
   license: CC BY-SA 3.0

@@ -6,6 +6,6 @@ lon: -2.52
 wikipedia: https://en.wikipedia.org/wiki/Dunbar_Harbour
 location: exact
 evidence: listed
-columns: 55
-access: 98
+columns: 3
+access: 5
 ---

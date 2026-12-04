@@ -6,9 +6,9 @@ lon: 127.09
 wikipedia: https://en.wikipedia.org/wiki/Hantan_River
 location: approx
 evidence: listed
-popularity: 38
-columns: 70
-access: 85
+popularity: 4
+columns: 3
+access: 4
 unesco:
   kind: Geopark
   title: Hantangang

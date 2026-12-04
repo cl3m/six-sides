@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/6645439885
 wikipedia: https://en.wikipedia.org/wiki/T%C5%8Djinb%C5%8D
 location: exact
 evidence: photo
-popularity: 70
-columns: 78
-access: 95
+popularity: 8
+columns: 4
+access: 5
 photo:
   author: くろふね
   license: CC BY 3.0

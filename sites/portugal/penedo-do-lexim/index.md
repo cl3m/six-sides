@@ -6,9 +6,9 @@ lon: -9.31147
 osm: https://www.openstreetmap.org/way/461677128
 location: exact
 evidence: photo
-popularity: 38
-columns: 75
-access: 80
+popularity: 4
+columns: 4
+access: 4
 photo:
   author: Diogo Matias
   license: CC BY-SA 4.0

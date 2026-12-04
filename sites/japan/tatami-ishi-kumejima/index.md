@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/1992264780
 wikipedia: https://en.wikipedia.org/wiki/Tatami-ishi
 location: exact
 evidence: photo
-popularity: 38
-columns: 70
-access: 85
+popularity: 5
+columns: 3
+access: 5
 photo:
   author: Snap55 at Japanese Wikipedia
   license: CC BY 3.0

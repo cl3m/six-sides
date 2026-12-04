@@ -5,9 +5,9 @@ lat: 50.95
 lon: 27
 location: approx
 evidence: photo
-popularity: 38
-columns: 75
-access: 60
+popularity: 4
+columns: 4
+access: 4
 photo:
   author: Promek
   license: CC BY-SA 3.0

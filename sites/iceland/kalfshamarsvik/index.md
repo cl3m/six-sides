@@ -6,8 +6,9 @@ lon: -20.41986
 osm: https://www.openstreetmap.org/relation/17511605
 location: exact
 evidence: photo
-columns: 72
-access: 75
+popularity: 3
+columns: 3
+access: 4
 photo:
   author: Bromr
   license: CC BY-SA 3.0

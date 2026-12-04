@@ -6,9 +6,9 @@ lon: -18.04609
 osm: https://www.openstreetmap.org/way/720033031
 location: exact
 evidence: photo
-popularity: 44
-columns: 60
-access: 95
+popularity: 5
+columns: 2
+access: 5
 unesco:
   kind: Geopark
   title: Katla

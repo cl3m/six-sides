@@ -6,9 +6,9 @@ lon: 138.93219
 osm: https://www.openstreetmap.org/node/735216288
 location: exact
 evidence: photo
-popularity: 38
-columns: 70
-access: 85
+popularity: 5
+columns: 3
+access: 4
 unesco:
   kind: Geopark
   title: Izu Peninsula

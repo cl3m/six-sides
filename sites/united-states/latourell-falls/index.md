@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/4110762452
 wikipedia: https://en.wikipedia.org/wiki/Latourell_Falls
 location: exact
 evidence: photo
-popularity: 57
-columns: 65
-access: 95
+popularity: 6
+columns: 4
+access: 5
 photo:
   author: Another Believer
   license: CC BY-SA 3.0

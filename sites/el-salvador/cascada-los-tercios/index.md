@@ -6,8 +6,9 @@ lon: -89.01315
 osm: https://www.openstreetmap.org/node/4307549992
 location: exact
 evidence: photo
-columns: 75
-access: 75
+popularity: 5
+columns: 4
+access: 4
 photo:
   author: ElmerGuevara
   license: CC BY-SA 3.0

@@ -6,5 +6,5 @@ lon: -6.84
 wikipedia: https://en.wikipedia.org/wiki/Trongisv%C3%A1gur
 location: approx
 evidence: listed
-access: 80
+access: 4
 ---

@@ -6,9 +6,9 @@ lon: 19.85758
 osm: https://www.openstreetmap.org/node/477785108
 location: exact
 evidence: photo
-popularity: 38
-columns: 80
-access: 75
+popularity: 4
+columns: 4
+access: 4
 unesco:
   kind: Geopark
   title: Novohrad–Nógrád

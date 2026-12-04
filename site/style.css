@@ -636,6 +636,28 @@ a:hover {
   letter-spacing: 1px;
   white-space: nowrap;
 }
+/* Score dots, drawn here rather than as ● ◐ ○ characters, which come from
+   different fallback fonts and don't line up */
+.dots {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+.dot {
+  display: inline-block;
+  flex: none; /* empty boxes: Safari would otherwise shrink them away */
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.dot-full {
+  background: currentColor;
+}
+.dot-half {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
 .rating-dots.not-rated {
   color: var(--text-faint);
   letter-spacing: 0;
@@ -707,7 +729,7 @@ a:hover {
 }
 
 /* Shared grid for the header row and every site row:
-   name, country, popularity, columns, access */
+   name, country, popularity, access, columns */
 .table-row {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) 130px 130px 130px;
@@ -790,7 +812,7 @@ a:hover {
   }
   .table-row > :nth-child(2),
   .table-row > :nth-child(3),
-  .table-row > :nth-child(5) {
+  .table-row > :nth-child(4) {
     display: none;
   }
   .filters input {

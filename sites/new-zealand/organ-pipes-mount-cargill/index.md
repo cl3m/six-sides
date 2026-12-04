@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/1905034068
 wikipedia: https://en.wikipedia.org/wiki/Mount_Cargill
 location: exact
 evidence: photo
-popularity: 38
-columns: 75
-access: 70
+popularity: 5
+columns: 4
+access: 3
 photo:
   author: Sarahlibrarina
   license: CC BY 4.0

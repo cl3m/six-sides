@@ -7,7 +7,7 @@ osm: https://www.openstreetmap.org/way/910152407
 wikipedia: https://en.wikipedia.org/wiki/Vorotan_(river)
 location: approx
 evidence: photo
-access: 65
+access: 3
 photo:
   author: ՎԱՍ
   license: CC BY-SA 4.0

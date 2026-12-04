@@ -6,9 +6,9 @@ lon: -118.72042
 osm: https://www.openstreetmap.org/way/650260589
 location: exact
 evidence: source
-popularity: 55
-columns: 85
-access: 45
+popularity: 6
+columns: 4
+access: 2
 sources:
 - https://www.lakescientist.com/mystery-of-crowley-lake-columns-solved/
 photo:

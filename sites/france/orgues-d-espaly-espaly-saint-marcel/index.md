@@ -5,9 +5,9 @@ lat: 45.0516
 lon: 3.85678
 location: exact
 evidence: photo
-popularity: 54
-columns: 80
-access: 90
+popularity: 5
+columns: 4
+access: 5
 photo:
   author: Chevalier Georges
   license: CC BY-SA 4.0

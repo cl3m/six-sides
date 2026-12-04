@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/1367023017
 wikipedia: https://en.wikipedia.org/wiki/Toketee_Falls
 location: exact
 evidence: photo
-popularity: 61
-columns: 75
-access: 80
+popularity: 6
+columns: 4
+access: 4
 photo:
   author: Bobjgalindo
   license: CC BY 4.0

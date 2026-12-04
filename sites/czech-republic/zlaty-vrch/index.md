@@ -6,6 +6,9 @@ lon: 14.46548
 osm: https://www.openstreetmap.org/way/43696305
 location: exact
 evidence: photo
+popularity: 5
+columns: 4
+access: 4
 photo:
   author: Qasinka
   license: CC0

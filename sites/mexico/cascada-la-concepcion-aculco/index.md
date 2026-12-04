@@ -5,8 +5,8 @@ lat: 20.05
 lon: -99.82
 location: approx
 evidence: photo
-columns: 75
-access: 85
+columns: 4
+access: 4
 photo:
   author: Daniela Arrieta Schmid
   license: CC BY-SA 4.0

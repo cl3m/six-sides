@@ -6,7 +6,7 @@ lon: -6.15
 wikipedia: https://en.wikipedia.org/wiki/Fair_Head
 location: approx
 evidence: listed
-popularity: 44
-columns: 75
-access: 70
+popularity: 5
+columns: 5
+access: 3
 ---

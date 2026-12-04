@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/881565136
 wikipedia: https://en.wikipedia.org/wiki/Fingal's_Cave
 location: exact
 evidence: photo
-popularity: 94
-columns: 97
-access: 35
+popularity: 9
+columns: 5
+access: 2
 photo:
   author: Julie Houldsworth
   license: CC BY-SA 2.0

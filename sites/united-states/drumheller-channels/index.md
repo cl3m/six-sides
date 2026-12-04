@@ -6,6 +6,6 @@ lon: -119.25
 wikipedia: https://en.wikipedia.org/wiki/Drumheller_Channels_National_Natural_Landmark
 location: approx
 evidence: listed
-popularity: 38
-access: 60
+popularity: 4
+access: 3
 ---

@@ -7,6 +7,9 @@ osm: https://www.openstreetmap.org/node/561422689
 wikipedia: https://en.wikipedia.org/wiki/Rupnica
 location: exact
 evidence: photo
+popularity: 5
+columns: 3
+access: 5
 unesco:
   kind: Geopark
   title: Papuk

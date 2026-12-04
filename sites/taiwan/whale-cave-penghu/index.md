@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/4192649570
 wikipedia: https://en.wikipedia.org/wiki/Whale_Cave
 location: exact
 evidence: photo
-popularity: 52
-columns: 65
-access: 70
+popularity: 6
+columns: 3
+access: 4
 photo:
   author: Sovxx
   license: CC BY-SA 3.0

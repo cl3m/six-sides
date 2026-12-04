@@ -7,8 +7,9 @@ osm: https://www.openstreetmap.org/node/1772988775
 wikipedia: https://en.wikipedia.org/wiki/Fro%C3%B0ba
 location: exact
 evidence: photo
-columns: 70
-access: 85
+popularity: 2
+columns: 3
+access: 4
 photo:
   author: Erik Christensen
   license: CC BY-SA 3.0

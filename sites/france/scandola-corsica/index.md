@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/9578103637
 wikipedia: https://en.wikipedia.org/wiki/Scandola_Nature_Reserve
 location: exact
 evidence: photo
-popularity: 60
-columns: 75
-access: 40
+popularity: 7
+columns: 4
+access: 2
 unesco:
   kind: World Heritage
   title: 'Gulf of Porto: Calanche of Piana, Gulf of Girolata, Scandola Reserve'

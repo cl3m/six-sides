@@ -6,9 +6,9 @@ lon: -73.93
 wikipedia: https://en.wikipedia.org/wiki/The_Palisades_(Hudson_River)
 location: approx
 evidence: photo
-popularity: 62
-columns: 75
-access: 85
+popularity: 7
+columns: 4
+access: 4
 photo:
   author: Beyond My Ken
   license: CC BY-SA 4.0

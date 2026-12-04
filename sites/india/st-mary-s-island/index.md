@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/255674558
 wikipedia: https://en.wikipedia.org/wiki/St._Mary's_Islands
 location: exact
 evidence: photo
-popularity: 58
-columns: 70
-access: 60
+popularity: 6
+columns: 3
+access: 2
 photo:
   author: Nativeplants garden
   license: CC BY-SA 4.0

@@ -8,9 +8,9 @@ wikipedia: https://en.wikipedia.org/wiki/Leluh_archaeological_site
 location: exact
 evidence: photo
 setting: man-made
-popularity: 30
-columns: 60
-access: 35
+popularity: 4
+columns: 3
+access: 4
 photo:
   author: Maloff1
   license: CC BY-SA 3.0

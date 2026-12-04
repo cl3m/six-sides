@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/177043247
 wikipedia: https://en.wikipedia.org/wiki/Giant's_Causeway
 location: exact
 evidence: photo
-popularity: 100
-columns: 98
-access: 92
+popularity: 10
+columns: 5
+access: 5
 unesco:
   kind: World Heritage
   title: Giant's Causeway and Causeway Coast

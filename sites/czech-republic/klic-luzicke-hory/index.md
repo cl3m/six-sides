@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/1259530740
 wikipedia: https://cs.wikipedia.org/wiki/Kl%C3%AD%C4%8D_(Lu%C5%BEick%C3%A9_hory)
 location: exact
 evidence: source
-popularity: 30
-columns: 45
-access: 60
+popularity: 4
+columns: 2
+access: 3
 sources:
 - https://cs.wikipedia.org/wiki/Kl%C3%AD%C4%8D_(Lu%C5%BEick%C3%A9_hory)
 ---

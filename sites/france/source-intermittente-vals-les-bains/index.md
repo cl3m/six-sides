@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/1376038969
 location: exact
 evidence: photo
 setting: man-made
-popularity: 35
-columns: 55
-access: 98
+popularity: 4
+columns: 2
+access: 5
 unesco:
   kind: Geopark
   title: Monts d'Ardèche

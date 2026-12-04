@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/7928505152
 wikipedia: https://en.wikipedia.org/wiki/Jaujac
 location: exact
 evidence: photo
-popularity: 38
-columns: 80
-access: 92
+popularity: 5
+columns: 4
+access: 5
 unesco:
   kind: Geopark
   title: Monts d'Ardèche

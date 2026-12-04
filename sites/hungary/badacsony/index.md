@@ -6,9 +6,9 @@ lon: 17.49
 wikipedia: https://en.wikipedia.org/wiki/Badacsony
 location: approx
 evidence: listed
-popularity: 45
-columns: 70
-access: 70
+popularity: 5
+columns: 3
+access: 3
 unesco:
   kind: Geopark
   title: Bakony–Balaton

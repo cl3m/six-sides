@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/41766791
 wikipedia: https://en.wikipedia.org/wiki/Cyclopean_Isles
 location: exact
 evidence: photo
-popularity: 60
-columns: 75
-access: 95
+popularity: 7
+columns: 4
+access: 5
 photo:
   author: Matteo Bedendo
   license: CC BY 2.0

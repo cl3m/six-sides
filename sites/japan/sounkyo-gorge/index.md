@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/1460078746
 wikipedia: https://en.wikipedia.org/wiki/S%C5%8Dunky%C5%8D
 location: exact
 evidence: photo
-popularity: 59
-columns: 80
-access: 90
+popularity: 7
+columns: 4
+access: 5
 photo:
   author: Marie-Sophie Mejan
   license: CC BY 4.0

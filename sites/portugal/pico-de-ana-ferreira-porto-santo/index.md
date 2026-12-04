@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/674616532
 wikipedia: https://pt.wikipedia.org/wiki/Pico_de_Ana_Ferreira
 location: exact
 evidence: photo
-popularity: 35
-columns: 85
-access: 85
+popularity: 5
+columns: 4
+access: 4
 photo:
   author: Clem
   license: CC BY-SA 4.0

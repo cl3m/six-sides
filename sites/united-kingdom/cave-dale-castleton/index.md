@@ -6,5 +6,5 @@ lon: -1.78
 wikipedia: https://en.wikipedia.org/wiki/Cave_Dale
 location: approx
 evidence: listed
-access: 85
+access: 4
 ---

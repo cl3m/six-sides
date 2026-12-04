@@ -5,6 +5,6 @@ lat: 5.96
 lon: 8.71
 location: approx
 evidence: listed
-popularity: 38
-access: 40
+popularity: 4
+access: 2
 ---

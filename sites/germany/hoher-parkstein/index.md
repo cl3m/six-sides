@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/386005556
 wikipedia: https://en.wikipedia.org/wiki/Parkstein_(hill)
 location: exact
 evidence: photo
-popularity: 38
-columns: 80
-access: 90
+popularity: 5
+columns: 4
+access: 5
 photo:
   author: Derzno
   license: CC BY-SA 4.0

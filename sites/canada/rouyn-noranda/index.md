@@ -6,5 +6,5 @@ lon: -79.02
 wikipedia: https://en.wikipedia.org/wiki/Rouyn-Noranda
 location: approx
 evidence: listed
-access: 70
+access: 3
 ---

@@ -6,8 +6,8 @@ lon: -120.1
 wikipedia: https://en.wikipedia.org/wiki/Moul_Falls
 location: approx
 evidence: photo
-columns: 60
-access: 75
+columns: 3
+access: 4
 photo:
   author: Roland Neave
   license: CC BY 3.0

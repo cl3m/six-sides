@@ -5,6 +5,9 @@ lat: 32.79321
 lon: -16.84907
 location: exact
 evidence: photo
+popularity: 3
+columns: 3
+access: 5
 photo:
   author: Clem
   license: CC BY-SA 4.0

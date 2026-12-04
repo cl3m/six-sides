@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/5619256647
 wikipedia: https://ja.wikipedia.org/wiki/%E7%8E%84%E6%AD%A6%E6%B4%9E
 location: exact
 evidence: photo
-popularity: 61
-columns: 85
-access: 90
+popularity: 7
+columns: 4
+access: 5
 unesco:
   kind: Geopark
   title: San'in Kaigan

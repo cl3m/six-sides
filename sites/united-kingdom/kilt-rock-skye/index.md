@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/2891784492
 wikipedia: https://en.wikipedia.org/wiki/Loch_Mealt
 location: exact
 evidence: photo
-popularity: 72
-columns: 80
-access: 95
+popularity: 7
+columns: 4
+access: 5
 photo:
   author: Julian Paren
   license: CC BY-SA 2.0

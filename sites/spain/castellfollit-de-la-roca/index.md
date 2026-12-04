@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/452784649
 wikipedia: https://en.wikipedia.org/wiki/Castellfollit_de_la_Roca
 location: exact
 evidence: photo
-popularity: 62
-columns: 85
-access: 95
+popularity: 7
+columns: 4
+access: 5
 photo:
   author: Eckhard Henkel
   license: CC BY-SA 3.0 de

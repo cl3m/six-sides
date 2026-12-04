@@ -6,5 +6,5 @@ lon: -6.24
 wikipedia: https://en.wikipedia.org/wiki/Muck,_Scotland
 location: approx
 evidence: listed
-access: 25
+access: 2
 ---

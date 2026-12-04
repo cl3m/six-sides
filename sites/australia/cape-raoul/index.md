@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/node/932819757
 wikipedia: https://en.wikipedia.org/wiki/Cape_Raoul
 location: exact
 evidence: photo
-popularity: 59
-columns: 88
-access: 40
+popularity: 6
+columns: 4
+access: 3
 photo:
   author: JJ Harrison (https://www.jjharrison.com.au/)
   license: CC BY-SA 3.0

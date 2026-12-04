@@ -6,7 +6,9 @@ lon: 17.45058
 osm: https://www.openstreetmap.org/way/265195827
 location: exact
 evidence: photo
-access: 75
+popularity: 5
+columns: 4
+access: 4
 unesco:
   kind: Geopark
   title: Bakony–Balaton

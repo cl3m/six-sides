@@ -7,9 +7,9 @@ osm: https://www.openstreetmap.org/way/712612851
 wikipedia: https://en.wikipedia.org/wiki/Svartifoss
 location: exact
 evidence: photo
-popularity: 87
-columns: 88
-access: 75
+popularity: 8
+columns: 4
+access: 3
 unesco:
   kind: World Heritage
   title: Vatnajökull National Park
