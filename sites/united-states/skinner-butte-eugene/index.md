@@ -6,5 +6,6 @@ lon: -123.09
 wikipedia: https://en.wikipedia.org/wiki/Skinner_Butte
 location: approx
 evidence: listed
+popularity: 4
 access: 5
 ---

@@ -5,6 +5,8 @@ lat: 46.95
 lon: 17.63
 location: approx
 evidence: listed
+popularity: 3
+columns: 3
 access: 3
 unesco:
   kind: Geopark

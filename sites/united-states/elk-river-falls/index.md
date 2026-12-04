@@ -5,6 +5,7 @@ lat: 46.73
 lon: -116.18
 location: approx
 evidence: photo
+popularity: 3
 access: 3
 photo:
   author: Michael Barera

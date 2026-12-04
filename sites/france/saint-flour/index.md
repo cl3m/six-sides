@@ -6,6 +6,7 @@ lon: 3.09
 wikipedia: https://en.wikipedia.org/wiki/Saint-Flour
 location: approx
 evidence: listed
+popularity: 5
 columns: 3
 access: 5
 ---

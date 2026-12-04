@@ -141,7 +141,8 @@ const photoUrl = (site) => `photos/${site.id}.jpg?v=${site.photo.version}`;
 
 /* Start --------------------------------------------------------------------- */
 
-fetch("data.json")
+// "no-cache" asks the server whether data.json changed, so a deploy shows up at once
+fetch("data.json", { cache: "no-cache" })
   .then((response) => {
     if (!response.ok) throw new Error("data.json: HTTP " + response.status);
     return response.json();

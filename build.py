@@ -166,7 +166,7 @@ def site_index_html(data, indent):
 
 
 def write_site_index(data):
-    """Fill the site list and the hero counters in site/index.html.
+    """Fill the site list, the hero counters and the asset versions in site/index.html.
 
     The atlas itself is drawn by app.js; this list puts every site name in the
     page's HTML too, so search engines (and visitors without JavaScript) see it.
@@ -188,6 +188,13 @@ def write_site_index(data):
         page, found = re.subn(rf'(id="{sid}">)[^<]*(<)', rf"\g<1>{n}\g<2>", page)
         if not found:
             sys.exit(f'site/index.html: missing the id="{sid}" counter')
+    # Version the style.css and app.js links with a hash of their content, so a
+    # browser never pairs a fresh app.js with a stale cached style.css after a deploy
+    for name, attr in (("style.css", "href"), ("app.js", "src")):
+        digest = hashlib.sha256(open(os.path.join(OUT, name), "rb").read()).hexdigest()[:8]
+        page, found = re.subn(rf'{attr}="{re.escape(name)}(\?v=[0-9a-f]+)?"', f'{attr}="{name}?v={digest}"', page)
+        if not found:
+            sys.exit(f'site/index.html: missing the {attr}="{name}" link')
     with open(path, "w", encoding="utf-8") as f:
         f.write(page)
 

@@ -7,4 +7,7 @@ osm: https://www.openstreetmap.org/node/5537938606
 wikipedia: https://en.wikipedia.org/wiki/Hirtstein
 location: approx
 evidence: listed
+popularity: 4
+columns: 4
+access: 4
 ---

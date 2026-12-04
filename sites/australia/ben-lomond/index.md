@@ -6,4 +6,7 @@ lon: 147.66
 wikipedia: https://en.wikipedia.org/wiki/Ben_Lomond_(Tasmania)
 location: approx
 evidence: listed
+popularity: 5
+columns: 3
+access: 4
 ---

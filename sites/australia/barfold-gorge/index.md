@@ -6,4 +6,7 @@ lon: 144.5
 wikipedia: https://en.wikipedia.org/wiki/Barfold_Gorge
 location: approx
 evidence: listed
+popularity: 3
+columns: 3
+access: 3
 ---

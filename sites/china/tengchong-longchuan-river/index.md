@@ -5,4 +5,7 @@ lat: 25.02
 lon: 98.49
 location: approx
 evidence: listed
+popularity: 5
+columns: 4
+access: 4
 ---

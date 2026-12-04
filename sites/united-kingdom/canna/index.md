@@ -6,6 +6,7 @@ lon: -6.55
 wikipedia: https://en.wikipedia.org/wiki/Canna,_Scotland
 location: approx
 evidence: listed
+popularity: 3
 columns: 3
 access: 2
 ---

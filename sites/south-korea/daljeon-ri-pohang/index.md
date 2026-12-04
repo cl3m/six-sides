@@ -6,6 +6,7 @@ lon: 129.29
 location: approx
 evidence: photo
 popularity: 4
+columns: 4
 access: 4
 photo:
   author: Korea Heritage Service

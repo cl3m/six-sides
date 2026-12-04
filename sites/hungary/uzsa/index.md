@@ -6,6 +6,8 @@ lon: 17.33
 wikipedia: https://en.wikipedia.org/wiki/Uzsa
 location: approx
 evidence: listed
+popularity: 3
+columns: 3
 access: 3
 unesco:
   kind: Geopark

@@ -7,5 +7,6 @@ wikipedia: https://en.wikipedia.org/wiki/Drumheller_Channels_National_Natural_La
 location: approx
 evidence: listed
 popularity: 4
+columns: 3
 access: 3
 ---

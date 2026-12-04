@@ -6,6 +6,7 @@ lon: -120.1
 wikipedia: https://en.wikipedia.org/wiki/Moul_Falls
 location: approx
 evidence: photo
+popularity: 4
 columns: 3
 access: 4
 photo:

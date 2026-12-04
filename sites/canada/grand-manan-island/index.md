@@ -6,5 +6,7 @@ lon: -66.8
 wikipedia: https://en.wikipedia.org/wiki/Grand_Manan
 location: approx
 evidence: listed
-access: 3
+popularity: 5
+columns: 3
+access: 2
 ---

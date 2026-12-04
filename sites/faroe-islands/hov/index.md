@@ -5,6 +5,8 @@ lat: 61.51583
 lon: -6.76889
 location: approx
 evidence: photo
+popularity: 2
+columns: 3
 access: 4
 photo:
   author: Erik Christensen

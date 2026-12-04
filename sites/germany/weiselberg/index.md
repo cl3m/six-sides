@@ -7,4 +7,6 @@ osm: https://www.openstreetmap.org/node/1704875488
 wikipedia: https://en.wikipedia.org/wiki/Weiselberg
 location: approx
 evidence: listed
+popularity: 3
+access: 4
 ---

@@ -5,6 +5,9 @@ lat: -34.62
 lon: 115.55
 location: approx
 evidence: photo
+popularity: 3
+columns: 4
+access: 2
 photo:
   author: Maclearite
   license: CC BY-SA 4.0

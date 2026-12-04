@@ -6,6 +6,7 @@ lon: 170.44264
 osm: https://www.openstreetmap.org/node/10859868552
 location: approx
 evidence: photo
+popularity: 3
 columns: 3
 access: 4
 photo:

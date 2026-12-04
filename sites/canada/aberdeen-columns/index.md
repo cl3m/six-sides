@@ -5,6 +5,7 @@ lat: 50.2
 lon: -119.1
 location: approx
 evidence: photo
+popularity: 2
 access: 3
 photo:
   author: Katiekaitkait

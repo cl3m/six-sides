@@ -6,5 +6,6 @@ lon: 171.4
 wikipedia: https://en.wikipedia.org/wiki/Mount_Somers
 location: approx
 evidence: listed
+popularity: 3
 access: 2
 ---

@@ -5,6 +5,7 @@ lat: 20.05
 lon: -99.82
 location: approx
 evidence: photo
+popularity: 4
 columns: 4
 access: 4
 photo:

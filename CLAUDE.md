@@ -25,16 +25,17 @@ Why: a push once failed CI on Prettier warnings in `site/app.js` and `site/index
 
 ## Generated content
 
-- `build.py` writes the hero counters and the site list into `site/index.html`. Don't edit those by
-  hand; change `build.py` or the site files and rebuild.
+- `build.py` writes the hero counters, the site list and the `?v=` versions on the `style.css` and
+  `app.js` links into `site/index.html`. Don't edit those by hand; change `build.py` or the site
+  files and rebuild.
 
 ## Checking the page
 
 - Serve with `cd site && python3 -m http.server` and open http://localhost:8000.
 - Without the Chrome extension, take a screenshot with headless Chrome:
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1300,2600 --virtual-time-budget=8000 --screenshot=<path>.png http://localhost:8000/`
-- Safari caches `style.css` hard: after CSS changes, ask for a reload from origin (Cmd+Option+R)
-  before treating a display bug as real.
+- On the local server, Safari can still show a cached `style.css` or `app.js` until you rebuild
+  (the `?v=` versions change on build): rebuild, then reload, before treating a display bug as real.
 
 ## Site data
 

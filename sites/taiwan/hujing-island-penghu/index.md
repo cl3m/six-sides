@@ -6,4 +6,7 @@ lon: 119.53
 wikipedia: https://en.wikipedia.org/wiki/Hujing_Island
 location: approx
 evidence: listed
+popularity: 4
+columns: 4
+access: 2
 ---

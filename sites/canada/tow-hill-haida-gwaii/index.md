@@ -6,6 +6,7 @@ lon: -131.8
 wikipedia: https://en.wikipedia.org/wiki/Taaw_Tld%C3%A1aw
 location: approx
 evidence: listed
+popularity: 5
 columns: 3
 access: 4
 ---

@@ -7,6 +7,7 @@ location: approx
 evidence: photo
 popularity: 4
 columns: 3
+access: 4
 photo:
   author: Lagrima at English Wikipedia
   license: CC BY-SA 3.0

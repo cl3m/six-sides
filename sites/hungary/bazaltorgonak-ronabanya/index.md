@@ -7,5 +7,6 @@ osm: https://www.openstreetmap.org/node/12396420099
 location: exact
 evidence: listed
 popularity: 2
+columns: 3
 access: 3
 ---
