@@ -6,14 +6,13 @@
 - Then run the same Prettier check as CI (`.github/workflows/build.yml`):
 
   ```sh
-  npx --yes prettier@3.10.1 --check site/ tools/og-image.html
+  npx --yes prettier@3.10.1 --check site/ templates/ tools/og-image.html
   ```
 
-  Fix with `--write` on the files it names. Run it after the build too, since `build.py` rewrites
-  `site/index.html`. `.prettierrc` sets `printWidth: 100`, so long hand-written lines (arrays,
+  Fix with `--write` on the files it names. `.prettierrc` sets `printWidth: 100`, so long hand-written lines (arrays,
   one-line arrow functions, HTML text) are the usual failures.
 
-Why: a push once failed CI on Prettier warnings in `site/app.js` and `site/index.html`.
+Why: a push once failed CI on Prettier warnings in `site/app.js` and the page markup.
 
 ## Scores
 
@@ -25,9 +24,10 @@ Why: a push once failed CI on Prettier warnings in `site/app.js` and `site/index
 
 ## Generated content
 
-- `build.py` writes the hero counters, the site list and the `?v=` versions on the `style.css` and
-  `app.js` links into `site/index.html`. Don't edit those by hand; change `build.py` or the site
-  files and rebuild.
+- The page is `templates/index.html`. `build.py` copies it to `site/index.html` (git-ignored),
+  filling in the hero counters, the site list, the country menu, the counts, the map bounds and
+  the `?v=` versions on the `style.css` and `app.js` links. Edit the template, keep those parts
+  empty in it, and rebuild; never edit `site/index.html`.
 
 ## Checking the page
 

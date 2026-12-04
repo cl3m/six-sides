@@ -8,12 +8,12 @@ wikipedia: https://en.wikipedia.org/wiki/Detunatele
 location: exact
 evidence: photo
 popularity: 6
-columns: 4
+columns: 5
 access: 3
 photo:
-  author: zaFleur
-  license: CC BY-SA 3.0
-  source: https://commons.wikimedia.org/wiki/File:Detunatele_(Pietrele_Detunate)_-_panoramio.jpg
+  author: Tommy from Arad
+  license: CC BY 2.0
+  source: https://commons.wikimedia.org/wiki/File:Basalt_columns_in_Romania.jpg
 ---
 
 Two hilltops of columns in the Apuseni Mountains, reached by a one-hour hike.

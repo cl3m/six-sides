@@ -4,5 +4,7 @@ country: Costa Rica
 lat: 10.1
 lon: -84.55
 location: area
-evidence: listed
+evidence: source
+sources:
+- https://www.tvn14.com/rincones-de-mi-tierra-10/
 ---

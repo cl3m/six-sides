@@ -1,9 +1,8 @@
 ---
 name: High Island Reservoir East Dam
 country: Hong Kong
-lat: 22.36377
-lon: 114.37273
-osm: https://www.openstreetmap.org/way/103988443
+lat: 22.36469
+lon: 114.37589
 wikipedia: https://en.wikipedia.org/wiki/High_Island_Reservoir
 location: exact
 evidence: photo
@@ -17,7 +16,7 @@ unesco:
 photo:
   author: Yumeto
   license: CC BY-SA 4.0
-  source: https://commons.wikimedia.org/wiki/File:20260308_High_Island_Reservoir_(130410).jpg
+  source: https://commons.wikimedia.org/wiki/File:20260308_High_Island_Reservoir_(130147).jpg
 ---
 
 Hexagonal columns all around the dam's sea side; taxi or a long walk through Sai Kung.

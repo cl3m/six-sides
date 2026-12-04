@@ -65,6 +65,9 @@ let sortField = "popularity"; // name, country, popularity, access or columns
 let sortDirection = -1; // 1 ascending, -1 descending
 let scrollTimer = 0; // non-zero while the page is scrolling
 let hoverTimer = 0; // pending hover-selection of a table row
+// How long the pointer must rest on a row to select it: long enough that crossing the
+// table on the way to the card doesn't select the rows it passes over
+const HOVER_SELECT_DELAY = 350;
 
 /* Helpers ------------------------------------------------------------------- */
 
@@ -801,7 +804,7 @@ function setUpEvents() {
     if (!row || scrollTimer || +row.dataset.index === selectedIndex) return;
     hoverTimer = setTimeout(() => {
       if (!scrollTimer && row.isConnected && row.matches(":hover")) selectSite(+row.dataset.index);
-    }, 80);
+    }, HOVER_SELECT_DELAY);
   });
   byId("site-list").addEventListener("mouseleave", () => clearTimeout(hoverTimer));
 

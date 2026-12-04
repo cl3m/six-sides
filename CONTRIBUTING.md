@@ -128,14 +128,14 @@ The most useful contributions make a site verified: pin the exact outcrop, add a
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
-.venv/bin/python build.py            # validates, writes site/data.json + site/photos/
+.venv/bin/python build.py            # validates, writes site/data.json, index.html, photos/
 cd site && python3 -m http.server    # open http://localhost:8000
 ```
 
 The same check runs automatically on every pull request. It reports misspelled fields, out-of-range values, missing photo credits, oversized photos and sites that are suspiciously close to each other.
 
-If you changed the page itself (`site/index.html`, `style.css`, `app.js`), the pull request also checks its formatting with [Prettier](https://prettier.io). To fix it, run (needs Node.js):
+If you changed the page itself (`templates/index.html`, `style.css`, `app.js`), the pull request also checks its formatting with [Prettier](https://prettier.io). To fix it, run (needs Node.js):
 
 ```sh
-npx prettier@3.10.1 --write site/ tools/og-image.html
+npx prettier@3.10.1 --write site/ templates/ tools/og-image.html
 ```

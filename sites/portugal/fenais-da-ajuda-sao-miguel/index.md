@@ -1,11 +1,13 @@
 ---
-name: Fenais da Ajuda, São Miguel
+name: Ponta da Ajuda, São Miguel
 country: Portugal
-lat: 37.85
-lon: -25.33
-wikipedia: https://en.wikipedia.org/wiki/Fenais_da_Ajuda
-location: approx
+lat: 37.86593
+lon: -25.3174
+location: exact
 evidence: photo
+popularity: 2
+columns: 3
+access: 4
 unesco:
   kind: Geopark
   title: Azores

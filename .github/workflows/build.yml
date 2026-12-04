@@ -18,9 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Fix locally with: npx prettier@3.10.1 --write site/ tools/og-image.html
+      # Fix locally with: npx prettier@3.10.1 --write site/ templates/ tools/og-image.html
       - name: Check formatting (Prettier)
-        run: npx --yes prettier@3.10.1 --check site/ tools/og-image.html
+        run: npx --yes prettier@3.10.1 --check site/ templates/ tools/og-image.html
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

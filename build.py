@@ -2,7 +2,7 @@
 """Build the atlas data from sites/.
 
     python3 build.py           validate, then write site/data.json, site/photos/,
-                               site/sitemap.xml and the site list in site/index.html
+                               site/sitemap.xml and site/index.html (from templates/index.html)
     python3 build.py --check   validate only (used by CI)
 
 Each site is sites/<country>/<id>/index.md: a YAML header between --- lines,
@@ -18,6 +18,7 @@ except ImportError:
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITES, OUT = os.path.join(ROOT, "sites"), os.path.join(ROOT, "site")
+TEMPLATE = os.path.join(ROOT, "templates", "index.html")  # the page; build.py fills it into site/
 MAX_W, MAX_H = 640, 480
 
 LOCATION = ("exact", "approx", "area")      # within ~100 m / within a few km / a whole area
@@ -30,7 +31,7 @@ FIELDS = {"name", "country", "lat", "lon", "location", "evidence", "popularity",
           "access", "unesco", "photo", "sources", "checked", "setting", "made", "osm", "wikipedia", "nearby"}
 REQUIRED = ("name", "country", "lat", "lon", "location", "evidence")
 
-SPECIAL = {"ð": "d", "þ": "th", "ø": "o", "ł": "l", "æ": "ae", "œ": "oe", "ß": "ss", "đ": "d"}
+SPECIAL = {"ð": "d", "þ": "th", "ø": "o", "ł": "l", "æ": "ae", "œ": "oe", "ß": "ss", "đ": "d", "ı": "i"}
 
 
 def slug(s):
@@ -176,17 +177,18 @@ def site_index_html(data, indent):
 
 
 def write_site_index(data):
-    """Fill the parts of site/index.html that come from the data: the site list, the
-    hero counters, the filter bar, the map's first view and the asset versions.
+    """Write site/index.html: templates/index.html with the parts that come from the
+    data filled in: the site list, the hero counters, the filter bar, the map's first
+    view and the asset versions. site/index.html is generated and git-ignored.
 
     The atlas itself is drawn by app.js; this list puts every site name in the
     page's HTML too, so search engines (and visitors without JavaScript) see it.
     """
     path = os.path.join(OUT, "index.html")
-    page = open(path, encoding="utf-8").read()
+    page = open(TEMPLATE, encoding="utf-8").read()
     m = re.search(rf"([ \t]*){re.escape(INDEX_START)}.*?{re.escape(INDEX_END)}", page, re.S)
     if not m:
-        sys.exit(f"site/index.html: missing the {INDEX_START} ... {INDEX_END} markers")
+        sys.exit(f"templates/index.html: missing the {INDEX_START} ... {INDEX_END} markers")
     indent = m.group(1)
     block = f"{indent}{INDEX_START}\n{site_index_html(data, indent)}\n{indent}{INDEX_END}"
     page = page[: m.start()] + block + page[m.end() :]
@@ -204,10 +206,10 @@ def write_site_index(data):
     for sid, text in stats.items():
         page, found = re.subn(rf'(id="{sid}"[^>]*>)[^<]*(<)', rf"\g<1>{text}\g<2>", page)
         if not found:
-            sys.exit(f'site/index.html: missing the id="{sid}" element')
+            sys.exit(f'templates/index.html: missing the id="{sid}" element')
     m = re.search(r'([ \t]*)<select id="country-filter">.*?</select>', page, re.S)
     if not m:
-        sys.exit('site/index.html: missing the <select id="country-filter">')
+        sys.exit('templates/index.html: missing the <select id="country-filter">')
     pad = m.group(1)
     options = ['<option value="">All countries</option>'] + [
         f"<option>{html.escape(c)}</option>" for c in sorted({r["country"] for r in data}, key=slug)]
@@ -218,14 +220,14 @@ def write_site_index(data):
     bounds = f"{min(lats)},{min(lons)},{max(lats)},{max(lons)}"
     page, found = re.subn(r'data-bounds="[^"]*"', f'data-bounds="{bounds}"', page)
     if not found:
-        sys.exit('site/index.html: missing data-bounds on the #map element')
+        sys.exit('templates/index.html: missing data-bounds on the #map element')
     # Version the style.css and app.js links with a hash of their content, so a
     # browser never pairs a fresh app.js with a stale cached style.css after a deploy
     for name, attr in (("style.css", "href"), ("app.js", "src")):
         digest = hashlib.sha256(open(os.path.join(OUT, name), "rb").read()).hexdigest()[:8]
         page, found = re.subn(rf'{attr}="{re.escape(name)}(\?v=[0-9a-f]+)?"', f'{attr}="{name}?v={digest}"', page)
         if not found:
-            sys.exit(f'site/index.html: missing the {attr}="{name}" link')
+            sys.exit(f'templates/index.html: missing the {attr}="{name}" link')
     with open(path, "w", encoding="utf-8") as f:
         f.write(page)
 
@@ -337,7 +339,7 @@ def main():
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     write_site_index(data)
     write_sitemap()
-    print(f"Wrote site/data.json, the site list in site/index.html, site/sitemap.xml and {sum(1 for s in sites if s[2])} photos: {len(sites)} sites ({summary})")
+    print(f"Wrote site/data.json, site/index.html, site/sitemap.xml and {sum(1 for s in sites if s[2])} photos: {len(sites)} sites ({summary})")
 
 
 if __name__ == "__main__":

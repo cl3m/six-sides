@@ -19,8 +19,8 @@ Re-run `build.py` after editing `sites/`.
 | Path | What it is |
 |---|---|
 | `sites/<country>/<site-id>/` | One site: `index.md` (YAML facts + optional description) and an optional `photo.jpg`. The source of truth. |
-| `build.py` | Validates every site and writes `site/data.json`, `site/photos/` and `site/sitemap.xml` (generated, git-ignored), plus the "Every site, by country" list inside `site/index.html` |
-| `site/index.html` | The page markup. The list between the `site-index` markers is written by `build.py` |
+| `build.py` | Validates every site and writes `site/data.json`, `site/photos/`, `site/sitemap.xml` and `site/index.html` (all generated, git-ignored) |
+| `templates/index.html` | The page markup. `build.py` copies it to `site/index.html`, filling in the site list, counters, country menu, map bounds and asset versions |
 | `site/style.css` | Its styles, in page order (the map's site dots are `.site-dot`) |
 | `site/app.js` | Loads `data.json` and runs the map, card, table, filters and gallery |
 | `site/fonts/` | Self-hosted Unbounded and Space Grotesk, with their licenses |
