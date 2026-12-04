@@ -15,3 +15,5 @@ photo:
   license: CC BY 2.0
   source: https://commons.wikimedia.org/wiki/File:Faraglione_Grande_Ciclopi.jpg
 ---
+
+Sea stacks of columns just off Aci Trezza's harbour, seen from the seafront.

@@ -13,3 +13,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Black_Point_hexagonal_basalt_columns.png
 ---
+
+Coastal platform of columns at the end of a 4WD track in D'Entrecasteaux National Park.

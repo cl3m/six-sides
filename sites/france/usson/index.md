@@ -15,4 +15,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Usson_orgues.jpg
 ---
 
-Columns on the volcanic hill crowned by the village of Usson.
+Columns on the volcanic hill crowned by the village.

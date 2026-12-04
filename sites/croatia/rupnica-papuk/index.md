@@ -19,3 +19,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Rupnica_columns.jpg
 ---
+
+Croatia's first protected geological monument: volcanic columns beside the road at Voćin.

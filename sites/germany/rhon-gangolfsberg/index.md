@@ -16,4 +16,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Geotop_Basaltprismenwand_am_Gangolfsberg_WNW_von_Urspringen_-_Impression_1.jpg
 ---
 
-One of the best-preserved walls of basalt prisms in the Rhön, on the steep south-east slope of the Gangolfsberg basalt dome near Urspringen. The Gangolfsberg nature trail (Naturlehrpfad) passes it.
+A wall of basalt prisms on the Gangolfsberg nature trail.

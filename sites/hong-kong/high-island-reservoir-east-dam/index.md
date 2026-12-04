@@ -19,3 +19,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:20260308_High_Island_Reservoir_(130410).jpg
 ---
+
+Hexagonal columns all around the dam's sea side; taxi or a long walk through Sai Kung.

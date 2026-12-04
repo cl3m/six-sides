@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Ger%C3%B0uberg_Basalt_Collumns_in_Iceland.jpg
 ---
+
+A long, regular wall of columns beside the road on Snæfellsnes.

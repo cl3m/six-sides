@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Bort-les-Orgues_-_orgues_20200807-01.jpg
 ---
+
+Cliff of columns up to 100 m high above the town, with a viewpoint and trail on top.

@@ -15,3 +15,5 @@ photo:
   license: CC BY 4.0
   source: https://commons.wikimedia.org/wiki/File:Basalt_organ_pipes_on_Mt_Cargill,_Dunedin,_New_Zealand_(landscape).jpg
 ---
+
+Hillside of tall columns on Mount Cargill, reached by a steep 30–45 minute track.

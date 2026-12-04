@@ -10,3 +10,5 @@ popularity: 3
 columns: 3
 access: 3
 ---
+
+Small volcanic hill of columns near Thangool, with a short climb to the top.

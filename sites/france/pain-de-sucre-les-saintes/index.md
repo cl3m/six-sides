@@ -13,3 +13,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Pain_de_Sucre,_Terre-de-Haut.jpg
 ---
+
+Small headland of columns on Terre-de-Haut, reached by a short path from the bay.

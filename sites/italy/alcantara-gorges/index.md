@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Gole_dell%27Alcantara-pjt1.jpg
 ---
+
+Narrow gorge of basalt columns; wade the river or look down from the park terrace.

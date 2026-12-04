@@ -15,3 +15,5 @@ photo:
   license: Public domain
   source: https://commons.wikimedia.org/wiki/File:Rochester_falls.jpg
 ---
+
+Waterfall over a step of square-cut columns, at the end of a short dirt track.

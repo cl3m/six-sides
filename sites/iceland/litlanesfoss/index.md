@@ -15,3 +15,5 @@ photo:
   license: CC0
   source: https://commons.wikimedia.org/wiki/File:Litlanesfoss_Waterfall,_Iceland_(43557200181).jpg
 ---
+
+Waterfall framed by tall columns, on the trail up to Hengifoss.

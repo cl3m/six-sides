@@ -10,3 +10,5 @@ popularity: 5
 columns: 4
 access: 5
 ---
+
+Columns along the shore by the village swimming pool and harbour.

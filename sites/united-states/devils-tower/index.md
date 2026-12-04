@@ -15,3 +15,5 @@ photo:
   license: Public domain
   source: https://commons.wikimedia.org/wiki/File:Devils_Tower_CROP.jpg
 ---
+
+A 260 m tower of columns above the plains, with a paved trail around its base.

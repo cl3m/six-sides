@@ -15,3 +15,5 @@ photo:
   license: CC BY 2.0
   source: https://commons.wikimedia.org/wiki/File:Ganh_Da_Dia_in_2010.jpg
 ---
+
+Seaside platform of tightly packed columns like stacked plates, a short walk from parking.

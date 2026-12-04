@@ -10,3 +10,5 @@ popularity: 5
 columns: 3
 access: 4
 ---
+
+Basalt hill on the beach with columns at its foot, a short boardwalk from the road.

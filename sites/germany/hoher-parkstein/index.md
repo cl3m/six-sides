@@ -18,4 +18,4 @@ sources:
 - https://www.lfu.bayern.de/geologie/bayerns_schoenste_geotope/20/index.htm
 ---
 
-Eroded volcanic neck of a Tertiary volcano rising above the town of Parkstein (Upper Palatinate). Listed as no. 20 of Bavaria's 100 most beautiful geotopes for its textbook basalt columns.
+Volcanic neck of textbook columns above the town, one of Bavaria's 100 finest geotopes.

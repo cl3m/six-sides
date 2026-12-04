@@ -22,4 +22,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Montpezat-sous-Bauzon_(Ard%C3%A8che)._La_Cascade_de_Pourcherolles_(34572187545).jpg
 ---
 
-The Pourseille river drops more than 32 m over basalt columns of the Chambon lava flow into the Fontaulière, just below the Château de Pourcheyrolles at Montpezat-sous-Bauzon.
+A 32 m waterfall over basalt columns, just below the Château de Pourcheyrolles.

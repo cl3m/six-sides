@@ -15,3 +15,5 @@ photo:
   license: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:Tatami_ishi.JPG
 ---
+
+Shore pavement of pentagonal column tops on Ōjima, best at low tide.

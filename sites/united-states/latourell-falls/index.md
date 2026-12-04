@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Latourell_Falls,_OR_-_March_2012.JPG
 ---
+
+A 75 m waterfall over lichen-yellow columns, steps from the Columbia River Highway.

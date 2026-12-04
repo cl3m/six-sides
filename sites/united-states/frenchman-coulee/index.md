@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Columbia_River_Basalt_Group_1943.JPG
 ---
+
+Climbing walls of basalt columns in a coulee above the Columbia River.

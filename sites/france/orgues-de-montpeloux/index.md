@@ -15,4 +15,4 @@ photo:
   license: CC BY-SA 4.0
 ---
 
-A cliff of basalt columns rising straight out of a small lake, in the Livradois-Forez.
+A cliff of columns rising straight out of a small lake.

@@ -19,3 +19,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%EC%A4%91%EB%AC%B8%EB%8C%80%ED%8F%AC%ED%95%B4%EC%95%88%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80_(Jeju_Jungmun_Daepo_Jusangjeolli_Cliff).jpg
 ---
+
+Coastal cliffs of hexagonal columns pounded by waves, seen from a boardwalk.

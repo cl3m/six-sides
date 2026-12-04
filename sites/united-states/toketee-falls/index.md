@@ -15,3 +15,5 @@ photo:
   license: CC BY 4.0
   source: https://commons.wikimedia.org/wiki/File:A_view_straight_at_Toketee_Falls,_Oregon.jpg
 ---
+
+Two-step waterfall over columns, at the end of a short trail with stairs.

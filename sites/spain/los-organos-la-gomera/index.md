@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Los_%C3%93rganos,_La_Gomera_XV.jpg
 ---
+
+Sea cliff of organ-pipe columns, visible only by boat from Valle Gran Rey.

@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Mount_Wellington_Tasmania_Organ_pipes_ad.jpg
 ---
+
+Huge dolerite columns on the face of the mountain, seen from Pinnacle Road and the Organ Pipes track.

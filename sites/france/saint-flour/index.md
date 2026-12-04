@@ -10,3 +10,5 @@ popularity: 5
 columns: 3
 access: 5
 ---
+
+Old town built on a basalt plateau edged with columns.

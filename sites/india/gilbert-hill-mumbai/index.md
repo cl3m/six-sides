@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Gilbert_Hill.jpg
 ---
+
+A 61 m column of basalt in the middle of Mumbai, with steps to a temple on top.

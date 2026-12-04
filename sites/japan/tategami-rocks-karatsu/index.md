@@ -18,4 +18,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Tategami_Rocks_in_Karatsu_from_west_1.jpg
 ---
 
-A pair of basalt sea stacks off Minato, Karatsu, with columnar jointing visible on their faces.
+Two basalt sea stacks with columns on their faces.

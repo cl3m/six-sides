@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Dry_Falls.jpg
 ---
+
+Cliffs of an Ice Age waterfall many times the size of Niagara, seen from the visitor centre.

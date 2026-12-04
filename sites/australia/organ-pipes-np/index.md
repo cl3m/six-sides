@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:OrganPipes.jpg
 ---
+
+Basalt columns beside Jacksons Creek, a short walk down from the visitor area.

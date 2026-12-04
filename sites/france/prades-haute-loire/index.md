@@ -13,3 +13,5 @@ photo:
   author: Clem
   license: CC BY-SA 4.0
 ---
+
+Cliff of columns above the Allier and the village, seen from the road.

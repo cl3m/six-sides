@@ -14,3 +14,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Penedo_de_Lexim.jpg
 ---
+
+Old quarry exposing the columns of a volcanic neck near Mafra.

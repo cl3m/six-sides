@@ -9,3 +9,5 @@ evidence: listed
 popularity: 4
 access: 4
 ---
+
+Ridge of columnar basalt in a state park above New Haven.

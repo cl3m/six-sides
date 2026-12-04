@@ -21,3 +21,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:%EB%AC%B4%EB%93%B1%EC%82%B0_%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80.jpg
 ---
+
+Standing stone columns high on Mudeungsan, about an hour's hike from the trailhead.

@@ -26,6 +26,12 @@ const WORLD_OUTLINE_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countr
 const WORLD_OUTLINE_INTEGRITY =
   "sha384-Aw4s9pX1PTPntIYkZ/qV9IYiF5Gv8eTl6Dd/TT56zfO1Wwd+owFwYUuuXNUMrWkc";
 
+/* What the ⚒ line on a man-made site's card says */
+const MADE_WORDS = {
+  arranged: "Arranged columns",
+  imitation: "Imitation columns",
+};
+
 /* Words for each score level (0 to 5), used in the rating tooltips */
 const RATING_WORDS = {
   Popularity: [
@@ -130,6 +136,7 @@ function toSite(record) {
     wikipedia: record.wikipedia || null,
     level: record.level, // "verified" or "unverified", computed by build.py
     isManMade: record.setting === "man-made",
+    made: record.made || "", // man-made sites: "arranged" or "imitation"
     location: record.location, // exact, approx or area
     evidence: record.evidence, // photo, source or listed
     sources: record.sources || [],
@@ -393,7 +400,7 @@ function siteCardHtml(site) {
     ? `<p class="card-description">${escapeHtml(site.description).replace(/\n\n+/g, '</p><p class="card-description">')}</p>`
     : "";
   const manMadeHtml = site.isManMade
-    ? '<p class="card-man-made-note">⚒ Columns moved or arranged by people, or an imitation, not a natural outcrop.</p>'
+    ? `<p class="card-man-made-note">⚒ ${MADE_WORDS[site.made] || "Man-made"}</p>`
     : "";
   const creditHtml = photo
     ? `Photo: ${escapeHtml(photo.author || "Unknown author")} · ${escapeHtml(photo.license || "")}` +
@@ -402,6 +409,10 @@ function siteCardHtml(site) {
         : "")
     : "No photo yet · help by sending one";
   const coordinates = `${site.lat}, ${site.lon}`;
+  // "Source intermittente, Vals-les-Bains": the part after the first comma is
+  // the place, shown smaller under the title
+  const [title, ...placeParts] = site.name.split(", ");
+  const place = placeParts.join(", ");
 
   return `
     ${photoHtml}
@@ -410,7 +421,8 @@ function siteCardHtml(site) {
         <span>${escapeHtml(site.country)}</span>
         <span class="${isVerified(site) ? "is-verified" : ""}">${statusLabel(site)}</span>
       </div>
-      <h3>${escapeHtml(site.name)}</h3>
+      <h3>${escapeHtml(title)}</h3>
+      ${place ? `<p class="card-place">${escapeHtml(place)}</p>` : ""}
       ${manMadeHtml}
       ${descriptionHtml}
       <div class="ratings">
@@ -501,6 +513,12 @@ function renderSites() {
     (shown.length
       ? shown.map(({ site, index }) => tableRowHtml(site, index)).join("")
       : '<p class="empty-message">No sites match.</p>');
+}
+
+/* Selects the site in the table's first row, as sorted (if any row is shown) */
+function selectFirstRow() {
+  const firstRow = byId("site-list").querySelector(".site-row");
+  if (firstRow) selectSite(+firstRow.dataset.index);
 }
 
 /*
@@ -769,6 +787,7 @@ function setUpEvents() {
   byId("toggle-man-made").addEventListener("click", () => {
     setFilters(showUnverified, !onlyManMade);
     renderSites();
+    if (onlyManMade) selectFirstRow();
     updateHash();
     scrollToAtlas();
   });
@@ -799,9 +818,8 @@ function setUpEvents() {
       (s) => (showUnverified || isVerified(s)) && (!onlyManMade || s.isManMade),
     );
     fitMapTo(shown, { padding: [40, 40], maxZoom: country ? 6 : 9 });
-    // Show the country's top site: the first row of the table, as sorted
-    const firstRow = byId("site-list").querySelector(".site-row");
-    if (country && firstRow) selectSite(+firstRow.dataset.index);
+    // Show the country's top site
+    if (country) selectFirstRow();
   });
 
   // Card: "Copy" next to the coordinates

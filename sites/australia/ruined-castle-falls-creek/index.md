@@ -9,3 +9,5 @@ popularity: 3
 columns: 3
 access: 3
 ---
+
+Outcrop of columns on the Bogong High Plains, on a walk from Falls Creek.

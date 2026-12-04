@@ -9,3 +9,5 @@ evidence: listed
 popularity: 4
 access: 5
 ---
+
+Basalt column cliffs used for climbing, beside the riverside path.

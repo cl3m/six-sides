@@ -10,3 +10,5 @@ popularity: 4
 columns: 3
 access: 4
 ---
+
+Columns on the headland, nicknamed the Giant's Causeway, a short walk from the car park.

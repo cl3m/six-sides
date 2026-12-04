@@ -15,4 +15,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Monistrol-d%27Allier_orgues_basaltiques.jpg
 ---
 
-Basalt columns in the Allier gorges, reached by the "Sentier des orgues" footpath from Monistrol-d'Allier.
+Columns in the Allier gorges, on the "Sentier des orgues" from Monistrol-d'Allier.

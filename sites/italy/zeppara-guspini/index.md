@@ -9,3 +9,5 @@ popularity: 4
 columns: 4
 access: 4
 ---
+
+Quarry face of 20 m basalt columns, a natural monument near Guspini.

@@ -9,3 +9,5 @@ popularity: 6
 columns: 4
 access: 4
 ---
+
+Tall columns by the Middle Fork Stanislaus, a short walk from the Sonora Pass highway.

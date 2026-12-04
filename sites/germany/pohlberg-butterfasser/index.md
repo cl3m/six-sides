@@ -10,3 +10,5 @@ popularity: 4
 columns: 3
 access: 4
 ---
+
+The "butter churns": columns on the Pöhlberg above Annaberg-Buchholz.

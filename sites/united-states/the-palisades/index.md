@@ -14,3 +14,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Hudson_River_Palisades_seen_from_187th_Street_crop.jpg
 ---
+
+Cliffs of columns along the Hudson River, opposite Manhattan.

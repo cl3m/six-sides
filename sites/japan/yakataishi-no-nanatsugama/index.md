@@ -18,4 +18,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Yakataishi_no_Nanatsugama_on_the_sea_around.jpg
 ---
 
-Seven sea caves cut into a basalt cliff with columnar jointing on the coast of Karatsu, Saga. Best seen from the sightseeing boats.
+Seven sea caves in a columnar cliff; best seen from the sightseeing boats.

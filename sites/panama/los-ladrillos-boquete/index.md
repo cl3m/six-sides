@@ -9,3 +9,5 @@ popularity: 4
 columns: 3
 access: 4
 ---
+
+Small cliff of columns that look like stacked bricks, by the road north of Boquete.

@@ -19,3 +19,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:038_Svartifoss_waterfall_(Iceland)_Photo_by_Giles_Laurent.jpg
 ---
+
+Waterfall falling over dark hanging columns, a 45-minute uphill walk from Skaftafell.

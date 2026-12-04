@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Pansk%C3%A1_sk%C3%A1la(6)_edit.jpg
 ---
+
+A wall of thin, regular columns nicknamed the organ, in an old quarry by the road.

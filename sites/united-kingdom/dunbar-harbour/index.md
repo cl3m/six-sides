@@ -10,3 +10,5 @@ popularity: 4
 columns: 3
 access: 5
 ---
+
+Columns of volcanic rock by the old harbour.

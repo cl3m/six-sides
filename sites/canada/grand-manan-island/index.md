@@ -10,3 +10,5 @@ popularity: 5
 columns: 3
 access: 2
 ---
+
+Island of basalt sea cliffs, reached by ferry from Blacks Harbour.

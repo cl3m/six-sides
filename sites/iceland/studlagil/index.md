@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Stu%C3%B0lagil_2.png
 ---
+
+Canyon of columns along a blue river: platform on the west side, a longer walk on the east.

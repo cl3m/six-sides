@@ -19,3 +19,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Genbudo_Park_in_Toyooka_Hyogo.JPG
 ---
+
+Cliffs of columns that gave basalt its Japanese name, beside a park and museum.

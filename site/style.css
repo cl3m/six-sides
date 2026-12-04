@@ -602,6 +602,10 @@ a:hover {
     sans-serif;
   overflow-wrap: anywhere;
 }
+.card-place {
+  margin: 6px 0 0;
+  font-size: 17px;
+}
 .card-description {
   margin: 10px 0 0;
   font-size: 15px;
@@ -609,12 +613,13 @@ a:hover {
   color: var(--text-soft);
 }
 .card-man-made-note {
-  margin: 10px 0 0;
-  font-size: 14px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--accent-light);
 }
 
-/* Popularity / Columns / Access, each shown as five dots */
+/* Popularity / Access / Columns, each shown as five dots */
 .ratings {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

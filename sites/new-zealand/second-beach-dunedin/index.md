@@ -8,3 +8,5 @@ evidence: listed
 popularity: 3
 access: 4
 ---
+
+Columns on the shore below the cliffs, a short walk from St Clair.

@@ -15,3 +15,5 @@ photo:
   license: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E5%B0%8B%E5%9D%8A_-_panoramio_(5).jpg
 ---
+
+Sea cliffs of columns on the Sea of Japan, with clifftop paths and boat trips.

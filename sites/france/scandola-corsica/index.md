@@ -19,3 +19,5 @@ photo:
   license: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:0_Scandola_Osani_JPG3.jpg
 ---
+
+Red volcanic cliffs and columns in a marine reserve, seen only from boats out of Porto or Calvi.

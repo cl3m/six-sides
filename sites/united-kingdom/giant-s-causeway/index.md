@@ -19,3 +19,5 @@ photo:
   license: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_(14).JPG
 ---
+
+About 40,000 interlocking columns stepping into the sea, a short walk from the visitor centre.

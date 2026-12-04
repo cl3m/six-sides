@@ -15,3 +15,5 @@ photo:
   license: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:Arnarstapi_(10).jpg
 ---
+
+Coastal path past columns, arches and sea stacks between Arnarstapi and Hellnar.

@@ -9,3 +9,5 @@ popularity: 2
 columns: 3
 access: 3
 ---
+
+Headland of columns on the coast path near Fishguard.

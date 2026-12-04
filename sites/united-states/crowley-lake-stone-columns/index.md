@@ -17,4 +17,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Columns_at_Crowley_Lake_California.jpg
 ---
 
-Columns in the Bishop Tuff, exposed along the east shore of Crowley Lake. Unusually, they formed in welded volcanic ash, not lava, and stand as freestanding pillars where the lake has eroded the softer rock around them.
+Freestanding pillars of welded ash, not lava, on the lake's east shore.

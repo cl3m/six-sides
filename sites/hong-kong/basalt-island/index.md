@@ -19,3 +19,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Basalt_Island_(Hong_Kong).jpg
 ---
+
+Island of sea cliffs and columns in the Hong Kong Geopark, reached only by boat.

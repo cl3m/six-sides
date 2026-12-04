@@ -10,3 +10,5 @@ popularity: 3
 columns: 3
 access: 3
 ---
+
+Basalt gorge on the Campaspe River with columns, reached by a walking track.

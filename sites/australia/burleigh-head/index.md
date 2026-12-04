@@ -10,3 +10,5 @@ popularity: 5
 columns: 3
 access: 4
 ---
+
+Columns on the headland, seen from the coastal walk around Burleigh Head.

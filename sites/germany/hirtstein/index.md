@@ -11,3 +11,5 @@ popularity: 4
 columns: 4
 access: 4
 ---
+
+Fan of basalt columns on the Hirtstein, a protected geotope in the Ore Mountains.

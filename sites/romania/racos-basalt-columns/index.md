@@ -1,11 +1,16 @@
 ---
 name: Racoș basalt columns
 country: Romania
-lat: 46.03
-lon: 25.42
-location: approx
-evidence: listed
+lat: 46.02583
+lon: 25.42444
+wikipedia: https://ro.wikipedia.org/wiki/Coloanele_de_bazalt_de_la_Raco%C8%99
+location: exact
+evidence: source
 popularity: 5
 columns: 3
 access: 5
+sources:
+- https://ro.wikipedia.org/wiki/Coloanele_de_bazalt_de_la_Raco%C8%99
 ---
+
+Old quarry of columns beside a volcanic cone, next to the road.

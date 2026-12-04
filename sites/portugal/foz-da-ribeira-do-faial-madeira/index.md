@@ -16,4 +16,4 @@ sources:
 - https://www.geocaching.com/geocache/GC2ZMDT_faial-prismatico
 ---
 
-Prismatic basalt columns near the mouth of the Ribeira do Faial on Madeira's north coast, listed as geosite S01 in Madeira's geological heritage inventory (also the "Faial Prismático" EarthCache). Part of the outcrop lies in the Complexo Balnear do Faial leisure area; this wall is beside the road down to the beach, below the Guindaste headland.
+Columns beside the road down to the Faial beach leisure area.

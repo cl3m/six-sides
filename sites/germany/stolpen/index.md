@@ -10,3 +10,5 @@ popularity: 6
 columns: 4
 access: 5
 ---
+
+Castle built on basalt columns, with columns exposed inside the walls.

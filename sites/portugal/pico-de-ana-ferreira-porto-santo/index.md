@@ -14,3 +14,5 @@ photo:
   author: Clem
   license: CC BY-SA 4.0
 ---
+
+Old quarry of tall, curved columns on the flank of the hill.

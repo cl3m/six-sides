@@ -8,3 +8,5 @@ evidence: listed
 popularity: 3
 access: 3
 ---
+
+Basalt ridge along the Bay of Fundy, with columns in its coastal cliffs.

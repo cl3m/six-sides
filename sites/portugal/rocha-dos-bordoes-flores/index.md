@@ -19,3 +19,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Rocha_dos_Bardoes.jpg
 ---
+
+Cliff of tall vertical columns, seen from a roadside viewpoint.

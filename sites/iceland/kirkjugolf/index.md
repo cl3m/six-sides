@@ -4,6 +4,7 @@ country: Iceland
 lat: 63.79522
 lon: -18.04609
 osm: https://www.openstreetmap.org/way/720033031
+wikipedia: https://is.wikipedia.org/wiki/Kirkjug%C3%B3lf
 location: exact
 evidence: photo
 popularity: 5
@@ -21,4 +22,4 @@ sources:
 - https://www.atlasobscura.com/places/kirkjugolf-basalt-columns-iceland
 ---
 
-The "church floor" at Kirkjubæjarklaustur: the worn tops of basalt columns, flat and tightly fitted like paving stones, in a meadow just outside the village. Despite the name and old legends, it is natural, not a church floor.
+Worn column tops fitted like paving stones, in a meadow by Kirkjubæjarklaustur.

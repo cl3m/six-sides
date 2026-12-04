@@ -10,3 +10,5 @@ popularity: 3
 columns: 3
 access: 2
 ---
+
+Island of columns off Mull, reached by a small ferry.

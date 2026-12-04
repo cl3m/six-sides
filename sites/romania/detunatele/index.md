@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Detunatele_(Pietrele_Detunate)_-_panoramio.jpg
 ---
+
+Two hilltops of columns in the Apuseni Mountains, reached by a one-hour hike.

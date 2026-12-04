@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Cape_Raoul_from_Lookout.jpg
 ---
+
+Dolerite column cliffs and pillars at the tip of the cape, about 5 hours' return walk.

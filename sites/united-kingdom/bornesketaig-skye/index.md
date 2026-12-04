@@ -17,4 +17,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Columnar_jointing_in_basalt_-_geograph.org.uk_-_7381324.jpg
 ---
 
-Sea cliffs of columnar basalt with stacks and a pavement of column tops, along the coast west of Bornesketaig in north Skye, near Camas Mòr.
+Sea cliffs, stacks and a pavement of column tops west of Bornesketaig.

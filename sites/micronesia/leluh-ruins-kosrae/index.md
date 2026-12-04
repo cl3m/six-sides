@@ -8,6 +8,7 @@ wikipedia: https://en.wikipedia.org/wiki/Leluh_archaeological_site
 location: exact
 evidence: photo
 setting: man-made
+made: arranged
 popularity: 4
 columns: 3
 access: 4
@@ -17,4 +18,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Lelu_Ruins,_Kosrae,_Micronesia.jpg
 ---
 
-Ruined capital of the Kosrae kingdom on Lelu Island, at its peak in the 14th–15th centuries. The royal quarter is enclosed by high walls of basalt columns stacked log-cabin style, like Nan Madol on Pohnpei.
+Royal walls of basalt columns stacked log-cabin style.

@@ -19,4 +19,4 @@ photo:
   license: CC BY-SA 4.0
 ---
 
-Upstream of Jaujac, a petrified lava flow runs for 3.5 km along the Lignon river. The best view of the columns is from the old Chastelas bridge.
+A 3.5 km lava flow along the Lignon; best seen from the old Chastelas bridge.

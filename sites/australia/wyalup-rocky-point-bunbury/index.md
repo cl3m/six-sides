@@ -9,3 +9,5 @@ popularity: 4
 columns: 3
 access: 5
 ---
+
+Basalt columns on the shore at Wyalup-Rocky Point, by the beach road.

@@ -23,9 +23,11 @@ MAX_W, MAX_H = 640, 480
 LOCATION = ("exact", "approx", "area")      # within ~100 m / within a few km / a whole area
 EVIDENCE = ("photo", "source", "listed")    # what shows there are columns at this spot
 SETTING = ("natural", "man-made")           # man-made = columns moved and arranged by people
+MADE = ("arranged", "imitation")  # how people made a man-made site
+DESCRIPTION_MAX = 120  # characters: one short sentence on the card
 UNESCO_KINDS = ("World Heritage", "Geopark")
 FIELDS = {"name", "country", "lat", "lon", "location", "evidence", "popularity", "columns",
-          "access", "unesco", "photo", "sources", "checked", "setting", "osm", "wikipedia", "nearby"}
+          "access", "unesco", "photo", "sources", "checked", "setting", "made", "osm", "wikipedia", "nearby"}
 REQUIRED = ("name", "country", "lat", "lon", "location", "evidence")
 
 SPECIAL = {"ð": "d", "þ": "th", "ø": "o", "ł": "l", "æ": "ae", "œ": "oe", "ß": "ss", "đ": "d"}
@@ -117,6 +119,11 @@ def load(path, rel, errors):
         err("evidence: photo needs a photo")
     if d.get("setting", "natural") not in SETTING:
         err(f"setting must be one of {', '.join(SETTING)} (or left out for natural)")
+    made = d.get("made")
+    if d.get("setting") == "man-made" and made not in MADE:
+        err(f"man-made sites need made: one of {', '.join(MADE)}")
+    if made is not None and d.get("setting") != "man-made":
+        err("made is only for setting: man-made")
     o = d.get("osm")
     if o is not None and not (isinstance(o, str) and re.fullmatch(r"https://www\.openstreetmap\.org/(node|way|relation)/\d+", o)):
         err("osm must be a link like https://www.openstreetmap.org/node/123456")
@@ -130,6 +137,9 @@ def load(path, rel, errors):
     if c is not None and not isinstance(c, datetime.date):
         err("checked must be a date like 2026-11-29")
     d["description"] = m.group(2).strip()
+    if len(d["description"]) > DESCRIPTION_MAX:
+        err(f"description is {len(d['description'])} characters; keep it under {DESCRIPTION_MAX} "
+            "(one sentence: what it is, plus one practical detail; Wikipedia has the rest)")
     return d
 
 
@@ -314,6 +324,8 @@ def main():
                 rec[k] = d[k]
         if d.get("setting", "natural") != "natural":
             rec["setting"] = d["setting"]
+        if d.get("made"):
+            rec["made"] = d["made"]
         if d.get("checked"):
             rec["checked"] = d["checked"].isoformat()
         if d.get("photo"):

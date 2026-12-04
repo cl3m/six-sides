@@ -8,6 +8,7 @@ wikipedia: https://en.wikipedia.org/wiki/Taron_(roller_coaster)
 location: exact
 evidence: photo
 setting: man-made
+made: imitation
 popularity: 6
 columns: 3
 access: 4
@@ -17,4 +18,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Taron_at_Phantasialand_(28373237671).jpg
 ---
 
-Themed area of the Phantasialand amusement park in Brühl, opened in 2016 around the Taron and Raik roller coasters. Its basalt-column cliffs are sculpted artificial rockwork, not real basalt.
+Sculpted column-style cliffs around the Taron and Raik roller coasters.

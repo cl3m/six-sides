@@ -14,3 +14,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Glass_House_Mountains,_Queensland,_Australia.jpg
 ---
+
+Volcanic plugs rising from the plain, some with columns; lookouts by the road.

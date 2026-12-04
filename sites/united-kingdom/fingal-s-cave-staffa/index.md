@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 2.0
   source: https://commons.wikimedia.org/wiki/File:Fingal%27s_Cave,_Isle_of_Staffa_-_geograph.org.uk_-_7452418.jpg
 ---
+
+Sea cave lined with columns on uninhabited Staffa; boats from Mull and Iona land in calm weather.

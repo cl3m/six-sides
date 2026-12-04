@@ -10,3 +10,5 @@ popularity: 3
 columns: 3
 access: 2
 ---
+
+Island of basalt cliffs and columns, reached by ferry from Mallaig.

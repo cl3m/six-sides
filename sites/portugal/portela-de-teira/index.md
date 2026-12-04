@@ -13,4 +13,4 @@ sources:
 - https://natural.pt/protected-areas/parque-natural-serras-aire-candeeiros/geosites/disjuncao-colunar-de-portela-de-teira?locale=pt
 ---
 
-Basalt columns in an old volcanic vent, a geosite of the Serras de Aire e Candeeiros Natural Park.
+Columns in an old volcanic vent.

@@ -8,3 +8,5 @@ evidence: listed
 popularity: 4
 access: 5
 ---
+
+Basalt formations along the Spokane River, crossed by a suspension bridge.

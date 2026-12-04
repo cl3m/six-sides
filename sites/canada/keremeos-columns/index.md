@@ -11,3 +11,5 @@ popularity: 3
 columns: 3
 access: 3
 ---
+
+Columns high on a hillside above Keremeos; the way up crosses private land.

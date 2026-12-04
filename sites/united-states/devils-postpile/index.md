@@ -15,3 +15,5 @@ photo:
   license: CC BY 2.0
   source: https://commons.wikimedia.org/wiki/File:Devils_Postpile_National_Monument_near_Mammoth_Lakes.jpg
 ---
+
+Wall of tall, regular columns, a short walk from the shuttle stop near Mammoth Lakes.

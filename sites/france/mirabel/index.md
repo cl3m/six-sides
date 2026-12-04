@@ -9,3 +9,5 @@ popularity: 3
 columns: 3
 access: 4
 ---
+
+Village on the edge of a basalt plateau with columns, below its old tower.

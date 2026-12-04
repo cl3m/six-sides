@@ -8,6 +8,7 @@ wikipedia: https://en.wikipedia.org/wiki/Nan_Madol
 location: exact
 evidence: photo
 setting: man-made
+made: arranged
 popularity: 7
 columns: 3
 access: 2
@@ -21,4 +22,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:U_S_Coast_Guard_experience_culture_in_Pohnpei,_part_of_Operation_Rematau_(7545903).jpg
 ---
 
-The ruined city of Nan Madol is built from basalt columns stacked log-cabin style. The pin is on the ruins, not on the quarries the columns came from.
+Ruined city of basalt columns stacked log-cabin style; the pin is on the ruins, not the quarries.

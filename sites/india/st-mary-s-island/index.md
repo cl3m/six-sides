@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:St._Mary%27s_island_12.jpg
 ---
+
+Small island of hexagonal columns off Malpe, a short ferry ride away.

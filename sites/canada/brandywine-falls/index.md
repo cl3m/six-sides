@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 2.5
   source: https://commons.wikimedia.org/wiki/File:BrandywineFalls_1200W.jpg
 ---
+
+A 70 m waterfall over lava layers with columns, a short walk from the Sea-to-Sky Highway.

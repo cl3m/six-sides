@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Golan_Hights_Hexagon_Pool_09.JPG
 ---
+
+A pool ringed by hexagonal columns in the Meshushim stream; steep 30–40 minute walk down.

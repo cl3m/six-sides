@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Aldeyjarfoss_vattenfall.jpg
 ---
+
+Waterfall framed by black columns, a short walk from the end of road 842.

@@ -4,7 +4,6 @@ country: France
 lat: 45.15549
 lon: 3.43604
 osm: https://www.openstreetmap.org/way/442208463
-wikipedia: https://en.wikipedia.org/wiki/Chilhac
 location: exact
 evidence: photo
 popularity: 3
@@ -14,3 +13,5 @@ photo:
   author: Clem
   license: CC BY-SA 4.0
 ---
+
+Village perched on a wall of columns above the Allier; best seen from the bridge.

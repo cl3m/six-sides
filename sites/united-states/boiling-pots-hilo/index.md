@@ -9,3 +9,5 @@ popularity: 4
 columns: 3
 access: 5
 ---
+
+River pools between basalt ledges, seen from a lookout in Wailuku River park.

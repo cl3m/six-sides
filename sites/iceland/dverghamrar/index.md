@@ -15,3 +15,5 @@ photo:
   license: CC0
   source: https://commons.wikimedia.org/wiki/File:Dverghamrar_Iceland.jpg
 ---
+
+Small cliffs of columns by the Ring Road, with a short path around them.

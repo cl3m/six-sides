@@ -14,3 +14,5 @@ photo:
   license: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Cascada_los_Tercios_en_el_mes_de_Agosto.JPG
 ---
+
+Waterfall over a wall of columns near Suchitoto; it flows mostly in the rainy season.

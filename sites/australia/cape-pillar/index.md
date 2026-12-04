@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Cape_Pillar_Sea_Cliffs.jpg
 ---
+
+Sheer dolerite column cliffs, seen on boat cruises from Port Arthur or from the Three Capes Track.

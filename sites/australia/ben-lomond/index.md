@@ -10,3 +10,5 @@ popularity: 5
 columns: 3
 access: 4
 ---
+
+Dolerite columns along the plateau edge, seen from the road up Jacobs Ladder.

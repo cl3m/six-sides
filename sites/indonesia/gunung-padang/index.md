@@ -8,6 +8,7 @@ wikipedia: https://en.wikipedia.org/wiki/Gunung_Padang
 location: exact
 evidence: photo
 setting: man-made
+made: arranged
 popularity: 7
 columns: 3
 access: 4
@@ -17,4 +18,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Situs_Megalitikum_Gunung_Padang_Cianjur.jpg
 ---
 
-A megalithic terraced site built from columnar andesite blocks that were moved and arranged by people. The columns formed naturally, but what you see is a structure, not an outcrop.
+Megalithic terraces built from columnar andesite blocks.

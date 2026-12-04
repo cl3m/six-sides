@@ -20,4 +20,4 @@ sources:
 - https://www.parc-monts-ardeche.fr/geoparc-unesco/decouvrir-le-geopark/decouvrir-les-geosites/les-jeunes-volcans-dardeche/chateau-de-pourcheyrolles/
 ---
 
-Geosite of the Monts d'Ardèche UNESCO Global Geopark at Montpezat-sous-Bauzon. Two lava flows, from the Chambon and Gravenne-de-Montpezat volcanoes, were cut by the Pourseille and Fontaulière rivers, which meet at the foot of the ruined castle and expose basalt columns on both sides, including a "stack of plates" formation. The Pourseille drops into the Fontaulière in a waterfall of more than 32 m.
+Columns on both sides of the gorge below the ruined castle, where the Pourseille falls 32 m into the Fontaulière.

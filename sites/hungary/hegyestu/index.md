@@ -4,6 +4,7 @@ country: Hungary
 lat: 46.8894
 lon: 17.64734
 osm: https://www.openstreetmap.org/node/3081517738
+wikipedia: https://hu.wikipedia.org/wiki/Hegyest%C5%B1
 location: exact
 evidence: photo
 popularity: 5
@@ -18,3 +19,5 @@ photo:
   license: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:Hegyest%C5%B1_-_panoramio.jpg
 ---
+
+Old quarry cut into a volcano's columns, with a geology visitor centre at its foot.

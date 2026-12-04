@@ -9,3 +9,5 @@ popularity: 6
 columns: 5
 access: 2
 ---
+
+Huge field of coastal columns on Nanding Island, in a volcanic geopark.

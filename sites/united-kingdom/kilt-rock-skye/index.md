@@ -15,3 +15,5 @@ photo:
   license: CC BY-SA 2.0
   source: https://commons.wikimedia.org/wiki/File:Kilt_Rock,_Isle_of_Skye_-_geograph.org.uk_-_7316857.jpg
 ---
+
+Sea cliff of columns like a pleated kilt, with a waterfall, seen from a car-park viewpoint.

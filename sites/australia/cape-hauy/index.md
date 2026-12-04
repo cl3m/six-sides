@@ -14,3 +14,5 @@ photo:
   license: CC BY 2.0
   source: https://commons.wikimedia.org/wiki/File:Cape_Hauy_(34436980724).jpg
 ---
+
+Dolerite columns and sea stacks such as the Totem Pole, at the end of a 4–5 hour return walk.

@@ -14,3 +14,5 @@ photo:
   license: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:Moul_Falls1.jpg
 ---
+
+Waterfall you can walk behind, under a basalt overhang in Wells Gray Park.

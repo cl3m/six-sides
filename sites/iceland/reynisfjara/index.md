@@ -19,3 +19,5 @@ photo:
   license: CC BY-SA 4.0
   source: https://commons.wikimedia.org/wiki/File:Reynisfjara,_Iceland,_20230501_1640_4046.jpg
 ---
+
+Black-sand beach with a cliff and cave of columns; beware of sudden sneaker waves.

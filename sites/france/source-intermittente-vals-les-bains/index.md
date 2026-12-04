@@ -7,6 +7,7 @@ osm: https://www.openstreetmap.org/node/1376038969
 location: exact
 evidence: photo
 setting: man-made
+made: arranged
 popularity: 4
 columns: 2
 access: 5
@@ -20,6 +21,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Source_intermittente_7.jpg
 ---
 
-The basin around this intermittent cold-water geyser in the spa park is paved with basalt column sections.
-
-The geyser erupts every six hours: 5:30, 11:30, 17:30 and 23:30 in summer; 4:30, 10:30, 16:30 and 22:30 in winter.
+Geyser basin paved with column sections; erupts 5:30, 11:30, 17:30, 23:30 in summer, an hour earlier in winter.

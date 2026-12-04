@@ -15,3 +15,5 @@ photo:
   license: CC0
   source: https://commons.wikimedia.org/wiki/File:Borgarvirki_from_parking_lot.jpg
 ---
+
+Hilltop ring of columns once used as a fort, a short climb from the road.

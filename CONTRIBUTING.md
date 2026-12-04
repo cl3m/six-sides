@@ -44,7 +44,7 @@ sources:
   - https://example.org/a-page-that-describes-the-columns
 checked: 2026-11-29
 ---
-Optional short description in Markdown: what to look for, how to get there.
+Optional description: one sentence of at most 120 characters. Say what it is and add one practical detail (where to look from, how to get there, a warning). Leave history and geology to Wikipedia.
 ```
 
 | Field | Required | What it means |
@@ -54,6 +54,7 @@ Optional short description in Markdown: what to look for, how to get there.
 | `location` | yes | `exact` = pin is on the outcrop (within ~100 m). `approx` = within a few km. `area` = the pin stands for a whole district or region. |
 | `evidence` | yes | What shows there are columns **at this spot**: `photo` (the photo below shows them), `source` (a link in `sources` describes them), `listed` (only appears on a list). |
 | `setting` | no | `man-made` if the columns were moved and arranged by people (a building, a basin, a pavement) or are an imitation (themed rockwork). Leave out for natural outcrops, including quarry faces. |
+| `made` | with `setting: man-made` | `arranged` (real columns moved and stacked or laid by people: walls, terraces, paving) or `imitation` (not real columns: sculpted or cast). Shown on the card after ⚒; say what the place is in the description. |
 | `popularity`, `access`, `columns` | no | Editorial scores: how well known (0 to 10), how easy to reach and how good the columns are (0 to 5). See [Scores](#scores). Leave out if unsure. |
 | `unesco` | no | Only if the site lies inside a World Heritage property or a UNESCO Global Geopark. `kind` is `World Heritage` or `Geopark`. |
 | `photo` | with photo.jpg | Credit for `photo.jpg`: author, license and (for Commons photos) source, the Commons file page. For your own photo, leave out `source` and give your name and the license you choose. |

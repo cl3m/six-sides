@@ -14,3 +14,5 @@ unesco:
   title: Bakony–Balaton
   url: https://www.unesco.org/en/iggp/bakony-balaton-unesco-global-geopark
 ---
+
+Tall columns called the Stone Gate on the volcanic hill above Lake Balaton.

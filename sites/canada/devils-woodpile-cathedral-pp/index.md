@@ -9,3 +9,5 @@ popularity: 3
 columns: 3
 access: 2
 ---
+
+Columns in the remote high country of Cathedral Provincial Park.

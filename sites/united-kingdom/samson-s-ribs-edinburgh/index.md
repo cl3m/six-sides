@@ -14,3 +14,5 @@ photo:
   author: Clem
   license: CC BY-SA 4.0
 ---
+
+Columns on a crag in Holyrood Park, seen from the path below Arthur's Seat.

@@ -9,3 +9,5 @@ popularity: 3
 columns: 3
 access: 4
 ---
+
+Coastal cliff of dolerite columns on the walk north from Craster.

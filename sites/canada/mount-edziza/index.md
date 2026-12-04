@@ -9,3 +9,5 @@ evidence: listed
 popularity: 3
 access: 1
 ---
+
+Remote volcanic plateau, reached by floatplane or a multi-day hike.

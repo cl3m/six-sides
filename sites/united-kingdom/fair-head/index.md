@@ -10,3 +10,5 @@ popularity: 5
 columns: 5
 access: 3
 ---
+
+Huge dolerite column cliffs on the north Antrim coast, on a clifftop walk from the car park.

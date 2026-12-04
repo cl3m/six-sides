@@ -14,4 +14,4 @@ sources:
 - https://cs.wikipedia.org/wiki/Kl%C3%AD%C4%8D_(Lu%C5%BEick%C3%A9_hory)
 ---
 
-Phonolite hill in the Lusatian Mountains. The summit cliff has horizontally arranged columns, with block fields on the slopes below. A marked trail climbs from Svor.
+Phonolite summit cliff with horizontal columns; a marked trail climbs from Svor.

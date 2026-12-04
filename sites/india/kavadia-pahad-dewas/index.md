@@ -14,4 +14,4 @@ photo:
   source: https://commons.wikimedia.org/wiki/File:Interlocked_basaltic_columns_at_of_Kavadia_mountain.jpg
 ---
 
-A hill in Dewas district, Madhya Pradesh, whose top is covered in loose and standing basalt columns of the Deccan Traps, interlocked like a man-made pavement.
+Hilltop covered in loose and standing Deccan Traps columns.
