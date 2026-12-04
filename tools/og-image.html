@@ -1,18 +1,30 @@
 <!doctype html>
 <!--
   Source of site/og-image.png, the picture shown when the atlas is shared on
-  social media or in chat. To regenerate it after editing, from the repo root:
+  social media or in chat: the title on the left, and on the right the atlas as
+  it looks, a map of the verified sites with one site card on top. The map, the
+  dots and the counts come from site/data.json, so regenerate the image after
+  adding sites. Run build.py first, then, from the repo root:
 
     python3 -m http.server 8010 &
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
-      --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 \
+      --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 \
       --screenshot=site/og-image.png http://localhost:8010/tools/og-image.html
     kill %1
+
+  The card shows Devils Tower because its photo is public domain: a CC BY-SA
+  photo would need a credit, and the same license, on the image.
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Six Sides share image</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+      crossorigin="anonymous"
+    />
     <style>
       @font-face {
         font-family: "Space Grotesk";
@@ -36,53 +48,156 @@
       }
       .text {
         position: absolute;
-        left: 72px;
-        top: 64px;
-        width: 700px;
+        left: 64px;
+        top: 60px;
+        width: 470px;
       }
       .brand {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 14px;
         font:
-          900 30px/1 Unbounded,
+          900 26px/1 Unbounded,
           sans-serif;
         letter-spacing: 1px;
       }
       h1 {
-        margin: 56px 0 0;
+        margin: 48px 0 0;
         font:
-          900 74px/1 Unbounded,
+          900 58px/1.02 Unbounded,
           sans-serif;
         letter-spacing: -0.02em;
       }
-      p {
-        margin: 28px 0 0;
-        font-size: 28px;
-        line-height: 1.35;
+      .counts {
+        margin: 30px 0 0;
+        font-size: 26px;
         color: #a8a39a;
-        text-wrap: balance;
+      }
+      .counts b {
+        color: #ede8df;
+        font-weight: 700;
       }
       .url {
         position: absolute;
-        left: 72px;
-        bottom: 56px;
+        left: 64px;
+        bottom: 52px;
         font-size: 22px;
         font-weight: 500;
         color: #ff7a45;
       }
-      /* Honeycomb on the right, fading into the background */
-      .honeycomb {
+
+      /* The map panel, as on the site */
+      .map-frame {
         position: absolute;
-        right: -60px;
-        top: -40px;
+        left: 560px;
+        top: 40px;
+        width: 600px;
+        height: 550px;
+        border: 1px solid #2c2f30;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #0e0f10;
+      }
+      #map {
+        position: absolute;
+        inset: 0;
+        background: #0e0f10;
+      }
+      #map .land {
+        fill: #2a2e30;
+        fill-opacity: 1;
+        stroke: none;
+      }
+      #map .country-border {
+        stroke: #0e0f10;
+        stroke-width: 0.7px;
+        fill: none;
+      }
+      #map .site-dot {
+        fill: #ff5a1f;
+        fill-opacity: 1;
+        stroke: none;
+      }
+      #map .site-dot.is-selected {
+        fill: #fff;
+      }
+
+      /* One site card, at the bottom right, over the empty Southern Ocean */
+      .card {
+        position: absolute;
+        z-index: 1000; /* above the map's panes */
+        right: 20px;
+        bottom: 20px;
+        width: 270px;
+        border: 1px solid #3a3e40;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0e0f10;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      }
+      .card img {
+        display: block;
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        object-position: center 30%;
+      }
+      .card-body {
+        padding: 16px 20px 18px;
+      }
+      .card-status {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #a8a39a;
+      }
+      .card-status span:last-child {
+        color: #ff5a1f;
+      }
+      .card h2 {
+        margin: 6px 0 0;
+        font:
+          900 26px/1.1 Unbounded,
+          sans-serif;
+      }
+      .ratings {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #2c2f30;
+        font-size: 13px;
+        color: #a8a39a;
+      }
+      .rating {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dots {
+        display: flex;
+        gap: 3px;
+        color: #ff5a1f;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border: 1.5px solid currentColor;
+        border-radius: 50%;
+        box-sizing: border-box;
+      }
+      .dot-full {
+        background: currentColor;
+      }
+      .dot-half {
+        background: linear-gradient(90deg, currentColor 50%, transparent 50%);
       }
     </style>
   </head>
   <body>
     <div class="text">
       <div class="brand">
-        <svg width="52" height="52" viewBox="0 0 28 28" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 28 28" aria-hidden="true">
           <path
             d="M14 2L24.39 8V20L14 26L3.61 20V8Z"
             fill="none"
@@ -95,37 +210,117 @@
         SIX SIDES
       </div>
       <h1>A world atlas of basalt columns</h1>
-      <p>Every site pinned on a map, with photos and sources.</p>
+      <p class="counts" id="counts"></p>
     </div>
     <div class="url">cl3m.github.io/six-sides</div>
-    <svg class="honeycomb" width="520" height="720" viewBox="0 0 520 720" aria-hidden="true">
-      <defs>
-        <linearGradient id="fade" x1="1" y1="0" x2="0" y2="0">
-          <stop offset="0" stop-color="#fff" stop-opacity="1" />
-          <stop offset="1" stop-color="#fff" stop-opacity="0" />
-        </linearGradient>
-        <mask id="m"><rect width="520" height="720" fill="url(#fade)" /></mask>
-        <!-- Pointy-top hexagon, 104 wide, 120 tall -->
-        <path id="hex" d="M52 0L104 30V90L52 120L0 90V30Z" />
-      </defs>
-      <g id="cells" mask="url(#m)" fill="none" stroke="#3A3E40" stroke-width="3"></g>
-    </svg>
+
+    <div class="map-frame"><div id="map"></div></div>
+    <article class="card" id="card"></article>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"
+      integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67"
+      crossorigin="anonymous"
+    ></script>
     <script>
-      /* Filled at render time: rows of hexagons, every other row offset */
-      const g = document.getElementById("cells");
-      const lit = new Set(["2,2", "3,3", "1,4"]);
-      for (let row = 0; row < 8; row++)
-        for (let col = 0; col < 6; col++) {
-          const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-          use.setAttribute("href", "#hex");
-          use.setAttribute("x", col * 108 + (row % 2 ? 54 : 0));
-          use.setAttribute("y", row * 93);
-          if (lit.has(col + "," + row)) {
-            use.setAttribute("fill", "#FF5A1F");
-            use.setAttribute("stroke", "#FF5A1F");
+      const CARD_SITE = "devils-tower";
+
+      const map = L.map("map", {
+        zoomControl: false,
+        attributionControl: false,
+        zoomSnap: 0.1,
+      });
+      map.createPane("land").style.zIndex = 350; // under the dots
+      // Roughly the inhabited world, set high so the empty Southern Ocean is under the card
+      map.fitBounds(
+        [
+          [-78, -135],
+          [62, 165],
+        ],
+        { animate: false },
+      );
+
+      // Five dots for a score, as on the site (popularity is out of 10: half dots)
+      const dotsHtml = (dots) => {
+        const full = Math.floor(dots);
+        const half = dots % 1 ? 1 : 0;
+        const dot = (kind) => `<span class="dot dot-${kind}"></span>`;
+        return (
+          dot("full").repeat(full) + dot("half").repeat(half) + dot("empty").repeat(5 - full - half)
+        );
+      };
+      const rating = (label, dots) =>
+        `<div class="rating">${label}<span class="dots">${dots == null ? "" : dotsHtml(dots)}</span></div>`;
+
+      // Keeps each ring's longitudes continuous, so shapes that cross ±180°
+      // (Russia, Fiji...) don't streak across the map: as unwrapLongitudes in app.js
+      const unwrap = (geojson) => {
+        const ring = (r) => {
+          for (let i = 1; i < r.length; i++) {
+            while (r[i][0] - r[i - 1][0] > 180) r[i][0] -= 360;
+            while (r[i][0] - r[i - 1][0] < -180) r[i][0] += 360;
           }
-          g.appendChild(use);
+        };
+        for (const f of geojson.features || [geojson]) {
+          const g = f.geometry || f;
+          if (g.type === "Polygon" || g.type === "MultiLineString") g.coordinates.forEach(ring);
+          else if (g.type === "MultiPolygon") g.coordinates.forEach((p) => p.forEach(ring));
+          else if (g.type === "LineString") ring(g.coordinates);
         }
+        return geojson;
+      };
+
+      // Land and borders: the same outline as the site
+      fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json")
+        .then((response) => response.json())
+        .then((world) => {
+          const options = { pane: "land", interactive: false };
+          L.geoJSON(unwrap(topojson.feature(world, world.objects.land)), {
+            ...options,
+            style: { className: "land" },
+          }).addTo(map);
+          L.geoJSON(unwrap(topojson.mesh(world, world.objects.countries, (a, b) => a !== b)), {
+            ...options,
+            style: { className: "country-border" },
+          }).addTo(map);
+        });
+
+      fetch("../site/data.json")
+        .then((response) => response.json())
+        .then((records) => {
+          const verified = records.filter((r) => r.level === "verified");
+          const countries = new Set(verified.map((r) => r.country)).size;
+          document.getElementById("counts").innerHTML =
+            `<b>${verified.length}</b> sites in <b>${countries}</b> countries,<br>` +
+            "pinned, photographed, sourced";
+
+          const site = records.find((r) => r.id === CARD_SITE);
+          verified.forEach((r) => {
+            if (r !== site)
+              L.circleMarker([r.lat, r.lon], { radius: 5, className: "site-dot" }).addTo(map);
+          });
+          L.circleMarker([site.lat, site.lon], {
+            radius: 6,
+            className: "site-dot is-selected",
+          }).addTo(map);
+
+          document.getElementById("card").innerHTML = `
+            <img src="../site/photos/${site.id}.jpg" alt="">
+            <div class="card-body">
+              <div class="card-status"><span>${site.country}</span><span>✓ Verified</span></div>
+              <h2>${site.name}</h2>
+              <div class="ratings">
+                ${rating("Popularity", site.popularity / 2)}
+                ${rating("Access", site.access)}
+                ${rating("Columns", site.columns)}
+              </div>
+            </div>`;
+        });
     </script>
   </body>
 </html>
