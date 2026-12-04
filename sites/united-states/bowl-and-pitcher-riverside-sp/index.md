@@ -1,5 +1,5 @@
 ---
-name: Bowl and Pitcher, Riverside SP
+name: Bowl and Pitcher, Riverside State Park
 country: United States
 lat: 47.7
 lon: -117.5

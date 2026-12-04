@@ -1,5 +1,5 @@
 ---
-name: Zhangzhou Coastal Volcanic Geopark, Nanding Island
+name: Nanding Island, Zhangzhou
 country: China
 lat: 24.14
 lon: 117.95

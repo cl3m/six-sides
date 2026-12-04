@@ -1,5 +1,5 @@
 ---
-name: Foreke-Dschang
+name: Foréké-Dschang
 country: Cameroon
 lat: 5.47
 lon: 10.07

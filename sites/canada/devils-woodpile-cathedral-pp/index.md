@@ -1,5 +1,5 @@
 ---
-name: Devils Woodpile, Cathedral PP
+name: Devils Woodpile, Cathedral Provincial Park
 country: Canada
 lat: 49.06
 lon: -120.18

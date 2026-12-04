@@ -1,5 +1,5 @@
 ---
-name: Hainewalde, Breiteberg
+name: Breiteberg, Hainewalde
 country: Germany
 lat: 50.92
 lon: 14.7

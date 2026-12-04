@@ -1,5 +1,5 @@
 ---
-name: Linz am Rhein, Dattenberg
+name: Dattenberg, Linz am Rhein
 country: Germany
 lat: 50.57
 lon: 7.28

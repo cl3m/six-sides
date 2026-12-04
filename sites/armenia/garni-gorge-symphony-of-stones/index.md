@@ -1,5 +1,5 @@
 ---
-name: Garni Gorge, Symphony of Stones
+name: Symphony of the Stones, Garni Gorge
 country: Armenia
 lat: 40.11517
 lon: 44.74085

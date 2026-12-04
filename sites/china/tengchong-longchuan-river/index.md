@@ -1,5 +1,5 @@
 ---
-name: Tengchong, Longchuan River
+name: Longchuan River, Tengchong
 country: China
 lat: 25.02
 lon: 98.49

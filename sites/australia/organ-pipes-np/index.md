@@ -1,5 +1,5 @@
 ---
-name: Organ Pipes NP
+name: Organ Pipes National Park
 country: Australia
 lat: -37.66462
 lon: 144.77198

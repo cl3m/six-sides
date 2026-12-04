@@ -1,5 +1,5 @@
 ---
-name: Arnarstapi, Hellnahraun
+name: Arnarstapi, Snæfellsnes
 country: Iceland
 lat: 64.77019
 lon: -23.61793

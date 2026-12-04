@@ -5,7 +5,7 @@ lat: 38.41772
 lon: -1.60072
 osm: https://www.openstreetmap.org/way/416774110
 wikipedia: https://es.wikipedia.org/wiki/Pit%C3%B3n_volc%C3%A1nico_de_Cancarix
-location: approx
+location: exact
 evidence: photo
 popularity: 3
 columns: 3

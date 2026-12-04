@@ -1,5 +1,5 @@
 ---
-name: Prades (Haute-Loire)
+name: Prades, Haute-Loire
 country: France
 lat: 45.0301
 lon: 3.59425

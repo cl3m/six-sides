@@ -1,5 +1,5 @@
 ---
-name: Rhön, Gangolfsberg
+name: Gangolfsberg, Rhön
 country: Germany
 lat: 50.4624
 lon: 10.08602

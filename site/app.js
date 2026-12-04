@@ -113,11 +113,27 @@ function statusIconHtml(site) {
 }
 
 /* Turns a data.json record into the site object used by the page */
+/*
+ * Text for search matching: lower case, no accents or punctuation, so
+ * "halap" finds Haláp-hegy and "studlagil" finds Stuðlagil.
+ */
+const LETTERS = { ð: "d", þ: "th", ø: "o", æ: "ae", œ: "oe", ß: "ss", ł: "l", đ: "d", ı: "i" };
+const foldText = (text) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replace(/[ðþøæœßłđı]/g, (letter) => LETTERS[letter])
+    .replace(/['’]/g, "") // "Giant's" → "giants"
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
 function toSite(record) {
   return {
     id: record.id,
     name: record.name,
     country: record.country,
+    searchText: foldText(`${record.name} ${record.country} ${record.id}`),
     lat: record.lat,
     lon: record.lon,
     popularity: record.popularity ?? null, // 0–10 (half dots), or null when not scored
@@ -385,7 +401,11 @@ function siteCardHtml(site) {
   // Second big button: the first source, else the Wikipedia article, else a Wikipedia search
   const mainSource = site.sources[0] || site.wikipedia;
   const sourceButton = mainSource
-    ? externalLink(site.sources.length ? "Source" : "Wikipedia", mainSource, "pill pill-outline")
+    ? externalLink(
+        /\.wikipedia\.org\//.test(mainSource) ? "Wikipedia" : "Source",
+        mainSource,
+        "pill pill-outline",
+      )
     : externalLink("Search Wikipedia", wikipediaLink[1], "pill pill-outline");
   const sourceButtonUrl = mainSource || wikipediaLink[1];
   const smallLinks = allLinks
@@ -476,7 +496,8 @@ function passesFilters(site, query, country) {
     (showUnverified || isVerified(site)) &&
     (!onlyManMade || site.isManMade) &&
     (!country || site.country === country) &&
-    (!query || (site.name + " " + site.country).toLowerCase().includes(query))
+    // Every word typed must appear somewhere in the name, country or id
+    (!query || query.split(" ").every((word) => site.searchText.includes(word)))
   );
 }
 
@@ -485,7 +506,7 @@ function passesFilters(site, query, country) {
  * and redraws the sorted table.
  */
 function renderSites() {
-  const query = byId("search").value.trim().toLowerCase();
+  const query = foldText(byId("search").value);
   const country = byId("country-filter").value;
   const shown = sites
     .map((site, index) => ({ site, index }))
@@ -801,6 +822,15 @@ function setUpEvents() {
   // Search: while typing, select the first matching site (the table's top row)
   byId("search").addEventListener("input", () => {
     renderSites();
+    // Nothing among verified sites: show unverified ones too, if any of those match
+    if (byId("search").value.trim() && !showUnverified && visibleSites.size === 0) {
+      setFilters(true, onlyManMade);
+      renderSites();
+      if (visibleSites.size === 0) {
+        setFilters(false, onlyManMade);
+        renderSites();
+      }
+    }
     scrollToAtlas();
     const firstRow = byId("site-list").querySelector(".site-row");
     if (byId("search").value.trim() && firstRow && +firstRow.dataset.index !== selectedIndex)

@@ -1,5 +1,5 @@
 ---
-name: Nan Madol quarries, Pohnpei
+name: Nan Madol, Pohnpei
 country: Micronesia
 lat: 6.84458
 lon: 158.33577

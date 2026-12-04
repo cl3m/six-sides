@@ -1,5 +1,5 @@
 ---
-name: Thueyts, Pont du Diable
+name: Pont du Diable, Thueyts
 country: France
 lat: 44.6712
 lon: 4.22026

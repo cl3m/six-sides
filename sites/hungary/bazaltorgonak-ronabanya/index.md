@@ -1,5 +1,5 @@
 ---
-name: Bazaltorgonák, Rónabánya
+name: Szilvás-kő, Rónabánya
 country: Hungary
 lat: 48.1181
 lon: 19.9024

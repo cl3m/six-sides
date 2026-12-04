@@ -1,9 +1,9 @@
 ---
-name: Capu Nieddu, Cuglieri
+name: Istrampu de Capu Nieddu, Cuglieri
 country: Italy
-lat: 40.15444
-lon: 8.45887
-osm: https://www.openstreetmap.org/node/1289073555
+lat: 40.14683
+lon: 8.46364
+osm: https://www.openstreetmap.org/node/2508859680
 wikipedia: https://it.wikipedia.org/wiki/Cascata_a_mare_di_Cabu_Nieddu
 location: exact
 evidence: photo

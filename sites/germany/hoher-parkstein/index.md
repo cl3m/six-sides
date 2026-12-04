@@ -1,5 +1,5 @@
 ---
-name: Hoher Parkstein (Basaltkegel)
+name: Hoher Parkstein, Parkstein
 country: Germany
 lat: 49.73137
 lon: 12.07019

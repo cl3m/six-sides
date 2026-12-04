@@ -1,5 +1,5 @@
 ---
-name: Somoška basalt waterfall
+name: Šomoška stone waterfall
 country: Slovakia
 lat: 48.17201
 lon: 19.85758

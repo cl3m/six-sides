@@ -1,5 +1,5 @@
 ---
-name: Hantangang River, Jaein Falls
+name: Jaein Falls, Hantangang River
 country: South Korea
 lat: 38.07
 lon: 127.09
