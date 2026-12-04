@@ -28,7 +28,14 @@ const WORLD_OUTLINE_INTEGRITY =
 
 /* Words for each score level (0 to 5), used in the rating tooltips */
 const RATING_WORDS = {
-  Popularity: ["Obscure", "Little known", "Local favourite", "Well known", "Famous", "World famous"],
+  Popularity: [
+    "Obscure",
+    "Little known",
+    "Local favourite",
+    "Well known",
+    "Famous",
+    "World famous",
+  ],
   Access: ["Expedition", "Remote", "Boat, 4×4 or long trek", "Hike", "Easy walk", "Roadside"],
   Columns: ["Barely visible", "Modest", "Worth a look", "Impressive", "Spectacular", "World-class"],
 };
@@ -64,7 +71,8 @@ const escapeHtml = (text) =>
   );
 
 /* Popularity is scored 0–10 (half dots), columns and access 0–5 */
-const toDots = (field, score) => (score == null ? null : field === "popularity" ? score / 2 : score);
+const toDots = (field, score) =>
+  score == null ? null : field === "popularity" ? score / 2 : score;
 
 /*
  * Five dots for a score (halves allowed), "—" when it is not scored. The dots

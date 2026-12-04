@@ -1,0 +1,42 @@
+# Notes for Claude
+
+## Before saying a change is done
+
+- Run `.venv/bin/python build.py` (PyYAML is installed in the repo's `.venv`).
+- Then run the same Prettier check as CI (`.github/workflows/build.yml`):
+
+  ```sh
+  npx --yes prettier@3.10.1 --check site/ tools/og-image.html
+  ```
+
+  Fix with `--write` on the files it names. Run it after the build too, since `build.py` rewrites
+  `site/index.html`. `.prettierrc` sets `printWidth: 100`, so long hand-written lines (arrays,
+  one-line arrow functions, HTML text) are the usual failures.
+
+Why: a push once failed CI on Prettier warnings in `site/app.js` and `site/index.html`.
+
+## Scores
+
+- Defined in the "Scores" tables in `CONTRIBUTING.md`; the words for each level are repeated in
+  `RATING_WORDS` in `site/app.js`. Change both together.
+- Popularity is 0–10 (shown as half dots), access and columns are 0–5.
+- Order is popularity, access, columns everywhere: table columns, site card, docs and the sort
+  tie-break. This was decided on purpose; don't reorder.
+
+## Generated content
+
+- `build.py` writes the hero counters and the site list into `site/index.html`. Don't edit those by
+  hand; change `build.py` or the site files and rebuild.
+
+## Checking the page
+
+- Serve with `cd site && python3 -m http.server` and open http://localhost:8000.
+- Without the Chrome extension, take a screenshot with headless Chrome:
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1300,2600 --virtual-time-budget=8000 --screenshot=<path>.png http://localhost:8000/`
+- Safari caches `style.css` hard: after CSS changes, ask for a reload from origin (Cmd+Option+R)
+  before treating a display bug as real.
+
+## Site data
+
+- `wikipedia` must link to an article about the site itself or the hill or gorge it is part of,
+  never just the nearby town (see `CONTRIBUTING.md`).
