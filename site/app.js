@@ -9,6 +9,9 @@
  *   - the hexagon photo gallery
  *   - the URL hash, so a selected site can be linked to: #giants-causeway&unverified
  *
+ * On phones a lane of cards, swiped sideways, takes the place of the card and
+ * the table: the card in the middle of the lane is the selected site.
+ *
  * Sites are referred to by their index in the `sites` array everywhere:
  * markers[i], data-index="i" on table rows and gallery tiles, and so on.
  */
@@ -17,8 +20,13 @@
 /* Settings ------------------------------------------------------------------ */
 
 const DOT_RADIUS = 5; // radius of a site dot on the map, in pixels
+// Touch screens: a tap on the map this close to a dot (in pixels) selects the nearest dot
+const TAP_RADIUS = 24;
+const TOUCH = window.matchMedia("(pointer: coarse)");
 const GALLERY_ROWS = 3;
 const GALLERY_TILES_PER_ROW = 8;
+// Phones: matches the 640px breakpoint in style.css, which shows the card lane there
+const PHONE = window.matchMedia("(max-width: 640px)");
 const DEFAULT_SITE_NAME = "Giant's Causeway"; // shown when the URL names no site
 const PAGE_TITLE = document.title; // from index.html; a selected site's name replaces it
 const NEW_ISSUE_URL = "https://github.com/cl3m/six-sides/issues/new";
@@ -65,6 +73,7 @@ let sortField = "popularity"; // name, country, popularity, access or columns
 let sortDirection = -1; // 1 ascending, -1 descending
 let scrollTimer = 0; // non-zero while the page is scrolling
 let hoverTimer = 0; // pending hover-selection of a table row
+let laneTimer = 0; // pending selection of the card a swipe of the lane stopped on
 // How long the pointer must rest on a row to select it: long enough that crossing the
 // table on the way to the card doesn't select the rows it passes over
 const HOVER_SELECT_DELAY = 350;
@@ -194,6 +203,7 @@ fetch("data.json", { cache: "no-cache" })
       selectSite(sites.findIndex((s) => s.name === DEFAULT_SITE_NAME));
       document.title = PAGE_TITLE;
     }
+    scrollLaneTo(selectedIndex); // straight there: no sliding on page load
     window.addEventListener("hashchange", () => {
       const index = siteIndexFromHash();
       if (filtersFromHash()) renderSites();
@@ -241,6 +251,7 @@ function createMap() {
       { padding: [24, 24], animate: false },
     );
     map.on("moveend", updateZoomOutButton);
+    map.on("click", selectNearestDot);
   } catch (error) {
     map = null;
     byId("map").innerHTML =
@@ -267,6 +278,25 @@ function addMarkers() {
       })
       .addTo(map),
   );
+}
+
+/*
+ * Touch screens: a tap that misses every dot (they are small for a finger)
+ * selects the nearest shown dot within TAP_RADIUS. A tap right on a dot is
+ * handled by the dot itself and never gets here.
+ */
+function selectNearestDot(event) {
+  if (!TOUCH.matches) return;
+  let nearest = -1;
+  let nearestDistance = TAP_RADIUS;
+  markers.forEach((marker, index) => {
+    if (!visibleSites.has(index) && index !== selectedIndex) return;
+    const distance = map
+      .latLngToContainerPoint(marker.getLatLng())
+      .distanceTo(event.containerPoint);
+    if (distance < nearestDistance) [nearest, nearestDistance] = [index, distance];
+  });
+  if (nearest >= 0) selectSite(nearest);
 }
 
 /* Land and country borders, drawn as plain shapes instead of map tiles */
@@ -345,7 +375,7 @@ function zoomOutToShowSelected() {
  * Selects a site: fills the card, highlights its table row, gallery tile and
  * map dot, and puts its id in the URL.
  */
-function selectSite(index) {
+function selectSite(index, { fromLane = false } = {}) {
   const previousIndex = selectedIndex;
   selectedIndex = index;
   updateHash();
@@ -360,6 +390,7 @@ function selectSite(index) {
   document.title = site.name + " · Six Sides";
   byId("site-card").innerHTML = siteCardHtml(site);
   byId("site-card").scrollTop = 0;
+  if (!fromLane) scrollLaneTo(index, "smooth");
 
   document
     .querySelectorAll(".site-row")
@@ -380,6 +411,48 @@ function selectSite(index) {
     }
   }
   updateZoomOutButton();
+}
+
+/* Phones: one card per listed site, in the table's order */
+function laneHtml(shown) {
+  return shown.length
+    ? shown
+        .map(
+          ({ site, index }) =>
+            `<article class="site-card lane-card" data-index="${index}">${siteCardHtml(site)}</article>`,
+        )
+        .join("")
+    : '<p class="empty-message">No sites match.</p>';
+}
+
+/* Phones: brings a site's card to the middle of the lane, and shows its position */
+function scrollLaneTo(index, behavior = "instant") {
+  const lane = byId("site-lane");
+  const cards = [...lane.querySelectorAll(".lane-card")];
+  const position = cards.findIndex((card) => +card.dataset.index === index);
+  showLanePosition(position, cards.length);
+  if (!PHONE.matches || position < 0) return;
+  const card = cards[position];
+  lane.scrollTo({ left: card.offsetLeft - (lane.clientWidth - card.offsetWidth) / 2, behavior });
+}
+
+/* "3 / 128" above the lane; empty when the selected site is filtered out */
+function showLanePosition(position, count) {
+  byId("lane-position").textContent = position >= 0 ? `${position + 1} / ${count}` : "";
+}
+
+/* Phones: once a swipe stops, selects the card in the middle of the lane */
+function selectLaneCard() {
+  const lane = byId("site-lane");
+  const cards = [...lane.querySelectorAll(".lane-card")];
+  if (!PHONE.matches || !cards.length) return;
+  const middle = lane.scrollLeft + lane.clientWidth / 2;
+  const distance = (card) => Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle);
+  const nearest = cards.reduce((best, card) => (distance(card) < distance(best) ? card : best));
+  if (+nearest.dataset.index === selectedIndex) return;
+  selectSite(+nearest.dataset.index, { fromLane: true });
+  showLanePosition(cards.indexOf(nearest), cards.length);
+  panToSelected();
 }
 
 function siteCardHtml(site) {
@@ -424,7 +497,7 @@ function siteCardHtml(site) {
     .join("");
 
   const photoHtml = photo
-    ? `<img class="card-photo" src="${photoUrl(site)}" alt="${escapeHtml(site.name)}">`
+    ? `<img class="card-photo" loading="lazy" src="${photoUrl(site)}" alt="${escapeHtml(site.name)}">`
     : `<div class="card-no-photo">${NO_PHOTO_SVG}</div>`;
   const descriptionHtml = site.description
     ? `<p class="card-description">${escapeHtml(site.description).replace(/\n\n+/g, '</p><p class="card-description">')}</p>`
@@ -544,6 +617,9 @@ function renderSites() {
     (shown.length
       ? shown.map(({ site, index }) => tableRowHtml(site, index)).join("")
       : '<p class="empty-message">No sites match.</p>');
+  byId("site-lane").innerHTML = laneHtml(shown);
+  byId("sort-select").value = sortField;
+  scrollLaneTo(selectedIndex);
 }
 
 /* Selects the site in the table's first row, as sorted (if any row is shown) */
@@ -784,6 +860,23 @@ function setUpEvents() {
     const row = event.target.closest(".site-row");
     if (row) selectSite(+row.dataset.index);
   });
+  // Phones: the sort menu stands in for the headings
+  byId("sort-select").addEventListener("change", (event) => {
+    sortField = event.target.value;
+    sortDirection = sortField === "name" || sortField === "country" ? 1 : -1;
+    renderSites();
+  });
+  // Phones: swiping the lane selects the card it stops on
+  byId("site-lane").addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(laneTimer);
+      laneTimer = setTimeout(selectLaneCard, 150);
+    },
+    { passive: true },
+  );
+  // Turning a tablet or resizing the window into phone size: show the selected card
+  PHONE.addEventListener("change", () => scrollLaneTo(selectedIndex));
 
   // Hovering a row selects it, but only when the pointer rests on it and
   // never while the page is scrolling (rows slide under a still pointer)
@@ -864,8 +957,8 @@ function setUpEvents() {
     if (country) selectFirstRow();
   });
 
-  // Card: "Copy" next to the coordinates
-  byId("site-card").addEventListener("click", async (event) => {
+  // Cards (beside the map, or in the lane on phones): "Copy" next to the coordinates
+  byId("atlas").addEventListener("click", async (event) => {
     const button = event.target.closest(".copy-coordinates");
     if (!button) return;
     try {

@@ -13,7 +13,7 @@ access: 5
 photo:
   author: Marie-Sophie Mejan
   license: CC BY 4.0
-  source: https://commons.wikimedia.org/wiki/File:Japan_Hokkaido,_Sounkyo_gorge_02.jpg
+  source: https://commons.wikimedia.org/wiki/File:Japan_Hokkaido,_Sounkyo_gorge_01.jpg
 ---
 
 Gorge walls of columns towering over the road through Daisetsuzan.

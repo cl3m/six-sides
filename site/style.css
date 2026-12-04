@@ -339,7 +339,8 @@ a:hover {
   display: flex;
 }
 .filters input,
-.filters select {
+.filters select,
+.sort-menu select {
   height: 46px;
   padding: 0 16px;
   border-radius: 999px;
@@ -353,7 +354,8 @@ a:hover {
 .filters input {
   width: 240px;
 }
-.filters select {
+.filters select,
+.sort-menu select {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 42px;
@@ -807,18 +809,67 @@ a:hover {
   color: var(--text-muted);
 }
 
-/* Phones: show only the name and the columns rating */
+/* Sort menu and card lane: phones only (below) */
+.site-lane-header,
+.site-lane {
+  display: none;
+}
+
+/*
+ * Phones: the card beside the map and the table give way to a lane of cards
+ * (filled by app.js), swiped sideways and snapping to the middle; the next
+ * card peeks in at the edge. It runs to the screen edges, past the
+ * container's padding.
+ */
 @media (max-width: 640px) {
-  .site-rows {
-    min-width: 0;
+  .map-frame {
+    height: 300px;
   }
-  .table-row {
-    grid-template-columns: minmax(0, 1fr) 92px;
-  }
-  .table-row > :nth-child(2),
-  .table-row > :nth-child(3),
-  .table-row > :nth-child(4) {
+  #site-card,
+  .site-table {
     display: none;
+  }
+  .site-lane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .sort-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sort-menu select {
+    height: 40px;
+  }
+  .site-lane {
+    position: relative; /* for the cards' offsetLeft in app.js */
+    display: flex; /* cards stretch to the tallest one's height */
+    gap: 12px;
+    margin: 12px -18px 0;
+    padding: 0 36px 4px; /* lets the first and last cards reach the middle too */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .site-lane::-webkit-scrollbar {
+    display: none;
+  }
+  .lane-card {
+    flex: 0 0 100%;
+    height: auto;
+    overflow: hidden;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .site-lane .empty-message {
+    flex: 1;
+    padding: 24px 0;
   }
   .filters input {
     width: 100%;

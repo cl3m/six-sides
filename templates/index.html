@@ -18,7 +18,7 @@
     <title>Six Sides: A World Atlas of Basalt Columns</title>
     <meta
       name="description"
-      content="A world atlas of basalt columns and other columnar jointing, from the Giant's Causeway to Devils Tower: every site pinned on a map, with photos and sources."
+      content="A world atlas of basalt columns and other columnar jointing, from the Giant's Causeway to Devils Tower: every site pinned on an interactive map, with photos and sources."
     />
     <!-- Google Search Console ownership check -->
     <meta name="google-site-verification" content="XIo8NoM2wqEnvQJCxHdGrcKXynVXu-kBBWB-bYYAino" />
@@ -29,7 +29,7 @@
     <meta property="og:title" content="Six Sides: A World Atlas of Basalt Columns" />
     <meta
       property="og:description"
-      content="A world atlas of basalt columns and other columnar jointing, from the Giant's Causeway to Devils Tower: every site pinned on a map, with photos and sources."
+      content="A world atlas of basalt columns and other columnar jointing, from the Giant's Causeway to Devils Tower: every site pinned on an interactive map, with photos and sources."
     />
     <!-- Share image (source: tools/og-image.html) -->
     <meta property="og:image" content="https://cl3m.github.io/six-sides/og-image.png" />
@@ -50,6 +50,7 @@
         "url": "https://cl3m.github.io/six-sides/",
         "keywords": [
           "basalt columns",
+          "basalt columns map",
           "columnar jointing",
           "columnar basalt",
           "geology",
@@ -131,8 +132,8 @@
       <div class="hero-text">
         <h1>Where lava cooled into columns</h1>
         <p class="hero-lede">
-          The world's basalt columns, pinned, photographed and sourced, so you can go and stand
-          among them.
+          The world's basalt columns on one map, pinned, photographed and sourced, so you can go and
+          stand among them.
         </p>
       </div>
       <div class="stats">
@@ -179,7 +180,12 @@
         </div>
         <div class="map-and-card">
           <div class="map-frame">
-            <div id="map" role="region" aria-label="World map of sites" data-bounds=""></div>
+            <div
+              id="map"
+              role="region"
+              aria-label="World map of basalt column sites"
+              data-bounds=""
+            ></div>
             <div class="map-info">
               <span id="result-count" aria-live="polite"></span>
               <button type="button" id="zoom-out" hidden>Zoom out to show selected site</button>
@@ -187,6 +193,22 @@
           </div>
           <article class="site-card" id="site-card"></article>
         </div>
+        <!-- Phones only (see style.css): a sort menu and a lane of site cards to swipe
+             through, in place of the card beside the map and the table -->
+        <div class="site-lane-header">
+          <label class="sort-menu">
+            Sort by
+            <select id="sort-select">
+              <option value="name">Name</option>
+              <option value="country">Country</option>
+              <option value="popularity">Popularity</option>
+              <option value="access">Access</option>
+              <option value="columns">Columns</option>
+            </select>
+          </label>
+          <span id="lane-position" aria-live="polite"></span>
+        </div>
+        <div class="site-lane" id="site-lane" aria-label="Sites"></div>
         <div class="site-table" id="site-table">
           <div class="site-rows" id="site-list"></div>
         </div>
