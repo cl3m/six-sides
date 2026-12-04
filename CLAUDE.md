@@ -39,5 +39,11 @@ Why: a push once failed CI on Prettier warnings in `site/app.js` and `site/index
 
 ## Site data
 
+- Site names are "<name of the columns>, <place>": the card shows the part before the first comma
+  as the title and the rest smaller below. Use the name people actually use for the columns
+  (Devil's Honeycomb, Hughes Mountain; Pont du Diable, Thueyts), with its accents; fall back to
+  the hill, gorge or village name. Don't invent descriptive names ("Stone columns, X"), and rename
+  only the `name`, never the folder (the ID is in links).
+
 - `wikipedia` must link to an article about the site itself or the hill or gorge it is part of,
   never just the nearby town (see `CONTRIBUTING.md`).

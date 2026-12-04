@@ -1,5 +1,5 @@
 ---
-name: Scheibenberg Orgelpfeifen
+name: Orgelpfeifen, Scheibenberg
 country: Germany
 lat: 50.53967
 lon: 12.92584

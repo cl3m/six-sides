@@ -1,5 +1,5 @@
 ---
-name: Pöhlberg Butterfässer
+name: Butterfässer, Pöhlberg
 country: Germany
 lat: 50.58
 lon: 13.04
