@@ -149,7 +149,8 @@
       </div>
     </section>
 
-    <!-- The atlas: filters, map, site card and sortable table -->
+    <!-- The atlas: filters, map, site card and sortable table. build.py writes the country
+         menu, the counts and the map's first view (data-bounds); app.js adds the rest. -->
     <section id="atlas">
       <div class="container atlas-body">
         <div class="atlas-header">
@@ -163,22 +164,77 @@
               <span class="visually-hidden">Country</span>
               <select id="country-filter">
                 <option value="">All countries</option>
+                <option>Argentina</option>
+                <option>Armenia</option>
+                <option>Australia</option>
+                <option>Brazil</option>
+                <option>Cameroon</option>
+                <option>Canada</option>
+                <option>Chile</option>
+                <option>China</option>
+                <option>Costa Rica</option>
+                <option>Croatia</option>
+                <option>Czech Republic</option>
+                <option>El Salvador</option>
+                <option>Ethiopia</option>
+                <option>Faroe Islands</option>
+                <option>France</option>
+                <option>Georgia</option>
+                <option>Germany</option>
+                <option>Golan Heights</option>
+                <option>Greece</option>
+                <option>Hong Kong</option>
+                <option>Hungary</option>
+                <option>Iceland</option>
+                <option>India</option>
+                <option>Indonesia</option>
+                <option>Iran</option>
+                <option>Italy</option>
+                <option>Japan</option>
+                <option>Mauritius</option>
+                <option>Mexico</option>
+                <option>Micronesia</option>
+                <option>Mongolia</option>
+                <option>Namibia</option>
+                <option>New Zealand</option>
+                <option>Nigeria</option>
+                <option>Panama</option>
+                <option>Poland</option>
+                <option>Portugal</option>
+                <option>Romania</option>
+                <option>Russia</option>
+                <option>Senegal</option>
+                <option>Slovakia</option>
+                <option>South Korea</option>
+                <option>Spain</option>
+                <option>Taiwan</option>
+                <option>Thailand</option>
+                <option>Turkey</option>
+                <option>Ukraine</option>
+                <option>United Kingdom</option>
+                <option>United States</option>
+                <option>Vietnam</option>
               </select>
             </label>
             <button type="button" class="toggle" id="toggle-unverified" aria-pressed="false">
-              Unverified (<span id="unverified-count">0</span>)
+              Unverified (<span id="unverified-count">139</span>)
             </button>
             <button type="button" class="toggle" id="toggle-man-made" aria-pressed="false">
-              Man-made (<span id="man-made-count">0</span>)
+              Man-made (<span id="man-made-count">6</span>)
             </button>
             <button type="button" class="clear-filters" id="clear-filters">Clear</button>
           </div>
         </div>
         <div class="map-and-card">
           <div class="map-frame">
-            <div id="map" role="region" aria-label="World map of sites"></div>
+            <div
+              id="map"
+              role="region"
+              aria-label="World map of sites"
+              data-bounds="-45.92145,-165.55,66.01385,174.89667"
+            ></div>
             <div class="map-info">
-              <span id="result-count" aria-live="polite"></span>
+              <span id="result-count" aria-live="polite">Showing 105 of 244 sites</span>
               <button type="button" id="zoom-out" hidden>Zoom out to show selected site</button>
             </div>
           </div>
@@ -343,7 +399,7 @@
     <section id="all-sites" class="container">
       <details>
         <summary>
-          <h2>Every site, by country <span id="all-sites-count"></span></h2>
+          <h2>Every site, by country <span id="all-sites-count">(244)</span></h2>
         </summary>
         <p class="site-index-legend">
           <span><span class="status-icon status-verified" aria-hidden="true"></span> verified</span>
@@ -913,7 +969,7 @@
       integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67"
       crossorigin="anonymous"
     ></script>
-    <script src="app.js?v=722e9476"></script>
+    <script src="app.js?v=5255eb6e"></script>
 
     <!-- Cloudflare Web Analytics: cookie-free visit counts, no consent banner needed -->
     <script

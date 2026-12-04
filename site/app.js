@@ -141,6 +141,9 @@ const photoUrl = (site) => `photos/${site.id}.jpg?v=${site.photo.version}`;
 
 /* Start --------------------------------------------------------------------- */
 
+// The map and its outline load right away; the dots are added once the data is in
+createMap();
+
 // "no-cache" asks the server whether data.json changed, so a deploy shows up at once
 fetch("data.json", { cache: "no-cache" })
   .then((response) => {
@@ -149,9 +152,7 @@ fetch("data.json", { cache: "no-cache" })
   })
   .then((records) => {
     sites = records.map(toSite);
-    fillCounters();
-    fillCountryMenu();
-    createMap();
+    addMarkers();
     fillGallery();
     setUpEvents();
     byId("overpass-link").href = overpassUrl();
@@ -175,26 +176,13 @@ fetch("data.json", { cache: "no-cache" })
   })
   .catch((error) => {
     console.error(error);
+    if (map) map.remove();
+    map = null;
     byId("map").innerHTML =
       '<p class="empty-message">The site data could not load (' +
       String(error.message).replace(/[<&]/g, "") +
       "). If you are running this locally, run <code>python3 build.py</code> first.</p>";
   });
-
-/* Counters and country menu ------------------------------------------------- */
-
-function fillCounters() {
-  byId("unverified-count").textContent = sites.filter((s) => !isVerified(s)).length;
-  byId("man-made-count").textContent = sites.filter((s) => s.isManMade).length;
-  byId("all-sites-count").textContent = `(${sites.length})`;
-}
-
-function fillCountryMenu() {
-  const countries = [...new Set(sites.map((s) => s.country))].sort((a, b) => a.localeCompare(b));
-  byId("country-filter").innerHTML += countries
-    .map((country) => `<option>${escapeHtml(country)}</option>`)
-    .join("");
-}
 
 /* Map ----------------------------------------------------------------------- */
 
@@ -217,24 +205,14 @@ function createMap() {
       .addAttribution('Outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
     map.createPane("land").style.zIndex = 350; // under the dots, above the background
     drawWorldOutline();
-    fitMapTo(sites);
-
-    // One dot per site. Its look comes from the .site-dot rules in style.css.
-    markers = sites.map((site, index) =>
-      L.circleMarker([site.lat, site.lon], {
-        radius: DOT_RADIUS,
-        className: "site-dot",
-        bubblingMouseEvents: false,
-      })
-        .bindTooltip(escapeHtml(site.name) + " · " + escapeHtml(site.country), {
-          direction: "top",
-          offset: [0, -6],
-        })
-        .on("click", () => selectSite(index))
-        .on("mouseover", () => {
-          if (index !== selectedIndex && !scrollTimer) selectSite(index);
-        })
-        .addTo(map),
+    // First view: the box around every site, written into the page by build.py
+    const [south, west, north, east] = byId("map").dataset.bounds.split(",").map(Number);
+    map.fitBounds(
+      [
+        [south, west],
+        [north, east],
+      ],
+      { padding: [24, 24], animate: false },
     );
     map.on("moveend", updateZoomOutButton);
   } catch (error) {
@@ -242,6 +220,27 @@ function createMap() {
     byId("map").innerHTML =
       '<p class="empty-message">The map could not load. The list below still works.</p>';
   }
+}
+
+/* One dot per site, once the data is in. Its look comes from .site-dot in style.css. */
+function addMarkers() {
+  if (!map) return;
+  markers = sites.map((site, index) =>
+    L.circleMarker([site.lat, site.lon], {
+      radius: DOT_RADIUS,
+      className: "site-dot",
+      bubblingMouseEvents: false,
+    })
+      .bindTooltip(escapeHtml(site.name) + " · " + escapeHtml(site.country), {
+        direction: "top",
+        offset: [0, -6],
+      })
+      .on("click", () => selectSite(index))
+      .on("mouseover", () => {
+        if (index !== selectedIndex && !scrollTimer) selectSite(index);
+      })
+      .addTo(map),
+  );
 }
 
 /* Land and country borders, drawn as plain shapes instead of map tiles */
@@ -800,6 +799,9 @@ function setUpEvents() {
       (s) => (showUnverified || isVerified(s)) && (!onlyManMade || s.isManMade),
     );
     fitMapTo(shown, { padding: [40, 40], maxZoom: country ? 6 : 9 });
+    // Show the country's top site: the first row of the table, as sorted
+    const firstRow = byId("site-list").querySelector(".site-row");
+    if (country && firstRow) selectSite(+firstRow.dataset.index);
   });
 
   // Card: "Copy" next to the coordinates

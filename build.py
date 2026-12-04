@@ -166,7 +166,8 @@ def site_index_html(data, indent):
 
 
 def write_site_index(data):
-    """Fill the site list, the hero counters and the asset versions in site/index.html.
+    """Fill the parts of site/index.html that come from the data: the site list, the
+    hero counters, the filter bar, the map's first view and the asset versions.
 
     The atlas itself is drawn by app.js; this list puts every site name in the
     page's HTML too, so search engines (and visitors without JavaScript) see it.
@@ -184,10 +185,30 @@ def write_site_index(data):
     stats = {"stat-verified": len(verified),
              "stat-countries": len({r["country"] for r in verified}),
              "stat-photographed": sum(1 for r in data if r.get("photo"))}
-    for sid, n in stats.items():
-        page, found = re.subn(rf'(id="{sid}">)[^<]*(<)', rf"\g<1>{n}\g<2>", page)
+    # The filter bar, the result count and the list total, as app.js shows them
+    # before any filter is touched (unverified sites hidden), so nothing flashes
+    stats["unverified-count"] = sum(1 for r in data if r["level"] != "verified")
+    stats["man-made-count"] = sum(1 for r in data if r.get("setting") == "man-made")
+    stats["all-sites-count"] = f"({len(data)})"
+    stats["result-count"] = f"Showing {len(verified)} of {len(data)} sites"
+    for sid, text in stats.items():
+        page, found = re.subn(rf'(id="{sid}"[^>]*>)[^<]*(<)', rf"\g<1>{text}\g<2>", page)
         if not found:
-            sys.exit(f'site/index.html: missing the id="{sid}" counter')
+            sys.exit(f'site/index.html: missing the id="{sid}" element')
+    m = re.search(r'([ \t]*)<select id="country-filter">.*?</select>', page, re.S)
+    if not m:
+        sys.exit('site/index.html: missing the <select id="country-filter">')
+    pad = m.group(1)
+    options = ['<option value="">All countries</option>'] + [
+        f"<option>{html.escape(c)}</option>" for c in sorted({r["country"] for r in data}, key=slug)]
+    menu = "\n".join(f"{pad}  {o}" for o in options)
+    page = page[: m.start()] + f'{pad}<select id="country-filter">\n{menu}\n{pad}</select>' + page[m.end() :]
+    # The map's first view: the box around every site (what app.js used to fit to)
+    lats, lons = [r["lat"] for r in data], [r["lon"] for r in data]
+    bounds = f"{min(lats)},{min(lons)},{max(lats)},{max(lons)}"
+    page, found = re.subn(r'data-bounds="[^"]*"', f'data-bounds="{bounds}"', page)
+    if not found:
+        sys.exit('site/index.html: missing data-bounds on the #map element')
     # Version the style.css and app.js links with a hash of their content, so a
     # browser never pairs a fresh app.js with a stale cached style.css after a deploy
     for name, attr in (("style.css", "href"), ("app.js", "src")):
