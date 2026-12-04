@@ -323,6 +323,13 @@ function updateZoomOutButton() {
   );
 }
 
+/* Pans the map, keeping its zoom, so the selected dot is on screen */
+function panToSelected() {
+  const selected = sites[selectedIndex];
+  if (!map || !selected || map.getBounds().contains([selected.lat, selected.lon])) return;
+  map.panTo([selected.lat, selected.lon], { animate: true, duration: 0.4 });
+}
+
 /* Fits the map to the filtered sites plus the selected one */
 function zoomOutToShowSelected() {
   const indexes = [...(visibleSites || [])].concat(selectedIndex >= 0 ? [selectedIndex] : []);
@@ -833,8 +840,10 @@ function setUpEvents() {
     }
     scrollToAtlas();
     const firstRow = byId("site-list").querySelector(".site-row");
-    if (byId("search").value.trim() && firstRow && +firstRow.dataset.index !== selectedIndex)
-      selectSite(+firstRow.dataset.index);
+    if (byId("search").value.trim() && firstRow) {
+      if (+firstRow.dataset.index !== selectedIndex) selectSite(+firstRow.dataset.index);
+      panToSelected();
+    }
   });
   byId("country-filter").addEventListener("change", () => {
     const country = byId("country-filter").value;
